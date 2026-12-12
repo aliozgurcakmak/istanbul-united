@@ -403,3 +403,6 @@ html { scroll-behavior: auto; }
 .map-viewport .istanbul-map > img { user-select: none; }
 @media (max-width: 900px) { .map-layout { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { .wordle-cell.reveal { animation: none; } .wordle-legend { padding: 12px; } .map-viewport { aspect-ratio: 4 / 3; } }
+
+.place-photo-credit { font-size: .75rem; line-height: 1.4; color: var(--muted); margin: 5px 0 12px; }
+.place-photo-credit a { text-decoration: underline; }

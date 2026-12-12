@@ -1,6 +1,6 @@
 Görsel durumu — 12 Aralık 2026
 27 kaynak görsel kullanıcı tarafından sağlandı. 31 dosya (türetilenler dahil) images/ klasöründedir.
-Stadyum dış/iç fotoğrafları için mevcut görseller korunmuştur. Beşiktaş Çarşı/Kartal Heykeli fotoğrafı eksiktir ve kart metinle gösterilir.
+Stadyum dış/iç fotoğrafları için mevcut görseller korunmuştur. İskele Meydanı Kartal Heykeli’nin CC BY-SA 4.0 lisanslı fotoğrafı eklendi; önceki Köyiçi durağının yerine geçer.
 İstanbul United illüstrasyondur; belgesel fotoğrafı olarak tanımlanmamıştır.
 Harita şematiktir. Papazın Çayırı ve güncel FB stadyumu aynı tarihsel çevreye ilişkindir.
 Fotoğraf sahipliği, orijinal URL ve izin durumları doğrulanmamıştır. SOURCES.md dosyasındaki envanteri yayın öncesi tamamlayın.

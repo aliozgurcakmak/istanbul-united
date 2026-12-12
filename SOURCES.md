@@ -101,3 +101,9 @@ Bu dosya site kodunda yer alan kaynak bağlantılarını toplar. Bağlantıları
 - Mehmet Bilgin, *Bosphorus Bridge, Istanbul - Turkey*, 13 Ekim 2017. 2048 × 1152 px.
 - Kaynak: https://commons.wikimedia.org/wiki/File:Bosphorus_Bridge,_Istanbul_-_Turkey.jpg
 - Lisans: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/). Wikimedia Commons üzerinden gösterilir; CSS ile ekrana sığacak şekilde kırpılır. Yerel eski fotoğraf bağlantı hatalarında yedektir; onun izin durumu henüz teyit edilmemiştir.
+
+## Kartal Heykeli — İskele Meydanı
+- Fotoğraf: Ygmr01, Wikimedia Commons, *Beşiktaş Kartal heykeli IMG 0633.jpg*. https://commons.wikimedia.org/wiki/File:Be%C5%9Fikta%C5%9F_Kartal_heykeli_IMG_0633.jpg
+- Lisans: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). CSS ile kırpılarak gösterilir; özgün dosya Wikimedia üzerinden yüklenir.
+- Heykelin tarihçesi: https://bjk.com.tr/tr/haber/87492/kartal-heykelinin-acilis-toreni-yapildi.html
+- Önceki Köyiçi heykeli yerine fotoğrafı doğrulanmış İskele Meydanı heykeli seçilmiştir.

@@ -61,9 +61,9 @@ function initUnitedMap() {
           image: 'besiktas/agacli-yol.webp',
           description: 'Beşiktaş taraftarlarının maç günlerinde stadyuma doğru yürüdüğü, taraftar kültürüyle özdeşleşen güzergâh.',
           source: 'https://nek.istanbul.edu.tr/ekos/TEZ/ET004155.pdf' },
-        { id: 15, club: 'bjk', name: 'Beşiktaş Çarşı – Kartal Heykeli', district: 'Köyiçi, Beşiktaş', x: 52.5, y: 67,
-          image: '', // Fotoğraf geldiğinde besiktas/kartal-heykeli.webp yaz.
-          description: 'Siyah-beyazlı taraftarların buluşma noktalarından biri ve Beşiktaş Çarşı’nın simgelerinden biridir.', source: bjkTour }
+        { id: 15, club: 'bjk', name: 'Kartal Heykeli (İskele Meydanı)', district: 'İskele Meydanı, Beşiktaş', x: 53.2, y: 68.3,
+          image: 'https://upload.wikimedia.org/wikipedia/commons/6/6e/Be%C5%9Fikta%C5%9F_Kartal_heykeli_IMG_0633.jpg', photoSource: 'https://commons.wikimedia.org/wiki/File:Be%C5%9Fikta%C5%9F_Kartal_heykeli_IMG_0633.jpg', photographer: 'Ygmr01', photoLicense: 'https://creativecommons.org/licenses/by-sa/4.0/',
+          description: 'Bülent Çınar’ın eseri olan çelik kartal heykeli 2023 yılında kulübün 120. yılı dolayısıyla Beşiktaş İskele Meydanı’na yerleştirildi. Köyiçi’ndeki eski Kartal Heykeli ile aynı eser değildir.', source: 'https://bjk.com.tr/tr/haber/87492/kartal-heykelinin-acilis-toreni-yapildi.html' }
     ];
 
     // 2. HTML'deki elemanları JavaScript'e bağla.
@@ -138,7 +138,9 @@ function initUnitedMap() {
 
     function photo(place) {
         if (!place.image) return '<p>Fotoğraf henüz eklenmedi.</p>';
-        return `<img src="images/${place.image}" alt="${place.name}" loading="lazy">`;
+        const url = place.image.startsWith('https://') ? place.image : 'images/' + place.image;
+        const credit = place.photoSource ? `<p class="place-photo-credit"><a href="${place.photoSource}" target="_blank" rel="noopener noreferrer">${place.photographer} · Wikimedia Commons</a> · <a href="${place.photoLicense}" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · Ekrana göre kırpılmıştır.</p>` : '';
+        return `<img src="${url}" alt="${place.name}" loading="lazy" referrerpolicy="no-referrer">${credit}`;
     }
 
     function resetDetails() {

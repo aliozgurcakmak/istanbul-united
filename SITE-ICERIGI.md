@@ -64,8 +64,8 @@ Bu belge UI tasarım ve ekip içi inceleme içindir. Veriler mevcut JavaScript h
 | 12 | Beşiktaş | İnönü Stadyumu (eski konum) | Dolmabahçe, Beşiktaş |
 | 13 | Beşiktaş | Barbaros Hayreddin Paşa Anıtı | Beşiktaş Meydanı |
 | 14 | Beşiktaş | Ağaçlı Yol | Dolmabahçe, Beşiktaş |
-| 15 | Beşiktaş | Beşiktaş Çarşı – Kartal Heykeli | Köyiçi, Beşiktaş |
-Not: Papazın Çayırı ve güncel Fenerbahçe stadyumu aynı tarihsel çevreyle ilişkili; Kartal Heykeli fotoğrafı eksik.
+| 15 | Beşiktaş | Kartal Heykeli (İskele Meydanı) | İskele Meydanı, Beşiktaş |
+Not: Papazın Çayırı ve güncel Fenerbahçe stadyumu aynı tarihsel çevreyle ilişkili; İskele Meydanı heykelinin lisanslı fotoğrafı kullanılmıştır. Köyiçi’ndeki heykelden farklıdır.
 
 ## 10 hikâye
 ### İstanbul United — Üç efsane, tek şehir

@@ -46,7 +46,7 @@ Bu liste planlanan görev dağılımıdır; gerçek katkıların ekip tarafında
 ## Yayın ve teslim öncesi zorunlu kontrol
 - [ ] Öğretim elemanının AI kullanım koşullarını teyit et; AI destekli kod ve metinleri ekipçe incele ve anla.
 - [ ] Özellikle stadyum fotoğraflarının ekip tarafından çekildiğini ve tüm medya/logoların yayın iznini doğrula; izin yoksa değiştir veya kaldır.
-- [ ] Beşiktaş Çarşı/Kartal Heykeli görselini ekle (şu anda metinle gösterilir). `script.js` içinde id 15 için `image: 'besiktas/kartal-heykeli.webp'` yaz.
+- [x] Kartal Heykeli görseli eklendi (İskele Meydanı; önceki Köyiçi durağı yerine). Kaynak ve lisans: SOURCES.md.
 - [ ] Papazın Çayırı ve güncel FB stadyumu aynı tarihsel çevreyle ilişkilidir. Beş ayrı fiziksel konum zorunlu ise birini, örneğin Moda kuruluş semti ile değiştir; gerçek fotoğraf ve kaynak ekle.
 - [ ] Tarihsel kaynakları ve fotoğraf açıklamalarını ekipçe doğrula; dış bağlantıların tamamı bu sürümde tek tek ağ üzerinden test edilmemiştir.
 - [ ] GitHub Pages üzerinde gerçek yayın bağlantısını ve `localStorage` kalıcılığını test et.
