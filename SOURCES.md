@@ -107,3 +107,5 @@ Bu dosya site kodunda yer alan kaynak bağlantılarını toplar. Bağlantıları
 - Lisans: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). CSS ile kırpılarak gösterilir; özgün dosya Wikimedia üzerinden yüklenir.
 - Heykelin tarihçesi: https://bjk.com.tr/tr/haber/87492/kartal-heykelinin-acilis-toreni-yapildi.html
 - Önceki Köyiçi heykeli yerine fotoğrafı doğrulanmış İskele Meydanı heykeli seçilmiştir.
+
+12 Aralık 2026: RAMS Park dış cephe (`images/galatasaray/stadium.webp`) ve tribün içi (`images/galatasaray/stadium-01.webp`) fotoğrafları kullanıcı tarafından gönderilen yeni görsellerle değiştirildi. WebP formatında optimize edildi. Fotoğrafçı ve kullanım izni bilgisi teyit bekliyor.

@@ -8,3 +8,5 @@ Fotoğraf sahipliği, orijinal URL ve izin durumları doğrulanmamıştır. SOUR
 Yeni İstanbul United amblemi ekip tarafından sağlandı; 112×112 WebP olarak eklendi. Önceki illüstrasyon gösterimden çıkarıldı; kaynak dosya arşivde korunuyor. Amblem kullanım izni teyit edilmeli.
 
 V2.0: Her kulüp için ayrı sayfa ve 9 fotoğraflı galeri. Footer telif ve hak sahipliği uyarısı içerir.
+
+12 Aralık 2026: RAMS Park dış cephe (`images/galatasaray/stadium.webp`) ve tribün içi (`images/galatasaray/stadium-01.webp`) fotoğrafları kullanıcı tarafından gönderilen yeni görsellerle değiştirildi. WebP formatında optimize edildi. Fotoğrafçı ve kullanım izni bilgisi teyit bekliyor.
