@@ -1286,15 +1286,3 @@ initUnitedStories();
 initMobileMenu();
 // Sayfa geçişleri normal bağlantılarla yapılır; dekoratif kaydırma animasyonu kapalı.
 
-/* Ana sayfa görseli: bağlantı başarısız olursa yerel fotoğrafı göster. */
-const homePhoto = document.getElementById('home-bosphorus');
-if (homePhoto) {
-    function useLocalPhoto() {
-        homePhoto.removeAttribute('srcset');
-        homePhoto.src = 'images/istanbul/hero.webp';
-        homePhoto.alt = 'İstanbul Boğazı ve Rumeli Hisarı';
-        document.getElementById('home-photo-credit').textContent = 'İstanbul Boğazı · Yedek proje görseli; kullanım izni teyit bekliyor.';
-    }
-    homePhoto.addEventListener('error', useLocalPhoto, { once: true });
-    if (homePhoto.complete && !homePhoto.naturalWidth) useLocalPhoto();
-}

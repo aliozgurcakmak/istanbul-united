@@ -337,7 +337,7 @@ html { scroll-behavior: auto; }
 .home-hero .home-subtitle { font-size: 1.45rem; font-weight: bold; color: var(--gold); }
 .home-hero .hero-buttons { justify-content: flex-start; }
 .home-photo { margin: 0; width: 100%; }
-.home-photo img { width: 100%; height: clamp(280px, 38vw, 460px); object-fit: cover; object-position: center 45%; border-radius: var(--radius); }
+.home-photo img { width: 100%; height: clamp(280px, 38vw, 460px); object-fit: cover; object-position: center 63%; border-radius: var(--radius); }
 .home-discover { padding-top: 0; }
 .home-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .home-links a { display: grid; gap: 4px; grid-template-columns: 1fr auto; border-top: 1px solid var(--border); padding: 16px 2px; }

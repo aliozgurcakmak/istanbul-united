@@ -83,3 +83,6 @@ Site yalnızca futbol tarihi, stadyumlar, şehir kültürü ve oyunlar üzerine 
 - Ana sayfada lisanslı yüksek çözünürlüklü Boğaz fotoğrafı ve kaynak kredisi; yüklenemezse yerel görsel.
 - Üç Wordle sayfasında sürekli görünür renk rehberi. Oyun tahtası bir kez kurulur, harf girişlerinde sadece aktif satır güncellenir. Taslak kayıtları 180 ms gecikmeyle yapılır.
 - Haritada %100–%400 zoom, 50 yüzde puanlık adımlar, sıfırlama, doğal dokunmatik kaydırma ve fareyle sürükleme. Şematik koordinatlar korunur.
+
+## Görsel güncellemesi — 12 Aralık 2026
+Ana sayfadaki harici Boğaz fotoğrafı ve haritadaki Galatasaray Adası fotoğrafı kullanıcı tarafından gönderilen yeni görsellerle değiştirildi. Her iki fotoğraf da yerel WebP dosyasıdır. Ana sayfada köprünün görünür kalması için kırpma konumu ayarlandı. Fotoğrafçı ve kullanım izinleri teyit bekliyor.

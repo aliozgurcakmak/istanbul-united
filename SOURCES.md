@@ -82,13 +82,13 @@ Bu dosya site kodunda yer alan kaynak bağlantılarını toplar. Bağlantıları
 | `images/fenerbahce/stadium.webp` | Teyit bekliyor | Teyit bekliyor |
 | `images/galatasaray/ali-sami-yen.webp` | Teyit bekliyor | Teyit bekliyor |
 | `images/galatasaray/florya.webp` | Teyit bekliyor | Teyit bekliyor |
-| `images/galatasaray/galatasaray-adasi.webp` | Teyit bekliyor | Teyit bekliyor |
+| `images/galatasaray/galatasaray-adasi.webp` | Kullanıcı tarafından sağlanan fotoğraf (12.12.2026) | Teyit bekliyor |
 | `images/galatasaray/galatasaray-lisesi.webp` | Teyit bekliyor | Teyit bekliyor |
 | `images/galatasaray/history.webp` | Teyit bekliyor | Teyit bekliyor |
 | `images/galatasaray/stadium-01.webp` | Teyit bekliyor | Teyit bekliyor |
 | `images/galatasaray/stadium-02.webp` | Teyit bekliyor | Teyit bekliyor |
 | `images/galatasaray/stadium.webp` | Teyit bekliyor | Teyit bekliyor |
-| `images/istanbul/hero.webp` | Teyit bekliyor | Teyit bekliyor |
+| `images/istanbul/hero.webp` | Kullanıcı tarafından sağlanan fotoğraf (12.12.2026) | Teyit bekliyor |
 | `images/istanbul/map.png` | Teyit bekliyor | Teyit bekliyor |
 | `images/istanbul/map.svg` | Teyit bekliyor | Teyit bekliyor |
 | `images/logos/bjk.png` | Teyit bekliyor | Teyit bekliyor |
@@ -97,10 +97,8 @@ Bu dosya site kodunda yer alan kaynak bağlantılarını toplar. Bağlantıları
 
 | `images/logos/istanbul-united.webp` | Ekip tarafından sağlanan amblem | Teyit bekliyor |
 
-## Ana sayfa — lisanslı Boğaz fotoğrafı
-- Mehmet Bilgin, *Bosphorus Bridge, Istanbul - Turkey*, 13 Ekim 2017. 2048 × 1152 px.
-- Kaynak: https://commons.wikimedia.org/wiki/File:Bosphorus_Bridge,_Istanbul_-_Turkey.jpg
-- Lisans: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/). Wikimedia Commons üzerinden gösterilir; CSS ile ekrana sığacak şekilde kırpılır. Yerel eski fotoğraf bağlantı hatalarında yedektir; onun izin durumu henüz teyit edilmemiştir.
+## Ana sayfa — İstanbul Boğazı
+- 12 Aralık 2026 tarihinde kullanıcı tarafından sağlanan gece manzarası, `images/istanbul/hero.webp`, 1200 × 1600 px. CSS ile ekrana göre kırpılarak gösterilir. Fotoğrafçı ve kullanım izni teyit bekliyor.
 
 ## Kartal Heykeli — İskele Meydanı
 - Fotoğraf: Ygmr01, Wikimedia Commons, *Beşiktaş Kartal heykeli IMG 0633.jpg*. https://commons.wikimedia.org/wiki/File:Be%C5%9Fikta%C5%9F_Kartal_heykeli_IMG_0633.jpg
