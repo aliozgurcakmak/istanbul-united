@@ -1,0 +1,307 @@
+/* ISTANBUL UNITED — ortak stil dosyası */
+
+/* 1. Renkler ve temel ayarlar */
+:root {
+    --bg: #101217;
+    --panel: #191d25;
+    --panel-light: #222833;
+    --text: #f5f2eb;
+    --muted: #b9bec8;
+    --gold: #e1bd79;
+    --border: #353b46;
+    --gs: #edb83d;
+    --fb: #f4d84e;
+    --bjk: #e8e9ed;
+    --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+h1, h2, h3, p { margin: 0 0 12px; }
+h2 { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.15; }
+h3 { line-height: 1.3; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+[hidden] { display: none !important; }
+section { scroll-margin-top: 10px; }
+.section { max-width: 1240px; margin: auto; padding: 75px 24px; }
+.section-heading { max-width: 750px; margin: 0 auto 36px; text-align: center; }
+.section-heading p:not(.eyebrow), .story-text p, .detail-content p, .club-content p { color: var(--muted); }
+.eyebrow { color: var(--gold); font-size: .75rem; font-weight: bold; letter-spacing: .18em; }
+.gs { --club-color: var(--gs); --club-bg: #451c24; }
+.fb { --club-color: var(--fb); --club-bg: #142b4a; }
+.bjk { --club-color: var(--bjk); --club-bg: #292d34; }
+
+/* 2. Navigasyon ve butonlar */
+.header { position: sticky; top: 0; z-index: 100; background: #101217; border-bottom: 1px solid var(--border); }
+.navbar { max-width: 1240px; min-height: 72px; margin: auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.logo { font-size: 1.1rem; font-weight: 900; letter-spacing: .07em; white-space: nowrap; }
+.logo span { color: var(--gold); }
+.nav-links { list-style: none; display: flex; flex-wrap: wrap; gap: 22px; margin: 0; padding: 0; }
+.nav-links a { color: var(--muted); font-size: .9rem; font-weight: bold; }
+.nav-links a:hover, .nav-links a:focus-visible { color: var(--gold); }
+.menu-toggle { display: none; background: none; border: 1px solid var(--border); border-radius: 8px; color: var(--text); min-width: 44px; min-height: 44px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 20px; border: 1px solid var(--gold); border-radius: 8px; color: #16130e; background: var(--gold); font-weight: bold; text-align: center; transition: background .2s, transform .2s; }
+.btn:hover:not(:disabled) { background: #f5d59b; transform: translateY(-2px); }
+.secondary-btn { background: transparent; color: var(--text); border-color: #777d88; }
+.secondary-btn:hover:not(:disabled) { background: var(--panel-light); }
+.text-link { color: var(--gold); text-decoration: underline; text-underline-offset: 4px; }
+.club-btn, .club-detail .game-link, .game-card.gs .btn, .game-card.fb .btn, .game-card.bjk .btn { background: var(--club-color); border-color: var(--club-color); color: #151515; }
+
+/* 3. Sinematik ana sayfa */
+.hero { min-height: 82vh; position: relative; isolation: isolate; display: grid; place-items: center; padding: 90px 24px; text-align: center; overflow: hidden; background: #18202b; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("images/istanbul/hero.webp") center 43% / cover no-repeat; animation: hero-zoom 12s ease-out both; }
+.hero-overlay { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #10121766, #101217b8 65%, #101217); pointer-events: none; }
+.hero-content { max-width: 850px; animation: fade-up .9s ease-out both; }
+.hero h1 { font-size: clamp(3rem, 10vw, 8rem); letter-spacing: -.055em; line-height: .9; margin: 22px 0; font-weight: 900; }
+.hero h2 { color: var(--gold); font-size: clamp(1.4rem, 3.2vw, 2.5rem); }
+.hero-content > p:not(.eyebrow) { color: #e0e2e7; max-width: 540px; margin: 0 auto 24px; }
+.hero-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.scroll-down { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); font-size: 1.5rem; color: var(--gold); padding: 6px 18px; }
+@keyframes fade-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes hero-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+
+/* 4. Hikâye ve kulüp kartları */
+.story-layout, .club-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: center; }
+.story-image { margin: 0; }
+.story-image img, .detail-image img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); background: var(--panel-light); }
+figcaption { font-size: .82rem; color: var(--muted); padding: 10px 0; }
+.club-grid, .gallery-grid, .places-grid, .stories-grid, .game-grid, .team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.club-card, .game-card, .team-card, .story-card, .place-card { min-width: 0; overflow: hidden; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); }
+.club-card { display: flex; flex-direction: column; border-top: 3px solid var(--club-color); transition: transform .25s, border-color .25s; }
+.club-card:hover { transform: translateY(-5px); border-color: var(--club-color); }
+.club-photo { position: relative; background: var(--club-bg); }
+.club-photo > img:first-child { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.club-photo .club-logo { position: absolute; left: 18px; bottom: 15px; width: 64px; height: 64px; padding: 7px; object-fit: contain; border-radius: 12px; background: #101217df; }
+.club-content { flex: 1; padding: 24px; display: flex; flex-direction: column; align-items: flex-start; }
+.club-content h3 { font-size: 1.6rem; }
+.foundation-year, .club-content .club-nickname { color: var(--club-color); font-weight: bold; }
+.club-content .btn { margin-top: auto; }
+.club-detail { padding: 28px; margin-bottom: 24px; background: var(--panel); border: 1px solid var(--border); border-left: 4px solid var(--club-color); border-radius: var(--radius); }
+.club-detail:nth-of-type(even) .detail-image { order: 2; }
+.detail-content h3 { font-size: 1.65rem; }
+.timeline { list-style: none; padding: 0 0 0 16px; margin: 20px 0; border-left: 2px solid var(--club-color); }
+.timeline li { padding: 5px 0; }
+.timeline strong { color: var(--club-color); }
+.gallery-grid figure { margin: 0; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.gallery-grid img, .stories-grid img, .places-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--panel-light); }
+.gallery-grid figcaption { padding: 10px 14px; }
+.story-card, .place-card { padding: 18px; }
+.story-card img, .place-card img { border-radius: 8px; margin-bottom: 14px; }
+.story-card p, .place-card p { color: var(--muted); }
+
+/* 5. Harita ve filtreler */
+.map-filters, .wordle-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 24px; }
+.filter-btn, .wordle-tab { min-height: 44px; padding: 8px 15px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); color: var(--text); font-weight: bold; }
+.filter-btn.active, .wordle-tab.active, .filter-btn[aria-pressed="true"], .wordle-tab[aria-pressed="true"] { background: var(--club-color, var(--gold)); color: #151515; border-color: var(--club-color, var(--gold)); }
+.map-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 28px; align-items: start; }
+.istanbul-map { position: relative; background: #263746; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; aspect-ratio: 2048 / 1085; }
+.istanbul-map > img { width: 100%; height: 100%; object-fit: fill; }
+#map-markers { position: absolute; inset: 0; pointer-events: none; }
+.map-marker { position: absolute; transform: translate(-50%, -50%); width: 32px; height: 32px; border-radius: 50%; border: 2px solid #fff; background: var(--club-bg, #54401b); color: #fff; font-weight: bold; font-size: .65rem; padding: 0; pointer-events: auto; box-shadow: 0 2px 8px #0008; }
+.map-marker.gs { background: #9e2432; }
+.map-marker.fb { background: #183b70; }
+.map-marker.bjk { background: #242424; }
+.map-marker:hover, .map-marker:focus-visible { z-index: 2; outline: 3px solid var(--gold); }
+.place-details { padding: 24px; min-height: 200px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); }
+.place-details img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; margin-bottom: 12px; }
+.place-details p { color: var(--muted); }
+
+/* 6. Oyunlar ve ortak form elemanları */
+.game-card { padding: 25px; display: flex; flex-direction: column; align-items: flex-start; border-top: 3px solid var(--club-color, var(--gold)); }
+.game-card p { color: var(--muted); }
+.game-card .btn { margin-top: auto; }
+.game-icon { font-size: 2.2rem; color: var(--club-color, var(--gold)); margin-bottom: 10px; }
+.wordle-container, .quiz-container { max-width: 650px; margin: auto; padding: 28px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); }
+.game-rules { max-width: 750px; margin: 0 auto 22px; background: var(--panel-light); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; }
+summary { cursor: pointer; font-weight: bold; min-height: 30px; }
+.game-rules p { margin: 8px 0; }
+.game-message { min-height: 26px; margin: 14px 0; text-align: center; color: var(--gold); font-weight: bold; }
+label { display: block; margin-bottom: 6px; font-weight: bold; }
+input, select { min-height: 44px; max-width: 100%; background: var(--bg); color: var(--text); border: 1px solid #777d88; padding: 9px 12px; border-radius: 8px; }
+
+/* 7. Wordle */
+.wordle-example { display: flex; gap: 10px; align-items: center; margin: 8px 0; }
+.wordle-example p { margin: 0; font-size: .86rem; }
+.wordle-board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; width: 100%; max-width: 330px; margin: 22px auto; }
+.wordle-row { display: contents; }
+.wordle-cell, .example-cell { display: grid; place-items: center; aspect-ratio: 1; background: var(--bg); border: 2px solid #68717f; font-weight: bold; font-size: clamp(1.1rem, 4vw, 1.65rem); text-transform: uppercase; }
+.example-cell { flex: 0 0 34px; width: 34px; font-size: 1rem; }
+.correct { background: #28643e !important; border-color: #28643e !important; color: #fff !important; }
+.present { background: #e4b94b !important; border-color: #e4b94b !important; color: #17130b !important; }
+.absent { background: #454c57 !important; border-color: #454c57 !important; color: #fff !important; }
+.wordle-cell.reveal { animation: flip .35s ease; }
+@keyframes flip { 0% { transform: rotateX(0); } 50% { transform: rotateX(90deg); } 100% { transform: rotateX(0); } }
+.wordle-form { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.wordle-form label { flex-basis: 100%; text-align: center; }
+#wordle-input { width: 160px; text-align: center; text-transform: uppercase; letter-spacing: .13em; }
+.wordle-keyboard { display: flex; flex-direction: column; gap: 6px; margin: 16px 0; }
+.keyboard-row { display: flex; justify-content: center; gap: 4px; }
+.key { flex: 1; min-width: 0; max-width: 48px; min-height: 43px; padding: 4px 0; border: 1px solid var(--border); border-radius: 5px; background: #333a47; color: var(--text); font-weight: bold; }
+.key.wide { flex: 1.5; max-width: 80px; font-size: .76rem; }
+.wordle-stats { display: flex; justify-content: space-between; margin: 18px 0 8px; }
+
+/* 8. Kör 11 — futbol sahası */
+.blind-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.pitch-container, .blind-controls, .result-panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.pitch-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+.pitch-heading h3 { margin: 0; }
+.formation { padding: 4px 10px; background: var(--panel-light); border-radius: 5px; font-weight: bold; white-space: nowrap; }
+.football-pitch { min-height: 490px; position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-around; gap: 18px; padding: 24px 12px; border: 2px solid #c5ddc6; border-radius: 6px; overflow: hidden; background: repeating-linear-gradient(0deg, #194b35 0, #194b35 65px, #215940 65px, #215940 130px); }
+.pitch-lines { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.halfway-line { position: absolute; top: 50%; width: 100%; border-top: 2px solid #c5ddc688; }
+.center-circle { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 105px; height: 105px; border: 2px solid #c5ddc688; border-radius: 50%; }
+.penalty-box { position: absolute; left: 24%; width: 52%; height: 14%; border: 2px solid #c5ddc688; }
+.penalty-box.top { top: -2px; }
+.penalty-box.bottom { bottom: -2px; }
+.pitch-row { display: flex; justify-content: space-evenly; align-items: center; gap: 5px; }
+.position { flex: 0 1 100px; width: 100px; min-width: 0; min-height: 70px; padding: 6px 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #fff; background: #102b21e8; border: 1px dashed #d1e2d4; border-radius: 9px; overflow-wrap: anywhere; }
+.position:hover:not(:disabled), .position.available { background: #315d43; border: 2px solid var(--gold); }
+.position-plus { font-size: 1.5rem; line-height: 1; }
+.position-label { font-size: .72rem; font-weight: bold; }
+.position.filled { border: 1px solid #fff; background: var(--club-bg, #27323b); opacity: 1; }
+.position .player-name { font-size: .78rem; font-weight: bold; line-height: 1.2; }
+.position img { width: 35px; height: 35px; object-fit: contain; }
+.blind-controls { text-align: center; }
+.dice { font-size: 4.5rem; line-height: 1.2; color: var(--gold); margin-bottom: 15px; }
+.dice.rolling { animation: dice-roll .45s ease; }
+@keyframes dice-roll { 0% { transform: rotate(0); } 50% { transform: rotate(150deg) scale(1.15); } 100% { transform: rotate(360deg); } }
+.player-card { min-height: 125px; margin-top: 20px; padding: 18px; border-radius: 10px; background: var(--panel-light); border-top: 3px solid var(--club-color, var(--gold)); }
+#player-image { width: 84px; height: 84px; margin: 0 auto 12px; object-fit: contain; }
+#player-club, #player-position { color: var(--muted); margin-bottom: 6px; }
+.squad-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+.stat { background: var(--panel-light); padding: 12px; border-radius: 8px; }
+.stat > span { font-size: 1.55rem; font-weight: bold; color: var(--gold); }
+.stat p { font-size: .82rem; margin: 0; }
+.squad-distribution { text-align: left; color: var(--muted); margin: 16px 0; }
+.squad-distribution p { display: flex; justify-content: space-between; margin-bottom: 5px; }
+.result-panel { margin-top: 20px; text-align: center; border-color: var(--gold); }
+
+/* 9. Quiz ve skorlar */
+#quiz-start select { width: 100%; margin-bottom: 16px; }
+.quiz-status { display: flex; justify-content: space-between; gap: 12px; }
+progress { width: 100%; height: 12px; accent-color: var(--club-color, var(--gold)); }
+#quiz-progress { margin-bottom: 22px; }
+.quiz-options { display: grid; gap: 10px; margin: 18px 0; }
+.quiz-options button { min-height: 48px; padding: 12px 16px; border: 1px solid #626b79; border-radius: 8px; background: var(--panel-light); color: var(--text); text-align: left; }
+.quiz-options button:hover:not(:disabled) { border-color: var(--gold); }
+.quiz-options .wrong { background: #852d35; border-color: #bd626b; color: white; }
+#quiz-feedback { min-height: 26px; color: var(--gold); }
+.leaderboard { max-width: 750px; margin: auto; display: grid; gap: 12px; }
+.leaderboard-row { display: flex; align-items: center; gap: 18px; padding: 18px; background: var(--panel); border: 1px solid var(--border); border-left: 4px solid var(--club-color); border-radius: 10px; }
+.leaderboard-row img { width: 50px; height: 50px; object-fit: contain; }
+.leaderboard-info { flex: 1; min-width: 0; }
+.leaderboard-info h3 { font-size: 1rem; margin-bottom: 6px; }
+.leaderboard-row strong { color: var(--club-color); font-size: 1.3rem; }
+.leaderboard-note { text-align: center; color: var(--muted); margin: 20px 0; }
+#reset-scores { display: flex; margin: auto; }
+
+/* 10. Ekip, kaynaklar ve alt bilgi */
+.team-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.team-card { padding: 20px 12px; text-align: center; }
+.team-avatar { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%; background: var(--panel-light); border: 1px solid var(--gold); color: var(--gold); font-size: 1.6rem; font-weight: bold; }
+.team-card p { font-size: .83rem; color: var(--gold); }
+.team-card small { color: var(--muted); }
+.credits { max-width: 850px; margin: 36px auto 0; }
+.credits details { padding: 14px 16px; margin-top: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; }
+.credits details p { margin-top: 10px; color: var(--muted); }
+.credits a { color: var(--gold); text-decoration: underline; overflow-wrap: anywhere; }
+.footer { background: #0a0c10; border-top: 1px solid var(--border); padding: 36px 24px 20px; }
+.footer-content, .footer-bottom { max-width: 1192px; margin: auto; }
+.footer-content { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 24px; }
+.footer-brand h2 { font-size: 1.35rem; color: var(--gold); }
+.footer-links { display: flex; flex-direction: column; gap: 6px; }
+.footer p, .footer a { color: var(--muted); font-size: .86rem; }
+.footer a:hover { color: var(--gold); }
+.footer-bottom { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid var(--border); padding-top: 18px; margin-top: 24px; }
+noscript { display: block; padding: 18px; text-align: center; background: #492c19; color: white; }
+
+/* 11. Tablet ve telefon uyumluluğu */
+@media (max-width: 900px) {
+    .menu-toggle { display: block; }
+    .navbar { flex-wrap: wrap; }
+    .nav-links { display: none; width: 100%; flex-direction: column; gap: 0; }
+    .nav-links.open, .nav-links.active, .menu-toggle[aria-expanded="true"] + .nav-links { display: flex; }
+    .nav-links a { display: block; padding: 12px 0; border-top: 1px solid var(--border); }
+    .club-grid, .gallery-grid, .places-grid, .stories-grid, .game-grid, .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .story-layout, .club-detail, .map-layout { grid-template-columns: 1fr; }
+    .club-detail:nth-of-type(even) .detail-image { order: 0; }
+    .blind-layout { grid-template-columns: 1fr; }
+    .pitch-container { width: 100%; max-width: 650px; margin: auto; }
+}
+@media (max-width: 560px) {
+    .section { padding: 46px 16px; }
+    .navbar { padding: 10px 16px; }
+    .hero { min-height: 75vh; padding: 70px 16px; }
+    .hero h1 { font-size: clamp(2.8rem, 12vw, 4.5rem); }
+    .hero-buttons .btn { width: 100%; }
+    .club-grid, .places-grid, .stories-grid, .game-grid { grid-template-columns: 1fr; }
+    .gallery-grid, .team-grid { gap: 10px; }
+    .club-detail, .wordle-container, .quiz-container, .pitch-container, .blind-controls, .place-details { padding: 14px; }
+    .wordle-tabs { gap: 6px; }
+    .wordle-tab { padding: 7px 10px; font-size: .83rem; }
+    .keyboard-row { gap: 3px; }
+    .key { font-size: .85rem; min-height: 40px; }
+    .football-pitch { min-height: 390px; padding: 15px 5px; }
+    .position { flex-basis: 72px; min-height: 58px; }
+    .position .player-name { font-size: .67rem; }
+    .center-circle { width: 75px; height: 75px; }
+    .leaderboard-row { padding: 12px; gap: 10px; }
+    .leaderboard-row img { width: 36px; height: 36px; }
+    .footer-content { grid-template-columns: 1fr; gap: 16px; }
+    .footer-bottom { flex-wrap: wrap; }
+}
+/* Kullanıcı hareket azaltma tercihini etkinleştirdiyse animasyonları kapat. */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* 12. United Stories ve scroll animasyonları */
+.story-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 12px; }
+.story-count { text-align: center; color: var(--muted); font-size: .85rem; margin-bottom: 22px; }
+.story-card { border-top: 3px solid var(--club-color, var(--gold)); align-self: start; }
+.story-card.united { grid-column: 1 / -1; }
+.story-card.united img { aspect-ratio: 16 / 7; object-fit: contain; }
+.story-card .story-meta { color: var(--club-color, var(--gold)); font-size: .8rem; font-weight: bold; }
+.story-card .story-type { font-size: .75rem; color: var(--muted); }
+.story-read { margin: 12px 0; }
+.story-read summary { cursor: pointer; font-weight: bold; color: var(--gold); padding: 10px 0; min-height: 44px; }
+.story-read p { margin-top: 10px; }
+.story-photo-note { display: block; color: var(--muted); font-size: .72rem; }
+.scroll-animated { animation: scroll-enter .55s ease-out; }
+@keyframes scroll-enter {
+    from { opacity: .35; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 560px) {
+    .story-filters { gap: 6px; }
+    .story-filters .filter-btn { font-size: .82rem; padding: 8px 10px; }
+    .story-card.united img { aspect-ratio: 4 / 3; }
+}
+
+/* Yayın: klavye kullanıcıları için içeriğe geçiş. */
+.skip-link { position: fixed; top: 10px; left: 10px; z-index: 1000; padding: 12px 16px; color: #101217; background: #e1bd79; border-radius: 6px; transform: translateY(-160%); }
+.skip-link:focus { transform: translateY(0); }
+
+/* Çok dar ekranlarda saha ve kontrol paneli taşmasın. */
+@media (max-width: 900px) {
+    .blind-layout { grid-template-columns: minmax(0, 1fr); }
+    .pitch-container, .blind-controls { min-width: 0; }
+}
+@media (max-width: 360px) {
+    .pitch-heading { flex-wrap: wrap; }
+    .position { flex-basis: 0; flex-grow: 1; }
+    .pitch-row.goalkeeper .position { flex-grow: 0; flex-basis: 65px; }
+    .position-label { font-size: .62rem; }
+}
