@@ -109,3 +109,5 @@ Bu dosya site kodunda yer alan kaynak bağlantılarını toplar. Bağlantıları
 - Önceki Köyiçi heykeli yerine fotoğrafı doğrulanmış İskele Meydanı heykeli seçilmiştir.
 
 12 Aralık 2026: RAMS Park dış cephe (`images/galatasaray/stadium.webp`) ve tribün içi (`images/galatasaray/stadium-01.webp`) fotoğrafları kullanıcı tarafından gönderilen yeni görsellerle değiştirildi. WebP formatında optimize edildi. Fotoğrafçı ve kullanım izni bilgisi teyit bekliyor.
+
+12 Aralık 2026: RAMS Park maç atmosferi fotoğrafı (`images/galatasaray/stadium-02.webp`) kullanıcı tarafından gönderilen yeni tribün fotoğrafıyla değiştirildi. WebP, 1200 × 1600 piksel. Fotoğrafçı ve kullanım izni bilgisi teyit bekliyor.
