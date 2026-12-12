@@ -96,3 +96,8 @@ Bu dosya site kodunda yer alan kaynak bağlantılarını toplar. Bağlantıları
 | `images/logos/gs.png` | Teyit bekliyor | Teyit bekliyor |
 
 | `images/logos/istanbul-united.webp` | Ekip tarafından sağlanan amblem | Teyit bekliyor |
+
+## Ana sayfa — lisanslı Boğaz fotoğrafı
+- Mehmet Bilgin, *Bosphorus Bridge, Istanbul - Turkey*, 13 Ekim 2017. 2048 × 1152 px.
+- Kaynak: https://commons.wikimedia.org/wiki/File:Bosphorus_Bridge,_Istanbul_-_Turkey.jpg
+- Lisans: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/). Wikimedia Commons üzerinden gösterilir; CSS ile ekrana sığacak şekilde kırpılır. Yerel eski fotoğraf bağlantı hatalarında yedektir; onun izin durumu henüz teyit edilmemiştir.

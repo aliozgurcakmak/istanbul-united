@@ -56,7 +56,7 @@ section { scroll-margin-top: 10px; }
 .secondary-btn { background: transparent; color: var(--text); border-color: #777d88; }
 .secondary-btn:hover:not(:disabled) { background: var(--panel-light); }
 .text-link { color: var(--gold); text-decoration: underline; text-underline-offset: 4px; }
-.club-btn, .club-detail .game-link, .game-card.gs .btn, .game-card.fb .btn, .game-card.bjk .btn { background: var(--club-color); border-color: var(--club-color); color: #151515; }
+.club-btn, .club-detail .game-link, .game-card.gs .btn, .game-card.fb .btn, .game-card.bjk .btn { background: var(--gold); border-color: var(--gold); color: #16130e; }
 
 /* 3. Sinematik ana sayfa */
 .hero { min-height: 82vh; position: relative; isolation: isolate; display: grid; place-items: center; padding: 90px 24px; text-align: center; overflow: hidden; background: #18202b; }
@@ -380,3 +380,26 @@ html { scroll-behavior: auto; }
     .section { padding-top: 30px; padding-bottom: 38px; }
     .home-discover { padding-top: 0; }
 }
+
+/* Beyza'nın UI/UX incelemesi — ortak buton, Wordle rehberi ve harita zoom. */
+.club-btn:hover, .club-detail .game-link:hover, .game-card.gs .btn:hover, .game-card.fb .btn:hover, .game-card.bjk .btn:hover { background: #f5d59b; border-color: #f5d59b; }
+.wordle-legend { margin-top: 20px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
+.wordle-legend h2 { font-size: 1rem; margin-bottom: 10px; letter-spacing: 0; }
+.wordle-legend .wordle-example:last-child { margin-bottom: 0; }
+.wordle-cell.reveal { animation-duration: .18s; }
+.home-photo figcaption a { text-decoration: underline; text-underline-offset: 2px; }
+.home-photo figcaption { font-size: .78rem; color: var(--muted); line-height: 1.45; }
+.map-layout { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.map-view { min-width: 0; }
+.map-zoom-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.map-zoom-controls .btn { padding: 6px 13px; min-width: 44px; }
+#map-zoom-in, #map-zoom-out { font-size: 1.25rem; }
+#map-zoom-value { min-width: 64px; text-align: center; font-weight: bold; }
+.map-zoom-help { color: var(--muted); font-size: .85rem; margin-bottom: 10px; }
+.map-viewport { width: 100%; aspect-ratio: 2048 / 1085; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: #263746; }
+.map-viewport.zoomed { overflow: auto; cursor: grab; }
+.map-viewport.dragging { cursor: grabbing; user-select: none; }
+.map-viewport .istanbul-map { width: 100%; max-width: none; border: 0; border-radius: 0; }
+.map-viewport .istanbul-map > img { user-select: none; }
+@media (max-width: 900px) { .map-layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .wordle-cell.reveal { animation: none; } .wordle-legend { padding: 12px; } .map-viewport { aspect-ratio: 4 / 3; } }

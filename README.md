@@ -77,3 +77,9 @@ Site yalnızca futbol tarihi, stadyumlar, şehir kültürü ve oyunlar üzerine 
 - [UI tasarım kararları](UI-TASARIM-KARARLARI.md)
 - [Tam içerik envanteri](SITE-ICERIGI.md)
 - Normal HTML bağlantıları; her sayfaya ayrı URL ve başlık. Wordle turu sessionStorage, ortak puanlar localStorage. Sade tipografi, daha az dekoratif animasyon, Türkçe menü. Telif ve gizlilik notları her sayfadan erişilebilir.
+
+## v2.1 — Beyza'nın UI/UX revizyonları
+- Koyu tema, navigasyon ve kulüp kimlikleri korundu; ana kulüp ve oyun butonları ortak altın tonunda.
+- Ana sayfada lisanslı yüksek çözünürlüklü Boğaz fotoğrafı ve kaynak kredisi; yüklenemezse yerel görsel.
+- Üç Wordle sayfasında sürekli görünür renk rehberi. Oyun tahtası bir kez kurulur, harf girişlerinde sadece aktif satır güncellenir. Taslak kayıtları 180 ms gecikmeyle yapılır.
+- Haritada %100–%400 zoom, 50 yüzde puanlık adımlar, sıfırlama, doğal dokunmatik kaydırma ve fareyle sürükleme. Şematik koordinatlar korunur.

@@ -76,6 +76,60 @@ function initUnitedMap() {
 
     let activeFilter = 'all';
     let selectedId = null;
+    const viewport = document.getElementById('map-viewport');
+    const zoomIn = document.getElementById('map-zoom-in');
+    const zoomOut = document.getElementById('map-zoom-out');
+    const zoomReset = document.getElementById('map-zoom-reset');
+    const zoomValue = document.getElementById('map-zoom-value');
+    let zoom = 1;
+
+    // Harita resmi ve işaretçiler aynı kapsayıcıda büyür.
+    // Yüzde konumlar korunur; yakın işaretçiler yeni ölçeğe göre gruplanır.
+    function setMapZoom(nextZoom) {
+        if (!viewport) return;
+        const previous = zoom;
+        const oldWidth = map.clientWidth || 1;
+        const oldHeight = map.clientHeight || 1;
+        const centerX = previous === 1 ? 0.52 : (viewport.scrollLeft + viewport.clientWidth / 2) / oldWidth;
+        const centerY = previous === 1 ? 0.70 : (viewport.scrollTop + viewport.clientHeight / 2) / oldHeight;
+
+        zoom = Math.max(1, Math.min(4, nextZoom));
+        map.style.width = zoom * 100 + '%';
+        viewport.classList.toggle('zoomed', zoom > 1);
+        viewport.scrollLeft = zoom === 1 ? 0 : centerX * map.clientWidth - viewport.clientWidth / 2;
+        viewport.scrollTop = zoom === 1 ? 0 : centerY * map.clientHeight - viewport.clientHeight / 2;
+        if (zoomValue) zoomValue.textContent = zoom * 100 + '%';
+        if (zoomIn) zoomIn.disabled = zoom >= 4;
+        if (zoomOut) zoomOut.disabled = zoom <= 1;
+        if (zoomReset) zoomReset.disabled = zoom === 1;
+        displayMarkers();
+    }
+
+    if (viewport && zoomIn && zoomOut && zoomReset) {
+        zoomIn.addEventListener('click', () => setMapZoom(zoom + 0.5));
+        zoomOut.addEventListener('click', () => setMapZoom(zoom - 0.5));
+        zoomReset.addEventListener('click', () => setMapZoom(1));
+        // Fare ile sürükleme; telefonda tarayıcının doğal kaydırması kullanılır.
+        let drag = null;
+        viewport.addEventListener('pointerdown', event => {
+            if (event.pointerType !== 'mouse' || event.button !== 0 || zoom === 1 || event.target.closest('button')) return;
+            drag = { x: event.clientX, y: event.clientY, left: viewport.scrollLeft, top: viewport.scrollTop };
+            viewport.setPointerCapture(event.pointerId);
+            viewport.classList.add('dragging');
+        });
+        viewport.addEventListener('pointermove', event => {
+            if (!drag) return;
+            viewport.scrollLeft = drag.left - (event.clientX - drag.x);
+            viewport.scrollTop = drag.top - (event.clientY - drag.y);
+        });
+        function stopDrag() {
+            drag = null;
+            viewport.classList.remove('dragging');
+        }
+        viewport.addEventListener('pointerup', stopDrag);
+        viewport.addEventListener('pointercancel', stopDrag);
+        viewport.addEventListener('lostpointercapture', stopDrag);
+    }
 
     // Filtreye uygun mekânları döndürür.
     function visiblePlaces() {
@@ -210,6 +264,7 @@ function initUnitedMap() {
     window.addEventListener('resize', displayMarkers);
     resetDetails();
     displayPlaces();
+    if (viewport) setMapZoom(1);
 }
 
 // HTML'de script etiketi defer ile çağrıldığı için DOM hazırdır.
@@ -344,10 +399,19 @@ function initUnitedWordle() {
     } catch (error) {
         // Depolama engellenirse oyun sayfa içinde çalışmaya devam eder.
     }
+    let draftSaveTimer;
     function saveWordleSession() {
+        clearTimeout(draftSaveTimer);
         try { sessionStorage.setItem(wordleSessionKey, JSON.stringify(games)); }
         catch (error) { /* Oyun depolama olmadan da çalışır. */ }
     }
+
+    // Harf girişinde depolamaya her seferinde yazmak yerine kısa süre bekle.
+    function scheduleDraftSave() {
+        clearTimeout(draftSaveTimer);
+        draftSaveTimer = setTimeout(saveWordleSession, 180);
+    }
+    window.addEventListener('pagehide', saveWordleSession);
 
     function normalize(text) {
         return text.normalize('NFC').toLocaleUpperCase('tr-TR');
@@ -361,32 +425,49 @@ function initUnitedWordle() {
             message: 'Beş harfli bir kelime gir.' };
     }
 
-    // 6 x 5 oyun alanı: HTML elemanlarını JS ile oluştur.
-    function updateWordleBoard(animate = false) {
-        const game = games[activeClub];
+    // 30 kutuyu yalnızca başlangıçta oluştur; oyun boyunca aynı elemanları kullan.
+    const cells = [];
+    function createWordleBoard() {
         board.innerHTML = '';
         for (let row = 0; row < 6; row++) {
             const line = document.createElement('div');
             line.className = 'wordle-row';
+            cells[row] = [];
             for (let col = 0; col < 5; col++) {
                 const cell = document.createElement('div');
                 cell.className = 'wordle-cell';
-                const entry = game.guesses[row];
-                if (entry) {
-                    cell.textContent = entry.word[col];
-                    cell.classList.add(entry.result[col]);
-                    if (animate && row === game.guesses.length - 1) cell.classList.add('reveal');
-                    cell.setAttribute('aria-label', `${row + 1}. tahmin, ${entry.word[col]}: ${statusLabels[entry.result[col]]}`);
-                } else if (!game.finished && row === game.guesses.length) {
-                    cell.textContent = game.draft[col] || '';
-                    cell.setAttribute('aria-label', `${row + 1}. tahmin, ${col + 1}. harf: ${cell.textContent || 'boş'}`);
-                } else {
-                    cell.setAttribute('aria-label', `${row + 1}. tahmin, ${col + 1}. harf: boş`);
-                }
+                cells[row].push(cell);
                 line.appendChild(cell);
             }
             board.appendChild(line);
         }
+    }
+
+    function updateWordleCell(row, col, animate = false) {
+        const game = games[activeClub];
+        const cell = cells[row][col];
+        const entry = game.guesses[row];
+        const letter = entry ? entry.word[col] : (!game.finished && row === game.guesses.length ? game.draft[col] || '' : '');
+        const status = entry ? entry.result[col] : '';
+        cell.textContent = letter;
+        cell.className = 'wordle-cell' + (status ? ' ' + status : '') + (animate ? ' reveal' : '');
+        cell.setAttribute('aria-label', row + 1 + '. tahmin, ' + (entry ? letter + ': ' + statusLabels[status] : col + 1 + '. harf: ' + (letter || 'boş')));
+    }
+
+    function updateWordleBoard(animate = false) {
+        for (let row = 0; row < 6; row++) {
+            for (let col = 0; col < 5; col++) {
+                updateWordleCell(row, col, animate && row === games[activeClub].guesses.length - 1);
+            }
+        }
+    }
+
+    // Yazarken yalnızca açık olan tahmin satırındaki beş kutu güncellenir.
+    function updateDraftRow() {
+        const game = games[activeClub];
+        const row = game.guesses.length;
+        if (game.finished || row >= 6) return;
+        for (let col = 0; col < 5; col++) updateWordleCell(row, col);
     }
 
     // Türkçe Q klavye: I ve İ farklı harflerdir.
@@ -506,16 +587,16 @@ function initUnitedWordle() {
         if (letter === '⌫') game.draft = game.draft.slice(0, -1);
         else if (game.draft.length < 5) game.draft += letter;
         input.value = game.draft;
-        updateWordleBoard();
-        saveWordleSession();
+        updateDraftRow();
+        scheduleDraftSave();
     }
 
     input.addEventListener('input', () => {
         const game = games[activeClub];
         game.draft = normalize(input.value).slice(0, 5);
         input.value = game.draft;
-        updateWordleBoard();
-        saveWordleSession();
+        updateDraftRow();
+        scheduleDraftSave();
     });
     form.addEventListener('submit', event => {
         event.preventDefault();
@@ -530,6 +611,7 @@ function initUnitedWordle() {
         renderWordle();
     });
 
+    createWordleBoard();
     createKeyboard();
     selectClub(Object.hasOwn(words, section.dataset.club) ? section.dataset.club : 'gs');
 }
@@ -1201,3 +1283,16 @@ function initScrollAnimations() {
 initUnitedStories();
 initMobileMenu();
 // Sayfa geçişleri normal bağlantılarla yapılır; dekoratif kaydırma animasyonu kapalı.
+
+/* Ana sayfa görseli: bağlantı başarısız olursa yerel fotoğrafı göster. */
+const homePhoto = document.getElementById('home-bosphorus');
+if (homePhoto) {
+    function useLocalPhoto() {
+        homePhoto.removeAttribute('srcset');
+        homePhoto.src = 'images/istanbul/hero.webp';
+        homePhoto.alt = 'İstanbul Boğazı ve Rumeli Hisarı';
+        document.getElementById('home-photo-credit').textContent = 'İstanbul Boğazı · Yedek proje görseli; kullanım izni teyit bekliyor.';
+    }
+    homePhoto.addEventListener('error', useLocalPhoto, { once: true });
+    if (homePhoto.complete && !homePhoto.naturalWidth) useLocalPhoto();
+}

@@ -21,3 +21,8 @@ Marka ve futbol odaklı içerik düzenlemesi yapıldı. Önceki tarayıcı testi
 - HTML bağlantıları ve sayfa içi hedefler statik olarak kontrol edildi.
 - JS sözdizimi, 40 quiz sorusu, 57 oyuncu, 10 hikâye ve 15 mekân sayısı kontrol edildi.
 - Tarayıcıda v2.0 uçtan uca oyun, responsive, favicon ve gerçek storage testleri henüz gerçekleştirilmedi.
+
+## v2.1 — Beyza'nın revizyonları
+- Wordle kutuları ilk yüklemede oluşturulur; aktif satır güncellemesi ve mobil animasyon azaltımı eklendi. Gerçek cihazda performans ölçümü henüz yapılmadı.
+- Harita zoom kontrolleri, merkez koruma ve fare sürükleme eklendi. Gerçek tarayıcıda kaydırma, işaretçi seçimi ve mobil test tekrarlanmalı.
+- Lisanslı ana sayfa görseli uzak sunucudan yüklenir; başarısız olursa yerel görsel gösterilir. Canlı yayın yüklemesi henüz doğrulanmadı.
