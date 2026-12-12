@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Beşiktaş için beş harfli kelime oyunu.">
+    <meta name="theme-color" content="#101217">
+    <title>BJK Wordle | İstanbul United</title>
+    <link rel="icon" href="images/logos/istanbul-united.webp" type="image/webp">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Ana içeriğe geç</a>
+    <header class="header">
+        <nav class="navbar" aria-label="Ana menü">
+            <a href="index.html" class="logo" aria-label="İstanbul United ana sayfa">
+                <img class="brand-emblem" src="images/logos/istanbul-united.webp" alt="" width="44" height="44">
+                <span class="brand-wordmark">İstanbul <strong>United</strong></span>
+            </a>
+            <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Menüyü aç" aria-controls="nav-links" aria-expanded="false">☰</button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Ana sayfa</a></li>
+                <li><a href="kulupler.html">Kulüpler</a></li>
+                <li><a href="galeri.html">Galeri</a></li>
+                <li><a href="harita.html">Harita</a></li>
+                <li><a href="hikayeler.html">Hikâyeler</a></li>
+                <li><a href="oyunlar.html" class="current-group">Oyunlar</a></li>
+                <li><a href="skorlar.html">Skorlar</a></li>
+                <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main-content" tabindex="-1">
+<section id="wordle" data-club="bjk" class="section wordle-section">
+<div class="section-heading"><h1 id="wordle-title">BJK Wordle</h1><p>Altı denemede beş harfli kelimeyi bul.</p></div><div class="wordle-container"><nav class="wordle-tabs" aria-label="Wordle kulübü"><a class="wordle-tab " href="gs-wordle.html">GS Wordle</a>
+<a class="wordle-tab " href="fb-wordle.html">FB Wordle</a>
+<a class="wordle-tab active" href="bjk-wordle.html" aria-current="page">BJK Wordle</a></nav><details class="game-rules"><summary>Nasıl oynanır?</summary><p>Beş harfli kelimeyi altı tahminde bul.</p><div class="wordle-example"><span class="example-cell correct">A</span><p>Harf doğru ve doğru konumda.</p></div><div class="wordle-example"><span class="example-cell present">S</span><p>Harf doğru fakat yanlış konumda.</p></div><div class="wordle-example"><span class="example-cell absent">T</span><p>Bu harf kelimede bulunmuyor.</p></div></details><div id="wordle-board" class="wordle-board" role="group" aria-label="Wordle tahmin tablosu"></div><form id="wordle-form" class="wordle-form"><label for="wordle-input">Kelime tahminin</label><input type="text" id="wordle-input" maxlength="5" minlength="5" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="5 HARF" required><button type="submit" class="btn">Tahmin Et</button></form><p id="wordle-message" class="game-message" role="status" aria-live="polite"></p><div id="wordle-keyboard" class="wordle-keyboard"></div><div class="wordle-stats"><p>Deneme: <span id="wordle-attempts">0</span>/6</p><p>Puan: <span id="wordle-score">0</span></p></div><button id="wordle-reset" type="button" class="btn secondary-btn">Yeni Oyun</button></div>
+<p class="page-actions"><a class="text-link" href="oyunlar.html">← Tüm oyunlar</a><a class="text-link" href="skorlar.html">Kulüp puanları →</a></p></section>
+    </main>
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a class="footer-logo" href="index.html"><img class="brand-emblem" src="images/logos/istanbul-united.webp" alt="" width="44" height="44"><h2>İstanbul United</h2></a>
+                <p>Işık Üniversitesi · MISY2213 final projesi</p>
+            </div>
+            <div class="footer-links">
+                <a href="kulupler.html">Kulüpler</a>
+                <a href="harita.html">Harita</a>
+                <a href="oyunlar.html">Oyunlar</a>
+            </div>
+            <div class="footer-links">
+                <a href="hakkimizda.html">Ekip ve kaynaklar</a>
+                <a href="hakkimizda.html#telif">Telif ve görsel hakları</a>
+                <a href="hakkimizda.html#gizlilik">Gizlilik ve skorlar</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 İstanbul United proje ekibi. Kulüp armaları ve üçüncü taraf görselleri ilgili hak sahiplerine aittir. Bağımsız öğrenci projesi.</p>
+            <a href="#main-content">Yukarı dön ↑</a>
+        </div>
+    </footer>
+    <noscript><p class="noscript-note">Harita, dinamik hikâyeler ve oyunlar için JavaScript etkin olmalıdır.</p></noscript>
+</body>
+</html>

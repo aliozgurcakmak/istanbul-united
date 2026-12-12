@@ -6,3 +6,5 @@ Harita şematiktir. Papazın Çayırı ve güncel FB stadyumu aynı tarihsel çe
 Fotoğraf sahipliği, orijinal URL ve izin durumları doğrulanmamıştır. SOURCES.md dosyasındaki envanteri yayın öncesi tamamlayın.
 
 Yeni İstanbul United amblemi ekip tarafından sağlandı; 112×112 WebP olarak eklendi. Önceki illüstrasyon gösterimden çıkarıldı; kaynak dosya arşivde korunuyor. Amblem kullanım izni teyit edilmeli.
+
+V2.0: Her kulüp için ayrı sayfa ve 9 fotoğraflı galeri. Footer telif ve hak sahipliği uyarısı içerir.

@@ -15,3 +15,9 @@ Ağ navigasyonu test ortamında engellendi; bu nedenle Chromium testleri HTML/CS
 
 ## v1.1 kontrol notu
 Marka ve futbol odaklı içerik düzenlemesi yapıldı. Önceki tarayıcı testi v1.0’a aittir; canlı v1.1 üzerinde mobil navigasyon, logo ve favicon ile oyun akışları tekrar kontrol edilmelidir.
+
+## v2.0 statik kontroller
+- 16 HTML sayfası, benzersiz sayfa içi ID'ler ve sayfa başına bir H1.
+- HTML bağlantıları ve sayfa içi hedefler statik olarak kontrol edildi.
+- JS sözdizimi, 40 quiz sorusu, 57 oyuncu, 10 hikâye ve 15 mekân sayısı kontrol edildi.
+- Tarayıcıda v2.0 uçtan uca oyun, responsive, favicon ve gerçek storage testleri henüz gerçekleştirilmedi.

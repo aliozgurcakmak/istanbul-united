@@ -214,6 +214,10 @@ function initUnitedMap() {
 
 // HTML'de script etiketi defer ile çağrıldığı için DOM hazırdır.
 initUnitedMap();
+const requestedMapClub = new URLSearchParams(location.search).get('kulup');
+if (['gs', 'fb', 'bjk'].includes(requestedMapClub)) {
+    document.querySelector('#map .filter-btn[data-filter="' + requestedMapClub + '"]')?.click();
+}
 
 // ============================================================
 // UNITED WORDLE - Üç kulüp, üç bağımsız oyun (Vanilla JS)
@@ -319,12 +323,31 @@ function initUnitedWordle() {
     const attempts = document.getElementById('wordle-attempts');
     const score = document.getElementById('wordle-score');
     const reset = document.getElementById('wordle-reset');
-    const tabs = section.querySelectorAll('.wordle-tab');
+    const tabs = section.querySelectorAll('button.wordle-tab');
     if (!board || !keyboard || !form || !input || !message || !title || !attempts || !score || !reset) return;
     const submit = form.querySelector('button[type="submit"]');
 
     let activeClub = 'gs';
     const games = {}; // Her kulübün tahminleri ayrı tutulur.
+    const wordleSessionKey = 'istanbulUnitedWordleSession';
+    try {
+        const stored = JSON.parse(sessionStorage.getItem(wordleSessionKey) || '{}');
+        for (const club of Object.keys(words)) {
+            const game = stored[club];
+            if (game && words[club].map(normalize).includes(game.answer)
+                && Array.isArray(game.guesses) && game.guesses.length <= 6
+                && typeof game.draft === 'string' && typeof game.finished === 'boolean'
+                && Number.isFinite(game.points) && typeof game.message === 'string') {
+                games[club] = game;
+            }
+        }
+    } catch (error) {
+        // Depolama engellenirse oyun sayfa içinde çalışmaya devam eder.
+    }
+    function saveWordleSession() {
+        try { sessionStorage.setItem(wordleSessionKey, JSON.stringify(games)); }
+        catch (error) { /* Oyun depolama olmadan da çalışır. */ }
+    }
 
     function normalize(text) {
         return text.normalize('NFC').toLocaleUpperCase('tr-TR');
@@ -426,6 +449,7 @@ function initUnitedWordle() {
         message.textContent = game.message;
         updateWordleBoard(animate);
         updateKeyboard();
+        saveWordleSession();
     }
 
     function selectClub(club) {
@@ -483,6 +507,7 @@ function initUnitedWordle() {
         else if (game.draft.length < 5) game.draft += letter;
         input.value = game.draft;
         updateWordleBoard();
+        saveWordleSession();
     }
 
     input.addEventListener('input', () => {
@@ -490,6 +515,7 @@ function initUnitedWordle() {
         game.draft = normalize(input.value).slice(0, 5);
         input.value = game.draft;
         updateWordleBoard();
+        saveWordleSession();
     });
     form.addEventListener('submit', event => {
         event.preventDefault();
@@ -505,7 +531,7 @@ function initUnitedWordle() {
     });
 
     createKeyboard();
-    selectClub('gs');
+    selectClub(Object.hasOwn(words, section.dataset.club) ? section.dataset.club : 'gs');
 }
 
 initUnitedWordle();
@@ -871,7 +897,7 @@ function initUnitedQuiz() {
 
         // ORTAK İSTANBUL FUTBOL TARİHİ - 10 soru
         ['all', 'Üç büyükler arasında kuruluş yılı en eski olan kulüp hangisidir?', 'Beşiktaş', 'Galatasaray', 'Fenerbahçe', 'Üçü aynı yıl kuruldu', 'bjk'],
-        ['all', 'İstanbul’un üç büyüklerinden hangisi 2000 yılında UEFA Kupası’nı kazandı?', 'Galatasaray', 'Fenerbahçe', 'Beşiktaş', 'İstanbulspor', 'gsEurope'],
+        ['all', 'Üç büyüklerden hangisi 2000 yılında UEFA Kupası’nı kazandı?', 'Galatasaray', 'Fenerbahçe', 'Beşiktaş', 'İstanbulspor', 'gsEurope'],
         ['all', 'İstanbul’un üç büyük futbol kulübü hangileridir?', 'Galatasaray, Fenerbahçe, Beşiktaş', 'Galatasaray, Kasımpaşa, Başakşehir', 'Beşiktaş, Bursaspor, Trabzonspor', 'Fenerbahçe, Göztepe, Altay', 'cityFootball'],
         ['all', 'Kadıköy’de iç saha maçlarını oynayan üç büyük kulüpten hangisidir?', 'Fenerbahçe', 'Galatasaray', 'Beşiktaş', 'Hiçbiri', 'cityFootball'],
         ['all', 'Bugünkü Süper Lig’in temelini oluşturan Millî Lig hangi yıl başladı?', '1959', '1923', '1947', '1967', 'league'],
@@ -1092,7 +1118,8 @@ function initUnitedStories() {
         button.addEventListener('click', () => filterStories(club));
         filters.appendChild(button);
     });
-    filterStories('all');
+    const requestedClub = new URLSearchParams(location.search).get('kulup');
+    filterStories(Object.hasOwn(clubNames, requestedClub) ? requestedClub : 'all');
 
     // Proje ambleminin açıklamasını güncelle.
     const intro = document.querySelector('#united-story .story-image');
@@ -1146,7 +1173,7 @@ function initMobileMenu() {
             setMenu(false);
         }
     });
-    window.matchMedia('(max-width: 900px)').addEventListener('change', () => setMenu(false));
+    window.matchMedia('(max-width: 1050px)').addEventListener('change', () => setMenu(false));
     setMenu(false);
 }
 
@@ -1173,4 +1200,4 @@ function initScrollAnimations() {
 
 initUnitedStories();
 initMobileMenu();
-initScrollAnimations();
+// Sayfa geçişleri normal bağlantılarla yapılır; dekoratif kaydırma animasyonu kapalı.

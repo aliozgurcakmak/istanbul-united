@@ -91,7 +91,6 @@ Bu dosya site kodunda yer alan kaynak bağlantılarını toplar. Bağlantıları
 | `images/istanbul/hero.webp` | Teyit bekliyor | Teyit bekliyor |
 | `images/istanbul/map.png` | Teyit bekliyor | Teyit bekliyor |
 | `images/istanbul/map.svg` | Teyit bekliyor | Teyit bekliyor |
-| `images/istanbul/united.webp` | Teyit bekliyor | Teyit bekliyor |
 | `images/logos/bjk.png` | Teyit bekliyor | Teyit bekliyor |
 | `images/logos/fb.png` | Teyit bekliyor | Teyit bekliyor |
 | `images/logos/gs.png` | Teyit bekliyor | Teyit bekliyor |

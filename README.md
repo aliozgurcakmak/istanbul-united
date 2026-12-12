@@ -1,6 +1,6 @@
-# İstanbul United — Yayın Adayı v1.1
+# İstanbul United — v2.0 · Çok sayfalı sürüm
 
-Üç Efsane. Tek Şehir. Işık Üniversitesi MISY2213 Web Design and Programming final projesi.
+İstanbul futbol kültürü, tarih ve oyunlar. Işık Üniversitesi MISY2213 Web Design and Programming final projesi.
 
 ## Yerel kullanım
 ZIP dosyasını çıkartın ve `index.html` dosyasını Chrome veya Edge ile açın.
@@ -19,8 +19,8 @@ Gerçek tarayıcı depolamasını denemek için VS Code Live Server gibi yerel b
 Resmî rehber: https://docs.github.com/en/pages/quickstart
 
 ## Dosya yapısı
-- `index.html`: semantic HTML, navigasyon, tüm site bölümleri.
-- `style.css`: responsive tasarım, oyun sahası, renkler, CSS animasyonları.
+- `index.html`: ana sayfa. Diğer 15 HTML dosyası kendi içeriklerini taşır; ortak stil ve JavaScript kullanılır.
+- `style.css`: responsive tasarım, oyun sahası, renkler, oyun geri bildirim animasyonları.
 - `script.js`: harita, bağımsız Wordle oyunları, skorlar, Kör 11, quiz, hikâyeler, mobil menü.
 - `images/`: yerel görseller. İnternet bağlantısı gerektirmez.
 - `SOURCES.md`: kaynak bağlantıları ve görsel envanteri.
@@ -55,3 +55,25 @@ Yapay zekâ desteği kullanılmıştır. Site bağımsız öğrenci projesidir, 
 
 ## v1.1 içerik ve marka düzenlemesi
 Site yalnızca futbol tarihi, stadyumlar, şehir kültürü ve oyunlar üzerine odaklanır. Önceki ortak hikâye ve üç quiz sorusu bu kapsama uygun biçimde değiştirilmiştir. Yeni amblem navigasyonda, footer’da, ortak hikâyede ve tarayıcı sekmesinde kullanılır (`images/logos/istanbul-united.webp`).
+
+## v2.0 — Çok sayfalı yapı
+- `index.html`: Ana sayfa
+- `kulupler.html`: Kulüpler
+- `galatasaray.html`: Galatasaray
+- `fenerbahce.html`: Fenerbahçe
+- `besiktas.html`: Beşiktaş
+- `galeri.html`: Galeri
+- `harita.html`: Harita
+- `hikayeler.html`: Hikâyeler
+- `oyunlar.html`: Oyunlar
+- `gs-wordle.html`: GS Wordle
+- `fb-wordle.html`: FB Wordle
+- `bjk-wordle.html`: BJK Wordle
+- `kor-11.html`: Kör 11
+- `quiz.html`: Quiz
+- `skorlar.html`: Skorlar
+- `hakkimizda.html`: Hakkımızda
+
+- [UI tasarım kararları](UI-TASARIM-KARARLARI.md)
+- [Tam içerik envanteri](SITE-ICERIGI.md)
+- Normal HTML bağlantıları; her sayfaya ayrı URL ve başlık. Wordle turu sessionStorage, ortak puanlar localStorage. Sade tipografi, daha az dekoratif animasyon, Türkçe menü. Telif ve gizlilik notları her sayfadan erişilebilir.

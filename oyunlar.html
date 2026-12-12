@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Üç Wordle oyunu, Kör 11 ve futbol bilgi yarışması.">
+    <meta name="theme-color" content="#101217">
+    <title>Oyunlar | İstanbul United</title>
+    <link rel="icon" href="images/logos/istanbul-united.webp" type="image/webp">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Ana içeriğe geç</a>
+    <header class="header">
+        <nav class="navbar" aria-label="Ana menü">
+            <a href="index.html" class="logo" aria-label="İstanbul United ana sayfa">
+                <img class="brand-emblem" src="images/logos/istanbul-united.webp" alt="" width="44" height="44">
+                <span class="brand-wordmark">İstanbul <strong>United</strong></span>
+            </a>
+            <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Menüyü aç" aria-controls="nav-links" aria-expanded="false">☰</button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Ana sayfa</a></li>
+                <li><a href="kulupler.html">Kulüpler</a></li>
+                <li><a href="galeri.html">Galeri</a></li>
+                <li><a href="harita.html">Harita</a></li>
+                <li><a href="hikayeler.html">Hikâyeler</a></li>
+                <li><a href="oyunlar.html" aria-current="page">Oyunlar</a></li>
+                <li><a href="skorlar.html">Skorlar</a></li>
+                <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main-content" tabindex="-1">
+<section id="games" class="section games-section">
+<div class="section-heading"><h1>Futbol oyunları</h1><p>Futbol bilgini test et, kadronu oluştur ve puan kazan.</p></div><div class="game-grid"><article class="game-card gs"><h3>GS Wordle</h3><p>Galatasaray temalı beş harfli kelimeleri keşfet.</p><a href="gs-wordle.html" class="btn game-link">Oyna</a></article>
+<article class="game-card fb"><h3>FB Wordle</h3><p>Fenerbahçe temalı beş harfli kelimeleri keşfet.</p><a href="fb-wordle.html" class="btn game-link">Oyna</a></article>
+<article class="game-card bjk"><h3>BJK Wordle</h3><p>Beşiktaş temalı beş harfli kelimeleri keşfet.</p><a href="bjk-wordle.html" class="btn game-link">Oyna</a></article>
+<article class="game-card blind-card"><span class="game-icon" aria-hidden="true">⚄</span><h3>Kör 11</h3><p>Zar at, futbolcuları keşfet ve kendi ilk 11’ini oluştur.</p><a href="kor-11.html" class="btn " >Kadro Kur</a></article><article class="game-card quiz-card"><h3>Bilgi yarışması</h3><p>İstanbul futbolu hakkında ne biliyorsun?</p><a href="quiz.html" class="btn " >Yarışmaya Başla</a></article></div>
+</section>
+    </main>
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a class="footer-logo" href="index.html"><img class="brand-emblem" src="images/logos/istanbul-united.webp" alt="" width="44" height="44"><h2>İstanbul United</h2></a>
+                <p>Işık Üniversitesi · MISY2213 final projesi</p>
+            </div>
+            <div class="footer-links">
+                <a href="kulupler.html">Kulüpler</a>
+                <a href="harita.html">Harita</a>
+                <a href="oyunlar.html">Oyunlar</a>
+            </div>
+            <div class="footer-links">
+                <a href="hakkimizda.html">Ekip ve kaynaklar</a>
+                <a href="hakkimizda.html#telif">Telif ve görsel hakları</a>
+                <a href="hakkimizda.html#gizlilik">Gizlilik ve skorlar</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 İstanbul United proje ekibi. Kulüp armaları ve üçüncü taraf görselleri ilgili hak sahiplerine aittir. Bağımsız öğrenci projesi.</p>
+            <a href="#main-content">Yukarı dön ↑</a>
+        </div>
+    </footer>
+    <noscript><p class="noscript-note">Harita, dinamik hikâyeler ve oyunlar için JavaScript etkin olmalıdır.</p></noscript>
+</body>
+</html>
