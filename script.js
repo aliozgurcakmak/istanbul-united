@@ -827,8 +827,7 @@ function initUnitedQuiz() {
         league: 'https://www.tff.org/Default.aspx?pageId=545',
         tff: 'https://www.tff.org/default.aspx?ftxtID=1738&pageID=286',
         tffFirst: 'https://www.tff.org/Default.aspx?ftxtID=29745&pageID=201',
-        united: 'https://www.itv.com/news/update/2013-06-04/turkish-football-fans-unite-during-protests-in-istanbul/',
-        unitedStudy: 'https://www.tandfonline.com/doi/abs/10.1080/09523367.2014.929116'
+        cityFootball: 'https://www.uefa.com/uefaeuropaleague/news/01d7-0e711c3aaef3-62b222190006-1000--football-in-istanbul/'
     };
 
     // Her satır: kategori, soru, doğru cevap, 3 yanlış cevap, kaynak anahtarı.
@@ -872,9 +871,9 @@ function initUnitedQuiz() {
 
         // ORTAK İSTANBUL FUTBOL TARİHİ - 10 soru
         ['all', 'Üç büyükler arasında kuruluş yılı en eski olan kulüp hangisidir?', 'Beşiktaş', 'Galatasaray', 'Fenerbahçe', 'Üçü aynı yıl kuruldu', 'bjk'],
-        ['all', 'İstanbul United taraftar dayanışması hangi yıl gündeme geldi?', '2013', '2000', '2008', '2016', 'united'],
-        ['all', 'İstanbul United adıyla anılan dayanışmanın merkezindeki üç kulüp hangileridir?', 'Galatasaray, Fenerbahçe, Beşiktaş', 'Galatasaray, Kasımpaşa, Başakşehir', 'Beşiktaş, Bursaspor, Trabzonspor', 'Fenerbahçe, Göztepe, Altay', 'unitedStudy'],
-        ['all', 'İstanbul United dayanışması hangi olaylar sırasında görünür oldu?', '2013 Gezi Parkı protestoları', '2000 UEFA Kupası finali', '2010 Dünya Kupası', '2016 Avrupa Şampiyonası', 'united'],
+        ['all', 'İstanbul’un üç büyüklerinden hangisi 2000 yılında UEFA Kupası’nı kazandı?', 'Galatasaray', 'Fenerbahçe', 'Beşiktaş', 'İstanbulspor', 'gsEurope'],
+        ['all', 'İstanbul’un üç büyük futbol kulübü hangileridir?', 'Galatasaray, Fenerbahçe, Beşiktaş', 'Galatasaray, Kasımpaşa, Başakşehir', 'Beşiktaş, Bursaspor, Trabzonspor', 'Fenerbahçe, Göztepe, Altay', 'cityFootball'],
+        ['all', 'Kadıköy’de iç saha maçlarını oynayan üç büyük kulüpten hangisidir?', 'Fenerbahçe', 'Galatasaray', 'Beşiktaş', 'Hiçbiri', 'cityFootball'],
         ['all', 'Bugünkü Süper Lig’in temelini oluşturan Millî Lig hangi yıl başladı?', '1959', '1923', '1947', '1967', 'league'],
         ['all', '1959’da düzenlenen ilk Millî Lig’in şampiyonu hangi kulüptü?', 'Fenerbahçe', 'Beşiktaş', 'Galatasaray', 'İstanbulspor', 'league'],
         ['all', 'Millî Lig’in 1959’daki ilk karşılaşması hangi iki takım arasındaydı?', 'İzmirspor - Beykoz', 'Galatasaray - Fenerbahçe', 'Beşiktaş - Galatasaray', 'Fenerbahçe - Altay', 'tffFirst'],
@@ -1030,9 +1029,9 @@ function initUnitedStories() {
     const clubNames = { all: 'Tümü', gs: 'Galatasaray', fb: 'Fenerbahçe', bjk: 'Beşiktaş', united: 'Ortak hafıza' };
     // Fotoğraflar temsilidir; anlatılan tarihsel anı gösterdikleri iddia edilmez.
     const stories = [
-        { club: 'united', year: '2013–2014', type: 'Belgelenmiş olay', title: 'Rekabetin ötesinde: İstanbul United', image: 'istanbul/united.webp', alt: 'İstanbul United temalı illüstrasyon', text: '2013 Gezi Parkı protestoları sırasında üç kulübün bazı taraftarları ortak bir dayanışma sergiledi. İstanbul United adıyla anılan bu yakınlaşma, 2014 yılında aynı adlı belgesele de konu oldu. Bu öğrenci projesi, o ortak şehir hafızasından ilham alıyor; kulüplerin resmî bir birleşmesini temsil etmiyor.', source: 'https://www.swissfilms.ch/en/movie/istanbul-united/53c0c8f751cf4d8c83dc841a9ddc1e99', sourceName: 'Swiss Films · Belgesel kaydı' },
+        { club: 'united', year: 'Ortak futbol kültürü', type: 'Proje anlatısı', title: 'Üç efsane, tek şehir', image: 'logos/istanbul-united.webp', alt: 'İstanbul United amblemi', text: 'Beyoğlu, Kadıköy ve Beşiktaş’ta şekillenen üç farklı futbol geleneği, İstanbul’un spor kimliğinin parçalarıdır. İstanbul United projesi, bu kulüplerin tarihlerini, mekânlarını ve taraftar deneyimlerini eşit biçimde bir araya getirir. Bu bağımsız öğrenci projesi, kulüplerin resmî bir birleşmesini temsil etmez.', source: 'https://www.uefa.com/uefaeuropaleague/news/01d7-0e711c3aaef3-62b222190006-1000--football-in-istanbul/', sourceName: 'UEFA · İstanbul futbol tarihi' },
         { club: 'gs', year: '1905', type: 'Kulüp tarihçesi', title: 'Bir edebiyat dersinde başlayan hikâye', image: 'galatasaray/galatasaray-lisesi.webp', alt: 'Galatasaray Lisesi', text: 'Ali Sami Yen’in kendi anlatımına göre futbol kulübü kurma fikri, Galatasaray Lisesi’nde Mehmet Ata Bey’in dersi sırasında arkadaşlarıyla yaptığı konuşmadan doğdu. Bir okul sınıfındaki fikir, yıllar içinde büyük bir spor kulübüne dönüştü.', source: 'https://www.galatasaray.org/s/galatasaray-nasil-kuruldu/13', sourceName: 'Galatasaray · Kuruluş tarihçesi' },
-        { club: 'fb', year: '1923', type: 'Belgelenmiş olay', title: 'Bir kupanın taşıdığı anlam', image: 'fenerbahce/papazin-cayiri.webp', alt: 'Kadıköy futbol tarihine ait temsili görsel', text: 'İstanbul’un işgal altında bulunduğu dönemde Fenerbahçe, 29 Haziran 1923’te General Harington Kupası maçını kazandı. Karşılaşma dönemin gazetelerinde de yer aldı; kupa kulüp hafızasında sportif başarının ötesinde bir anlam kazandı.', source: 'https://fenerbahcetarihi.org/harington-kupasi/', sourceName: 'Fenerbahçe Tarihi · Gazete arşivi' },
+        { club: 'fb', year: '1923', type: 'Belgelenmiş olay', title: 'Bir kupanın taşıdığı anlam', image: 'fenerbahce/papazin-cayiri.webp', alt: 'Kadıköy futbol tarihine ait temsili görsel', text: 'Fenerbahçe, 29 Haziran 1923’te General Harington Kupası maçını kazandı. Karşılaşma dönemin gazetelerinde de yer aldı ve kulübün futbol tarihindeki önemli kupa başarılarından biri olarak anılır.', source: 'https://fenerbahcetarihi.org/harington-kupasi/', sourceName: 'Fenerbahçe Tarihi · Gazete arşivi' },
         { club: 'bjk', year: '1902–1903', type: 'Kulüp tarihçesi', title: 'Futboldan önce bir konak bahçesi', image: 'besiktas/akaretler.webp', alt: 'Beşiktaş semtinden temsili görüntü', text: 'Beşiktaş’ın resmî tarihçesine göre Serencebey’de bir konak bahçesinde toplanan gençler başlangıçta jimnastik, güreş ve halter gibi sporlarla ilgileniyordu. 1903’te kurulan Bereket Jimnastik Kulübü, bugünkü Beşiktaş’ın temellerini oluşturdu.', source: 'https://bjk.com.tr/tr/cms/tarihce/2/73', sourceName: 'Beşiktaş · Kuruluş tarihçesi' },
         { club: 'gs', year: '1908', type: 'Kulüp tarihçesi', title: 'Sarı kırmızı her zaman var mıydı?', image: 'galatasaray/stadium-01.webp', alt: 'Galatasaray’ın sarı kırmızı tribünleri', text: 'Galatasaray’ın ilk renkleri kırmızı ve beyazdı. Bugünkü sarı kırmızı kimliğine 1908 yılında kavuştu. Kulübün renk tarihçesinde, sarı kırmızı formanın Aralık 1908’de bir İngiliz gemisinin takımı karşısında giyildiği aktarılır.', source: 'https://www.galatasaray.org/haber/kulup-haberleri/100-yildir-sari-kirmiziyiz/736', sourceName: 'Galatasaray · Renklerin tarihi' },
         { club: 'fb', year: '1951–1953', type: 'Belgelenmiş olay', title: 'Lefter’in Avrupa yolculuğu', image: 'fenerbahce/dereagzi.webp', alt: 'Lefter adını taşıyan Dereağzı tesisleri', text: 'Lefter Küçükandonyadis, 1951–52 sezonunda Fiorentina’da, sonraki sezon Nice’te forma giydi. Ardından Fenerbahçe’ye döndü. Bugün adını taşıyan Dereağzı tesisleri bu futbol mirasını yaşatıyor.', source: 'https://www.uefa.com/news-media/news/01f9-0e7b835d5660-9d22a85461ef-1000--fenerbahce-favourite-lefter-passes-away/', sourceName: 'UEFA · Lefter’in kariyeri' },
@@ -1066,7 +1065,7 @@ function initUnitedStories() {
                 <p>${story.text}</p>
                 <a class="text-link" href="${story.source}" target="_blank" rel="noopener noreferrer">${story.sourceName} ↗</a>
             </details>
-            <small class="story-photo-note">${story.club === 'united' ? 'Temsili illüstrasyon; arşiv fotoğrafı değildir.' : 'İlgili mekân veya temsili görsel.'}</small>`;
+            <small class="story-photo-note">${story.club === 'united' ? 'Proje amblemi.' : 'İlgili mekân veya temsili görsel.'}</small>`;
         const image = card.querySelector('img');
         image.addEventListener('error', () => { image.hidden = true; });
         grid.appendChild(card);
@@ -1095,13 +1094,13 @@ function initUnitedStories() {
     });
     filterStories('all');
 
-    // Önceki HTML'deki illüstrasyon açıklamasını düzelt.
+    // Proje ambleminin açıklamasını güncelle.
     const intro = document.querySelector('#united-story .story-image');
     if (intro) {
         const image = intro.querySelector('img');
         const caption = intro.querySelector('figcaption');
-        if (image) image.alt = 'İstanbul United temalı illüstrasyon';
-        if (caption) caption.textContent = 'İstanbul United — temsili illüstrasyon';
+        if (image) image.alt = 'İstanbul United amblemi';
+        if (caption) caption.textContent = 'İstanbul United — proje amblemi';
     }
 }
 

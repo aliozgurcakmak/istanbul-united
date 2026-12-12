@@ -1,4 +1,4 @@
-# İstanbul United — Yayın Adayı v1.0
+# İstanbul United — Yayın Adayı v1.1
 
 Üç Efsane. Tek Şehir. Işık Üniversitesi MISY2213 Web Design and Programming final projesi.
 
@@ -10,7 +10,7 @@ Gerçek tarayıcı depolamasını denemek için VS Code Live Server gibi yerel b
 ## GitHub Pages
 1. Görsel hakları, AI kullanım izni ve ekip katkılarını teyit edin (aşağıdaki kontrol listesi).
 2. GitHub'da `istanbul-united` adlı bir repository oluşturun. Ücretsiz GitHub Pages için public repository kullanın.
-3. ZIP'in içindeki dosya ve klasörleri repo köküne yükleyin. `index.html`, `style.css`, `script.js`, `images/`, `favicon.svg` ve `.nojekyll` aynı seviyede olmalıdır.
+3. ZIP'in içindeki dosya ve klasörleri repo köküne yükleyin. `index.html`, `style.css`, `script.js`, `images/` ve `.nojekyll` aynı seviyede olmalıdır.
 4. Settings → Pages → Build and deployment → Source: Deploy from a branch.
 5. Branch: `main`, Folder: `/(root)` → Save.
 6. Pages ekranında GitHub'ın verdiği bağlantıyı açın. Beklenen adres biçimi: `https://KULLANICI-ADI.github.io/istanbul-united/`.
@@ -52,3 +52,6 @@ Bu liste planlanan görev dağılımıdır; gerçek katkıların ekip tarafında
 - [ ] GitHub Pages üzerinde gerçek yayın bağlantısını ve `localStorage` kalıcılığını test et.
 
 Yapay zekâ desteği kullanılmıştır. Site bağımsız öğrenci projesidir, kulüplerin resmî sitesi değildir.
+
+## v1.1 içerik ve marka düzenlemesi
+Site yalnızca futbol tarihi, stadyumlar, şehir kültürü ve oyunlar üzerine odaklanır. Önceki ortak hikâye ve üç quiz sorusu bu kapsama uygun biçimde değiştirilmiştir. Yeni amblem navigasyonda, footer’da, ortak hikâyede ve tarayıcı sekmesinde kullanılır (`images/logos/istanbul-united.webp`).

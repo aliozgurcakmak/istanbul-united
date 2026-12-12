@@ -46,11 +46,8 @@ Bu dosya site kodunda yer alan kaynak bağlantılarını toplar. Bağlantıları
 - https://www.galatasaray.org/s/ilk-yillar/16
 - https://www.galatasaray.org/sl/galatasarayin-tesisleri/13
 - https://www.gonca.com/gerekli-bilgiler/galatasaray-a-takim-kadrosu-aralik-2026
-- https://www.itv.com/news/update/2013-06-04/turkish-football-fans-unite-during-protests-in-istanbul/
 - https://www.raznovid.com/takim/fenerbahce/
 - https://www.sporx.com/fenerbahce-mac-kadrosu
-- https://www.swissfilms.ch/en/movie/istanbul-united/53c0c8f751cf4d8c83dc841a9ddc1e99
-- https://www.tandfonline.com/doi/abs/10.1080/09523367.2014.929116
 - https://www.tff.org/Default.aspx?ftxtID=29745&pageID=201
 - https://www.tff.org/Default.aspx?pageId=545
 - https://www.tff.org/default.aspx?ftxtID=1738&pageID=286
@@ -63,7 +60,7 @@ Bu dosya site kodunda yer alan kaynak bağlantılarını toplar. Bağlantıları
 
 ## Görsel envanteri
 
-27 giriş görseli kullanıcı tarafından sağlanmıştır. Bu listede türetilen dosyalar da yer almaktadır. Fotoğrafçı, orijinal URL, özgün çekim ve izin bilgisi doğrulanmadı; yayın öncesi ekip doldurmalıdır. İstanbul United illüstrasyonunun üretim yöntemi de bilinmiyor.
+28 giriş görseli kullanıcı tarafından sağlanmıştır. Bu listede türetilen dosyalar da yer almaktadır. Fotoğrafçı, orijinal URL, özgün çekim ve izin bilgisi doğrulanmadı; yayın öncesi ekip doldurmalıdır. Yeni İstanbul United amblemi ekip tarafından sağlandı; kullanım izni teyit bekliyor. Önceki illüstrasyon artık sitede gösterilmiyor.
 
 | Dosya | Kaynak / Fotoğrafçı | İzin |
 | --- | --- | --- |
@@ -98,3 +95,5 @@ Bu dosya site kodunda yer alan kaynak bağlantılarını toplar. Bağlantıları
 | `images/logos/bjk.png` | Teyit bekliyor | Teyit bekliyor |
 | `images/logos/fb.png` | Teyit bekliyor | Teyit bekliyor |
 | `images/logos/gs.png` | Teyit bekliyor | Teyit bekliyor |
+
+| `images/logos/istanbul-united.webp` | Ekip tarafından sağlanan amblem | Teyit bekliyor |

@@ -305,3 +305,12 @@ noscript { display: block; padding: 18px; text-align: center; background: #492c1
     .pitch-row.goalkeeper .position { flex-grow: 0; flex-basis: 65px; }
     .position-label { font-size: .62rem; }
 }
+
+/* İstanbul United marka amblemi — UI tasarım onayı öncesi */
+.logo, .footer-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand-emblem { width: 44px; height: 44px; object-fit: contain; background: #fff; border-radius: 8px; flex-shrink: 0; }
+.logo .brand-wordmark { color: var(--text); }
+.logo .brand-wordmark strong { color: var(--gold); }
+#united-story .story-image img, .story-card.united img { object-fit: contain; width: 100%; height: 180px; padding: 24px; background: #fff; }
+.footer-logo h2 { margin: 0; }
+@media (max-width: 560px) { .brand-emblem { width: 36px; height: 36px; } .logo { font-size: .95rem; gap: 8px; } }

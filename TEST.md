@@ -12,3 +12,6 @@
 
 ## Kapsam sınırları
 Ağ navigasyonu test ortamında engellendi; bu nedenle Chromium testleri HTML/CSS/JS'nin inline yerleştirildiği DOM üzerinde programatik tıklamalarla gerçekleştirildi. Gerçek HTTP yüklemesi, tarayıcı yeniden açılışıyla depolama kalıcılığı, tüm medya dosyalarının görsel yükleme testi ve GitHub Pages yayını doğrulanmadı. Safari/iOS gerçek cihaz testi ve tüm harici kaynakların tek tek erişim doğrulaması yapılmadı. Görsel lisansları ve ekip özgün fotoğraf koşulu açık konulardır.
+
+## v1.1 kontrol notu
+Marka ve futbol odaklı içerik düzenlemesi yapıldı. Önceki tarayıcı testi v1.0’a aittir; canlı v1.1 üzerinde mobil navigasyon, logo ve favicon ile oyun akışları tekrar kontrol edilmelidir.
