@@ -35,11 +35,11 @@ Resmî rehber: https://docs.github.com/en/pages/quickstart
 - Harita: 15 tarihsel kayıt, yaklaşık işaretçiler ve mobil gruplama. GPS haritası değildir.
 
 ## Ekip ve katkılar
-Özgür — proje yönetimi, ana sayfa, harita, GitHub ve entegrasyon.
-Yiğit — tasarım, HTML, GS Wordle.
-Görkem — tarihî mekânlar, CSS, BJK Wordle.
-Beyza — UI/UX, mini oyun tasarımı.
-Doğu — tarihsel hikâyeler, JS, FB Wordle.
+Ali Özgür Çakmak — proje yönetimi, ana sayfa, harita, HTML, CSS, JavaScript, GitHub ve entegrasyon.
+Yiğit Yücekurt — görsel tasarım, HTML desteği, GS Wordle.
+Görkem Kılıçarslan — tarihî mekânlar, görsel içerik, CSS desteği, BJK Wordle.
+Beyza Alıcı — UI/UX, kullanılabilirlik incelemesi, mini oyun tasarımı.
+İlke Doğu Kaynak — tarihsel hikâyeler, JavaScript desteği, FB Wordle.
 
 Bu liste planlanan görev dağılımıdır; gerçek katkıların ekip tarafından doğrulanması gerekir.
 
