@@ -1,13 +1,8 @@
-// ISTANBUL UNITED - Harita modülü (Vanilla JavaScript)
-// x ve y, harita görselinin sol üst köşesine göre yüzde konumlarıdır.
-// Gerçek GPS koordinatları değildir; yakın mekânlar aynı işaretçide toplanır.
-
 function initUnitedMap() {
     const clubs = { gs: 'Galatasaray', fb: 'Fenerbahçe', bjk: 'Beşiktaş' };
     const gsHistory = 'https://www.galatasaray.org/s/ali-sami-yen-stadi/21';
     const bjkTour = 'https://www.bjk.com.tr/tr/haber/75993/kara-kartalin-izinde-besiktas-semt-turu-24-martta-yeniden-basliyor.html';
 
-    // 1. Mekân verileri: her kulüp için beş kayıt.
     const places = [
         { id: 1, club: 'gs', name: 'Galatasaray Lisesi', district: 'Beyoğlu', x: 50, y: 70,
           image: 'galatasaray/galatasaray-lisesi.webp',
@@ -66,7 +61,6 @@ function initUnitedMap() {
           description: 'Bülent Çınar’ın eseri olan çelik kartal heykeli 2023 yılında kulübün 120. yılı dolayısıyla Beşiktaş İskele Meydanı’na yerleştirildi. Köyiçi’ndeki eski Kartal Heykeli ile aynı eser değildir.', source: 'https://bjk.com.tr/tr/haber/87492/kartal-heykelinin-acilis-toreni-yapildi.html' }
     ];
 
-    // 2. HTML'deki elemanları JavaScript'e bağla.
     const map = document.getElementById('istanbul-map');
     const markers = document.getElementById('map-markers');
     const details = document.getElementById('place-details');
@@ -83,8 +77,6 @@ function initUnitedMap() {
     const zoomValue = document.getElementById('map-zoom-value');
     let zoom = 1;
 
-    // Harita resmi ve işaretçiler aynı kapsayıcıda büyür.
-    // Yüzde konumlar korunur; yakın işaretçiler yeni ölçeğe göre gruplanır.
     function setMapZoom(nextZoom) {
         if (!viewport) return;
         const previous = zoom;
@@ -109,7 +101,6 @@ function initUnitedMap() {
         zoomIn.addEventListener('click', () => setMapZoom(zoom + 0.5));
         zoomOut.addEventListener('click', () => setMapZoom(zoom - 0.5));
         zoomReset.addEventListener('click', () => setMapZoom(1));
-        // Fare ile sürükleme; telefonda tarayıcının doğal kaydırması kullanılır.
         let drag = null;
         viewport.addEventListener('pointerdown', event => {
             if (event.pointerType !== 'mouse' || event.button !== 0 || zoom === 1 || event.target.closest('button')) return;
@@ -131,7 +122,6 @@ function initUnitedMap() {
         viewport.addEventListener('lostpointercapture', stopDrag);
     }
 
-    // Filtreye uygun mekânları döndürür.
     function visiblePlaces() {
         return places.filter(place => activeFilter === 'all' || place.club === activeFilter);
     }
@@ -147,7 +137,6 @@ function initUnitedMap() {
         details.innerHTML = '<h3>Mekân bilgisi</h3><p>Bir işaretçi veya aşağıdaki mekân kartlarından birini seç.</p><p>Harita şematiktir. Yakın mekânlar tek işaretçide gruplanabilir.</p>';
     }
 
-    // 3. İşaretçiye veya karta tıklandığında bilgi panelini güncelle.
     function showPlaceDetails(place, scroll) {
         selectedId = place.id;
         details.innerHTML = `
@@ -172,8 +161,6 @@ function initUnitedMap() {
         });
     }
 
-    // 4. Yakın noktaları grupla: küçük ekranda üst üste binmesinler.
-    // Yüzde koordinatlarını piksele çevirip iki noktanın uzaklığını hesaplıyoruz.
     function groupPlaces(items) {
         const groups = [];
         items.forEach(place => {
@@ -228,7 +215,6 @@ function initUnitedMap() {
         updateSelection();
     }
 
-    // 5. Haritanın altındaki mekân kartlarını oluştur.
     function displayPlaces() {
         list.innerHTML = '';
         visiblePlaces().forEach(place => {
@@ -247,7 +233,6 @@ function initUnitedMap() {
         displayMarkers();
     }
 
-    // 6. Filtre butonlarını çalıştır.
     filters.forEach(button => {
         button.addEventListener('click', () => {
             activeFilter = button.dataset.filter;
@@ -262,25 +247,18 @@ function initUnitedMap() {
         });
     });
 
-    // Ekran boyutu değişirse sadece işaretçileri yeniden hesapla.
     window.addEventListener('resize', displayMarkers);
     resetDetails();
     displayPlaces();
     if (viewport) setMapZoom(1);
 }
 
-// HTML'de script etiketi defer ile çağrıldığı için DOM hazırdır.
 initUnitedMap();
 const requestedMapClub = new URLSearchParams(location.search).get('kulup');
 if (['gs', 'fb', 'bjk'].includes(requestedMapClub)) {
     document.querySelector('#map .filter-btn[data-filter="' + requestedMapClub + '"]')?.click();
 }
 
-// ============================================================
-// UNITED WORDLE - Üç kulüp, üç bağımsız oyun (Vanilla JS)
-// ============================================================
-
-// Ortak puan sistemi: sonraki oyunlar da saveScore kullanabilir.
 const scoreStorageKey = 'istanbulUnitedScores';
 let unitedScores = { gs: 0, fb: 0, bjk: 0 };
 try {
@@ -293,7 +271,6 @@ try {
         }
     }
 } catch (error) {
-    // Tarayıcı depolamaya izin vermezse puanlar oturumda kalır.
 }
 
 function updateLeaderboard() {
@@ -319,7 +296,6 @@ function storeScores() {
     try {
         localStorage.setItem(scoreStorageKey, JSON.stringify(unitedScores));
     } catch (error) {
-        // Depolama engellenirse oyun yine çalışır.
     }
     updateLeaderboard();
 }
@@ -335,8 +311,6 @@ if (resetScoresButton) {
 }
 updateLeaderboard();
 
-// Harfleri önce doğru konumda, sonra kalan harfler arasında ara.
-// Böylece aynı harf bir kelimede olduğundan fazla sarı gösterilmez.
 function evaluateWordleGuess(guess, answer) {
     const result = Array(5).fill('absent');
     const remaining = answer.split('');
@@ -361,7 +335,6 @@ function initUnitedWordle() {
     const section = document.getElementById('wordle');
     if (!section) return;
 
-    // Kullanıcının verdiği 30 kelime, orijinal sırasıyla 10'ar tane.
     const words = {
         bjk: ['siyah', 'beyaz', 'çarşı', 'pençe', 'kanat', 'şahin', 'doğan', 'boğaz', 'vapur', 'gurur'],
         fb: ['fener', 'bahçe', 'deniz', 'güneş', 'limon', 'lamba', 'safir', 'kafes', 'liman', 'dalga'],
@@ -385,7 +358,7 @@ function initUnitedWordle() {
     const submit = form.querySelector('button[type="submit"]');
 
     let activeClub = 'gs';
-    const games = {}; // Her kulübün tahminleri ayrı tutulur.
+    const games = {};
     const wordleSessionKey = 'istanbulUnitedWordleSession';
     try {
         const stored = JSON.parse(sessionStorage.getItem(wordleSessionKey) || '{}');
@@ -399,16 +372,14 @@ function initUnitedWordle() {
             }
         }
     } catch (error) {
-        // Depolama engellenirse oyun sayfa içinde çalışmaya devam eder.
     }
     let draftSaveTimer;
     function saveWordleSession() {
         clearTimeout(draftSaveTimer);
         try { sessionStorage.setItem(wordleSessionKey, JSON.stringify(games)); }
-        catch (error) { /* Oyun depolama olmadan da çalışır. */ }
+        catch (error) {}
     }
 
-    // Harf girişinde depolamaya her seferinde yazmak yerine kısa süre bekle.
     function scheduleDraftSave() {
         clearTimeout(draftSaveTimer);
         draftSaveTimer = setTimeout(saveWordleSession, 180);
@@ -427,7 +398,6 @@ function initUnitedWordle() {
             message: 'Beş harfli bir kelime gir.' };
     }
 
-    // 30 kutuyu yalnızca başlangıçta oluştur; oyun boyunca aynı elemanları kullan.
     const cells = [];
     function createWordleBoard() {
         board.innerHTML = '';
@@ -464,7 +434,6 @@ function initUnitedWordle() {
         }
     }
 
-    // Yazarken yalnızca açık olan tahmin satırındaki beş kutu güncellenir.
     function updateDraftRow() {
         const game = games[activeClub];
         const row = game.guesses.length;
@@ -472,7 +441,6 @@ function initUnitedWordle() {
         for (let col = 0; col < 5; col++) updateWordleCell(row, col);
     }
 
-    // Türkçe Q klavye: I ve İ farklı harflerdir.
     const keyRows = ['Q W E R T Y U I O P Ğ Ü', 'A S D F G H J K L Ş İ', 'Z X C V B N M Ö Ç'];
     function createKeyboard() {
         keyboard.innerHTML = '';
@@ -551,7 +519,6 @@ function initUnitedWordle() {
         const game = games[activeClub];
         if (game.finished) return;
         const guess = normalize(input.value.trim());
-        // Tam sözlük yok: beş harf kontrolü yapılır (Q, W, X dahil).
         if (!/^[A-ZÇĞİÖŞÜ]{5}$/.test(guess)) {
             game.message = 'Lütfen tam 5 harf gir; rakam veya boşluk kullanma.';
             message.textContent = game.message;
@@ -569,7 +536,7 @@ function initUnitedWordle() {
             game.finished = true;
             game.points = 110 - game.guesses.length * 10;
             game.message = `Tebrikler! ${game.points} puan kazandın.`;
-            saveScore(activeClub, game.points); // Her turda yalnızca bir kez.
+            saveScore(activeClub, game.points);
         } else if (game.guesses.length === 6) {
             game.finished = true;
             game.message = 'Tahmin hakkın bitti. Doğru kelime: ' + game.answer;
@@ -620,10 +587,6 @@ function initUnitedWordle() {
 
 initUnitedWordle();
 
-// ============================================================
-// KÖR 11 - 4-3-3 kadro kurma oyunu
-// ============================================================
-
 function initBlindXI() {
     const section = document.getElementById('blind-xi');
     if (!section) return;
@@ -649,15 +612,6 @@ function initBlindXI() {
         CM: 'orta saha', CDM: 'orta saha', LW: 'hücum', ST: 'hücum', RW: 'hücum'
     };
 
-    // Aralık 2026'da kontrol edilen 2026-27 kadrolarından seçki.
-    // Kaynaklar: https://www.galatasaray.org/pl/futbol-takim-kadrosu/9
-    // https://www.gonca.com/gerekli-bilgiler/galatasaray-a-takim-kadrosu-aralik-2026
-    // https://dganaliz.com/takim/fenerbahce/kadro
-    // https://www.raznovid.com/takim/fenerbahce/
-    // https://bjk.com.tr/tr/takim/1/takim.html
-    // https://dganaliz.com/takim/besiktas/kadro
-    // Mevkiler oyun için sadeleştirilmiştir; tüm alternatif mevkiler veya canlı kadro değildir.
-    // Her satır: [oyuncu adı, kulüp, kabul edilen doğal mevkiler].
     const players = [
         ['Uğurcan Çakır', 'gs', ['GK']],
         ['Günay Güvenç', 'gs', ['GK']],
@@ -720,7 +674,6 @@ function initBlindXI() {
         ['Semih Kılıçsoy', 'bjk', ['ST', 'LW']]
     ];
 
-    // Oyun durumu: kalan oyuncular, eldeki oyuncu ve doldurulan mevkiler.
     let remaining = [];
     let currentPlayer = null;
     let squad = {};
@@ -731,7 +684,7 @@ function initBlindXI() {
     const originalLabels = slots.map(slot => slot.getAttribute('aria-label') || slot.dataset.position);
 
     function basePosition(position) {
-        return position.replace(/[12]$/, ''); // CB1/CB2 → CB, CM1/CM2 → CM
+        return position.replace(/[12]$/, '');
     }
 
     function randomIndex(array) {
@@ -739,13 +692,8 @@ function initBlindXI() {
     }
 
     function createDeck() {
-        // Her turda 4-3-3 için uygun 11 farklı oyuncu seçilir.
-        // Zar bunları karışık sırayla açar; kullanıcı sırayı bilmez.
-        // Böylece şans eseri hiç kaleci gelmemesi gibi sorunlar önlenir.
         const deck = [];
         const required = ['GK', 'LB', 'CB', 'CB', 'RB', 'CDM', 'CM', 'CM', 'LW', 'ST', 'RW'];
-        // Çok mevkili oyuncuların bir sonraki pozisyonu kapatmaması için
-        // aday havuzu daralırsa yeni bir deste oluştur.
         for (const position of required) {
             const candidates = players.filter(player =>
                 player[2].includes(position) && !deck.includes(player));
@@ -785,7 +733,6 @@ function initBlindXI() {
             byId('player-name').textContent = name;
             byId('player-club').textContent = clubNames[club];
             byId('player-position').textContent = roles.map(role => positionNames[role]).join(' / ');
-            // Oyuncu fotoğrafı yerine mevcut kulüp logosu kullanılıyor.
             image.src = 'images/logos/' + club + '.png';
             image.alt = clubNames[club] + ' logosu';
             image.hidden = false;
@@ -805,7 +752,6 @@ function initBlindXI() {
         dice.classList.add('rolling');
         message.textContent = 'Zar dönüyor…';
         timer = setTimeout(() => {
-            // Bir oyuncu desteden çıkarılır; aynı isim bir daha gelemez.
             currentPlayer = remaining.splice(randomIndex(remaining), 1)[0];
             dice.textContent = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'][randomIndex([1,2,3,4,5,6])];
             dice.classList.remove('rolling');
@@ -821,8 +767,6 @@ function initBlindXI() {
         byId('final-squad-score').textContent = total + ' / 110';
         result.hidden = false;
         message.textContent = '11 oyuncu tamamlandı. Kadro puanın: ' + total + '/110.';
-        // Her oyuncunun kazandırdığı puan, kendi kulübüne yazılır.
-        // Sadece kadro tamamlandığında ve yalnızca bir kez.
         const clubPoints = { gs: 0, fb: 0, bjk: 0 };
         Object.values(squad).forEach(entry => clubPoints[entry.player[1]] += entry.points);
         for (const club of Object.keys(clubPoints)) saveScore(club, clubPoints[club]);
@@ -881,7 +825,6 @@ function initBlindXI() {
         updateStats();
     }
 
-    // Mevcut HTML değiştirilmeden ek oyun kuralları gösteriliyor.
     const note = document.createElement('p');
     note.className = 'leaderboard-note';
     note.textContent = '2026–27 kadrolarından seçki (Aralık 2026; canlı güncellenmez). Doğal mevki: 10, aynı hat: 5, diğer: 0 puan. Maksimum 110. Zar görseldir; dengeli oyuncu havuzundan rastgele futbolcu açılır.';
@@ -898,9 +841,6 @@ function initBlindXI() {
 
 initBlindXI();
 
-// ============================================================
-// UNITED QUIZ - 40 soruluk havuz, her turda 15 soru
-// ============================================================
 function initUnitedQuiz() {
     const section = document.getElementById('quiz');
     if (!section) return;
@@ -916,7 +856,6 @@ function initUnitedQuiz() {
     const title = el('quiz-question');
     const clubNames = { gs: 'Galatasaray', fb: 'Fenerbahçe', bjk: 'Beşiktaş' };
 
-    // Kaynaklar: tarihsel bilgileri sabit tutmak için güncel kadro sorusu yok.
     const sources = {
         gs: 'https://www.galatasaray.org/s/galatasaray-nasil-kuruldu/13',
         gsYears: 'https://www.galatasaray.org/s/ilk-yillar/16',
@@ -940,10 +879,7 @@ function initUnitedQuiz() {
         cityFootball: 'https://www.uefa.com/uefaeuropaleague/news/01d7-0e711c3aaef3-62b222190006-1000--football-in-istanbul/'
     };
 
-    // Her satır: kategori, soru, doğru cevap, 3 yanlış cevap, kaynak anahtarı.
-    // Doğru cevap burada ilk sırada; ekranda seçenekler karıştırılır.
     const questions = [
-        // GALATASARAY - 10 soru
         ['gs', 'Galatasaray hangi yıl kuruldu?', '1905', '1903', '1907', '1911', 'gs'],
         ['gs', 'Galatasaray’ın kurucu başkanı kimdir?', 'Ali Sami Yen', 'Süleyman Seba', 'Ziya Songülen', 'Lütfi Kırdar', 'gs'],
         ['gs', 'Galatasaray hangi okulda kuruldu?', 'Galatasaray Lisesi', 'Saint Joseph Lisesi', 'Kabataş Erkek Lisesi', 'İstanbul Erkek Lisesi', 'gs'],
@@ -955,7 +891,6 @@ function initUnitedQuiz() {
         ['gs', 'Eski Ali Sami Yen Stadı son resmî maçına hangi yıl ev sahipliği yaptı?', '2011', '2005', '2008', '2016', 'gsStadium'],
         ['gs', 'Eski Ali Sami Yen Stadı’nın ardından takım hangi bölgedeki komplekse taşındı?', 'Seyrantepe', 'Kuşdili', 'Akaretler', 'Bostancı', 'gsStadium'],
 
-        // FENERBAHÇE - 10 soru
         ['fb', 'Fenerbahçe hangi yıl kuruldu?', '1907', '1903', '1905', '1912', 'fb'],
         ['fb', 'Fenerbahçe’nin ilk başkanı kimdir?', 'Ziya Songülen', 'Ali Sami Yen', 'Hakkı Yeten', 'Faruk Süren', 'fb'],
         ['fb', 'Fenerbahçe’nin kuruluşunda seçilen renkler hangileriydi?', 'Sarı-beyaz', 'Sarı-lacivert', 'Kırmızı-beyaz', 'Siyah-sarı', 'fb'],
@@ -967,7 +902,6 @@ function initUnitedQuiz() {
         ['fb', 'Fenerbahçe’nin 2007-08 Şampiyonlar Ligi çeyrek finalindeki teknik direktörü kimdi?', 'Zico', 'Fatih Terim', 'Şenol Güneş', 'Mircea Lucescu', 'fbZico'],
         ['fb', 'Fenerbahçe’nin ilk rozetini çizen futbolcu kimdir?', 'Hikmet Topuz', 'Lefter Küçükandonyadis', 'Zeki Rıza Sporel', 'Can Bartu', 'fb'],
 
-        // BEŞİKTAŞ - 10 soru
         ['bjk', 'Beşiktaş hangi yıl kuruldu?', '1903', '1905', '1907', '1910', 'bjk'],
         ['bjk', 'Beşiktaş’ın ilk adı neydi?', 'Beşiktaş Bereket Jimnastik Kulübü', 'Beşiktaş Futbol Birliği', 'Dolmabahçe Spor Kulübü', 'İstanbul Jimnastik Birliği', 'bjk'],
         ['bjk', 'Beşiktaş’ın kulüp renkleri hangileridir?', 'Siyah-beyaz', 'Sarı-kırmızı', 'Sarı-lacivert', 'Bordo-mavi', 'bjk'],
@@ -979,7 +913,6 @@ function initUnitedQuiz() {
         ['bjk', 'Beşiktaş yeni stadyumunda ilk maçını hangi yıl oynadı?', '2016', '2011', '2013', '2019', 'bjkNew'],
         ['bjk', 'Kulüp tarihçesine göre Beşiktaş ilk spor tesisi ve lokalini hangi semtte kurdu?', 'Akaretler', 'Moda', 'Seyrantepe', 'Florya', 'bjkFirst'],
 
-        // ORTAK İSTANBUL FUTBOL TARİHİ - 10 soru
         ['all', 'Üç büyükler arasında kuruluş yılı en eski olan kulüp hangisidir?', 'Beşiktaş', 'Galatasaray', 'Fenerbahçe', 'Üçü aynı yıl kuruldu', 'bjk'],
         ['all', 'Üç büyüklerden hangisi 2000 yılında UEFA Kupası’nı kazandı?', 'Galatasaray', 'Fenerbahçe', 'Beşiktaş', 'İstanbulspor', 'gsEurope'],
         ['all', 'İstanbul’un üç büyük futbol kulübü hangileridir?', 'Galatasaray, Fenerbahçe, Beşiktaş', 'Galatasaray, Kasımpaşa, Başakşehir', 'Beşiktaş, Bursaspor, Trabzonspor', 'Fenerbahçe, Göztepe, Altay', 'cityFootball'],
@@ -1001,7 +934,6 @@ function initUnitedQuiz() {
     let finished = false;
     const pointsPerAnswer = 10;
 
-    // Fisher-Yates: bir dizinin kopyasını rastgele sıraya koyar.
     function shuffle(array) {
         const copy = [...array];
         for (let i = copy.length - 1; i > 0; i--) {
@@ -1011,7 +943,6 @@ function initUnitedQuiz() {
         return copy;
     }
 
-    // Her kulüpten eşit sayıda soru seçilir; kulüp seçimi yalnızca puan içindir.
     function startQuiz() {
         selectedClub = clubSelect.value;
         if (!clubNames[selectedClub]) return;
@@ -1092,7 +1023,6 @@ function initUnitedQuiz() {
     function finishQuiz() {
         if (finished) return;
         finished = true;
-        // Tamamlanmış bir turun puanı yalnızca bir kez kaydedilir.
         saveScore(selectedClub, score);
         el('quiz-correct').textContent = correct + ' / ' + round.length;
         el('quiz-final-score').textContent = score + ' / ' + round.length * pointsPerAnswer;
@@ -1129,15 +1059,11 @@ function initUnitedQuiz() {
 
 initUnitedQuiz();
 
-// ============================================================
-// UNITED STORIES - Kaynaklı futbol tarihi ve taraftar anlatıları
-// ============================================================
 function initUnitedStories() {
     const grid = document.getElementById('stories-grid');
     if (!grid) return;
 
     const clubNames = { all: 'Tümü', gs: 'Galatasaray', fb: 'Fenerbahçe', bjk: 'Beşiktaş', united: 'Ortak hafıza' };
-    // Fotoğraflar temsilidir; anlatılan tarihsel anı gösterdikleri iddia edilmez.
     const stories = [
         { club: 'united', year: 'Ortak futbol kültürü', type: 'Proje anlatısı', title: 'İstanbul’un üç kulübü', image: 'logos/istanbul-united.webp', alt: 'İstanbul United amblemi', text: 'Galatasaray Beyoğlu’nda, Fenerbahçe Kadıköy’de, Beşiktaş ise kendi adını taşıyan semtte kuruldu. İstanbul United bu üç kulübün tarihini ve şehirdeki mekânlarını konu alan bağımsız bir öğrenci projesidir.', source: 'https://www.uefa.com/uefaeuropaleague/news/01d7-0e711c3aaef3-62b222190006-1000--football-in-istanbul/', sourceName: 'UEFA · İstanbul futbol tarihi' },
         { club: 'gs', year: '1905', type: 'Kulüp tarihçesi', title: 'Galatasaray’ın kuruluşu', image: 'galatasaray/galatasaray-lisesi.webp', alt: 'Galatasaray Lisesi', text: 'Ali Sami Yen’in anlatımına göre kulüp kurma fikri, Galatasaray Lisesi’nde Mehmet Ata Bey’in dersi sırasında arkadaşlarıyla yaptığı konuşmada ortaya çıktı.', source: 'https://www.galatasaray.org/s/galatasaray-nasil-kuruldu/13', sourceName: 'Galatasaray · Kuruluş tarihçesi' },
@@ -1151,7 +1077,6 @@ function initUnitedStories() {
         { club: 'bjk', year: '1991–1992', type: 'Belgelenmiş olay', title: '1991–92 namağlup şampiyonluğu', image: 'besiktas/inonu.webp', alt: 'Eski İnönü Stadyumu', text: 'Beşiktaş, 1991–92 lig sezonunu 30 maçta 23 galibiyet ve 7 beraberlikle tamamladı. Tek bir yenilgi almadan şampiyon olması, profesyonel lig tarihindeki ilk namağlup şampiyonluk olarak kayıtlara geçti.', source: 'https://www.bjk.com.tr/tr/haber/66498/besiktasimizin_sampiyonluklari.html', sourceName: 'Beşiktaş · Şampiyonluklar' }
     ];
 
-    // Filtre butonlarını mevcut HTML iskeletine ekle.
     const filters = document.createElement('div');
     filters.className = 'story-filters';
     filters.setAttribute('role', 'group');
@@ -1161,7 +1086,6 @@ function initUnitedStories() {
     count.setAttribute('role', 'status');
     grid.before(filters, count);
 
-    // Tüm kartlar yalnızca bir kere oluşturulur. Filtre sadece görünürlüğü değiştirir.
     stories.forEach(story => {
         const card = document.createElement('article');
         card.className = 'story-card ' + story.club;
@@ -1205,7 +1129,6 @@ function initUnitedStories() {
     const requestedClub = new URLSearchParams(location.search).get('kulup');
     filterStories(Object.hasOwn(clubNames, requestedClub) ? requestedClub : 'all');
 
-    // Proje ambleminin açıklamasını güncelle.
     const intro = document.querySelector('#united-story .story-image');
     if (intro) {
         const image = intro.querySelector('img');
@@ -1215,9 +1138,6 @@ function initUnitedStories() {
     }
 }
 
-// ============================================================
-// MOBİL NAVİGASYON
-// ============================================================
 function initMobileMenu() {
     const toggle = document.getElementById('menu-toggle');
     const menu = document.getElementById('nav-links');
@@ -1235,7 +1155,6 @@ function initMobileMenu() {
         link.addEventListener('click', () => {
             if (menu.classList.contains('open')) {
                 setMenu(false);
-                // Menü kapanınca odak seçilen bölümün başlığına taşınır.
                 const target = document.getElementById(link.hash.slice(1));
                 const heading = target && target.querySelector('h1, h2');
                 if (heading) {
@@ -1261,9 +1180,6 @@ function initMobileMenu() {
     setMenu(false);
 }
 
-// ============================================================
-// SCROLL ANİMASYONLARI - CSS animasyonu, JS ile tetiklenir
-// ============================================================
 function initScrollAnimations() {
     if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -1271,12 +1187,11 @@ function initScrollAnimations() {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('scroll-animated');
-                observer.unobserve(entry.target); // Her bölüm bir kez hareket eder.
+                observer.unobserve(entry.target);
             }
         });
     }, { threshold: 0.12 });
 
-    // İçerikleri başlangıçta gizlemiyoruz. JS çalışmasa da sayfa okunabilir.
     document.querySelectorAll('.section-heading, .story-layout, .club-detail, .gallery-grid figure, .club-card, .game-card').forEach(element => {
         observer.observe(element);
     });
@@ -1284,5 +1199,3 @@ function initScrollAnimations() {
 
 initUnitedStories();
 initMobileMenu();
-// Sayfa geçişleri normal bağlantılarla yapılır; dekoratif kaydırma animasyonu kapalı.
-

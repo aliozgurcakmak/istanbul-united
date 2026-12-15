@@ -86,3 +86,6 @@ Site yalnızca futbol tarihi, stadyumlar, şehir kültürü ve oyunlar üzerine 
 
 ## Görsel güncellemesi — 12 Aralık 2026
 Ana sayfadaki harici Boğaz fotoğrafı ve haritadaki Galatasaray Adası fotoğrafı kullanıcı tarafından gönderilen yeni görsellerle değiştirildi. Her iki fotoğraf da yerel WebP dosyasıdır. Ana sayfada köprünün görünür kalması için kırpma konumu ayarlandı. Fotoğrafçı ve kullanım izinleri teyit bekliyor.
+
+## 15 Aralık 2026 — Metin ve kod düzenlemesi
+Kulüp tarihçeleri, mekân açıklamaları, hikâye başlıkları ve oyun yönergeleri sadeleştirildi. Kod içindeki öğretici yorumlar kaldırıldı; fonksiyon adları, okunabilir girintiler ve oyun kuralları korundu. Yapay zekâ kullanım beyanı Hakkımızda sayfasında yer alır.
