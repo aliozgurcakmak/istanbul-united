@@ -11,14 +11,14 @@ function initUnitedMap() {
     const places = [
         { id: 1, club: 'gs', name: 'Galatasaray Lisesi', district: 'Beyoğlu', x: 50, y: 70,
           image: 'galatasaray/galatasaray-lisesi.webp',
-          description: '1905 yılında Galatasaray Spor Kulübünün doğduğu okul. Ali Sami Yen ve arkadaşlarının futbol hikâyesi burada başladı.',
+          description: 'Ali Sami Yen ve arkadaşları Galatasaray Spor Kulübünü 1905’te bu okulda kurdu.',
           source: 'https://www.galatasaray.org/s/galatasaray-nasil-kuruldu/13' },
         { id: 2, club: 'gs', name: 'Ali Sami Yen Stadyumu (eski konum)', district: 'Mecidiyeköy, Şişli', x: 51, y: 64,
           image: 'galatasaray/ali-sami-yen.webp',
           description: 'Galatasaray’ın Mecidiyeköy’deki eski stadyumu. 2011 yılında son resmî maçına ev sahipliği yaptı.', source: gsHistory },
         { id: 3, club: 'gs', name: 'Galatasaray Adası', district: 'Kuruçeşme, Beşiktaş', x: 54, y: 62,
           image: 'galatasaray/galatasaray-adasi.webp',
-          description: 'Boğaz üzerindeki Galatasaray tesisi, kulübün futbol dışındaki sosyal yaşamını da temsil eder.',
+          description: 'Kuruçeşme açıklarında bulunan ada, Galatasaray’ın sosyal tesislerinden biridir.',
           source: 'https://www.galatasaray.org/sl/galatasarayin-tesisleri/13' },
         { id: 4, club: 'gs', name: 'Florya Metin Oktay Tesisleri', district: 'Florya, Bakırköy', x: 39, y: 77,
           image: 'galatasaray/florya.webp',
@@ -33,7 +33,7 @@ function initUnitedMap() {
           source: 'https://fenerbahcetarihi.org/2020/04/02/papazin-cayiri-nerede/' },
         { id: 7, club: 'fb', name: 'Fenerbahçe Parkı', district: 'Fenerbahçe, Kadıköy', x: 56.8, y: 80,
           image: 'fenerbahce/fenerbahce-parki.webp',
-          description: 'Fenerbahçe semtinin kıyısındaki park, kulübün adını taşıyan mahallenin şehir hafızasını yansıtır.',
+          description: 'Kadıköy’de, Fenerbahçe semtinin kıyısında yer alan park.',
           source: 'https://kadikoy.bel.tr/tr/fotograflarla-kadikoy' },
         { id: 8, club: 'fb', name: 'Boğa Heykeli', district: 'Altıyol, Kadıköy', x: 55, y: 75,
           image: 'fenerbahce/boga-heykeli.webp',
@@ -41,25 +41,25 @@ function initUnitedMap() {
           source: 'https://www.aa.com.tr/tr/turkiye/kadikoydeki-boga-heykeli-tescillendi/1065802' },
         { id: 9, club: 'fb', name: 'Dereağzı Lefter Küçükandonyadis Tesisleri', district: 'Zühtüpaşa, Kadıköy', x: 56.5, y: 78,
           image: 'fenerbahce/dereagzi.webp',
-          description: 'Fenerbahçe’nin spor tesislerinden biri. Adı, kulübün efsane futbolcusu Lefter Küçükandonyadis’i yaşatır.',
+          description: 'Fenerbahçe’nin spor tesislerinden biri olan Dereağzı, Lefter Küçükandonyadis’in adını taşır.',
           source: 'https://fbg.fenerbahcelilerdernegi.org/haberler/dereagzi-lefter-kucukandonyadis-olimpiyat-akademisi-projesinde-ilk-adim-atildi' },
         { id: 10, club: 'fb', name: 'Chobani Stadyumu', district: 'Kadıköy', x: 56, y: 76,
           image: 'fenerbahce/stadium.webp',
-          description: 'Fenerbahçe’nin Kadıköy’deki iç saha stadyumu; semtin futbol kültürünün merkezlerinden biridir.',
+          description: 'Fenerbahçe iç saha maçlarını Kadıköy’deki bu stadyumda oynar.',
           source: 'https://kadikoy.org/kultur-mirasi/fenerbahce-stadyumu' },
         { id: 11, club: 'bjk', name: 'Akaretler Sıraevler', district: 'Beşiktaş', x: 52, y: 68,
           image: 'besiktas/akaretler.webp',
-          description: 'Beşiktaş’ın semt tarihindeki önemli mimari duraklardan biri. Kulübün düzenlediği tarihî semt rotasında da yer alır.', source: bjkTour },
+          description: 'Akaretler Sıraevler, Beşiktaş’ın düzenlediği tarihî semt rotasında yer alır.', source: bjkTour },
         { id: 12, club: 'bjk', name: 'İnönü Stadyumu (eski konum)', district: 'Dolmabahçe, Beşiktaş', x: 51.5, y: 69,
           image: 'besiktas/inonu.webp',
-          description: '1947 yılında açılan eski stadyum, Beşiktaş’ın birçok nesline ev sahipliği yaptı. Bugün aynı alanda Tüpraş Stadyumu bulunur.',
+          description: 'İnönü Stadyumu 1947’de açıldı. Bugün aynı alanda Tüpraş Stadyumu bulunur.',
           source: 'https://bjk.com.tr/tr/cms/tarihce/2/58/' },
         { id: 13, club: 'bjk', name: 'Barbaros Hayreddin Paşa Anıtı', district: 'Beşiktaş Meydanı', x: 53, y: 68,
           image: 'besiktas/barbaros.webp',
-          description: 'Beşiktaş Meydanındaki anıt, semtin denizcilik mirasını yansıtır ve kulübün semt turundaki duraklardan biridir.', source: bjkTour },
+          description: 'Beşiktaş Meydanı’ndaki Barbaros Hayreddin Paşa Anıtı, kulübün semt turundaki duraklardan biridir.', source: bjkTour },
         { id: 14, club: 'bjk', name: 'Ağaçlı Yol', district: 'Dolmabahçe, Beşiktaş', x: 52, y: 69,
           image: 'besiktas/agacli-yol.webp',
-          description: 'Beşiktaş taraftarlarının maç günlerinde stadyuma doğru yürüdüğü, taraftar kültürüyle özdeşleşen güzergâh.',
+          description: 'Beşiktaş taraftarlarının maç günlerinde stadyuma yürürken kullandığı güzergâh.',
           source: 'https://nek.istanbul.edu.tr/ekos/TEZ/ET004155.pdf' },
         { id: 15, club: 'bjk', name: 'Kartal Heykeli (İskele Meydanı)', district: 'İskele Meydanı, Beşiktaş', x: 53.2, y: 68.3,
           image: 'https://upload.wikimedia.org/wikipedia/commons/6/6e/Be%C5%9Fikta%C5%9F_Kartal_heykeli_IMG_0633.jpg', photoSource: 'https://commons.wikimedia.org/wiki/File:Be%C5%9Fikta%C5%9F_Kartal_heykeli_IMG_0633.jpg', photographer: 'Ygmr01', photoLicense: 'https://creativecommons.org/licenses/by-sa/4.0/',
@@ -144,7 +144,7 @@ function initUnitedMap() {
     }
 
     function resetDetails() {
-        details.innerHTML = '<h3>İstanbul’u keşfet</h3><p>Bir işaretçi veya aşağıdaki mekân kartlarından birini seç.</p><p>Harita şematiktir. Yakın mekânlar tek işaretçide gruplanabilir.</p>';
+        details.innerHTML = '<h3>Mekân bilgisi</h3><p>Bir işaretçi veya aşağıdaki mekân kartlarından birini seç.</p><p>Harita şematiktir. Yakın mekânlar tek işaretçide gruplanabilir.</p>';
     }
 
     // 3. İşaretçiye veya karta tıklandığında bilgi panelini güncelle.
@@ -194,7 +194,7 @@ function initUnitedMap() {
             return;
         }
         selectedId = null;
-        details.innerHTML = `<h3>Bu bölgede ${group.items.length} mekân var</h3><p>Keşfetmek istediğin mekânı seç.</p>`;
+        details.innerHTML = `<h3>Bu bölgede ${group.items.length} mekân var</h3><p>Listeden bir mekân seç.</p>`;
         group.items.forEach(place => {
             const row = document.createElement('p');
             const button = document.createElement('button');
@@ -239,7 +239,7 @@ function initUnitedMap() {
                 <p class="eyebrow">${clubs[place.club]}</p>
                 <h3>${place.name}</h3>
                 <p>${place.district}</p>
-                <button type="button" class="btn secondary-btn" data-id="${place.id}" aria-pressed="false">Mekânı keşfet</button>
+                <button type="button" class="btn secondary-btn" data-id="${place.id}" aria-pressed="false">Mekân bilgisi</button>
             `;
             card.querySelector('button').addEventListener('click', () => showPlaceDetails(place, true));
             list.appendChild(card);
@@ -946,7 +946,7 @@ function initUnitedQuiz() {
         // GALATASARAY - 10 soru
         ['gs', 'Galatasaray hangi yıl kuruldu?', '1905', '1903', '1907', '1911', 'gs'],
         ['gs', 'Galatasaray’ın kurucu başkanı kimdir?', 'Ali Sami Yen', 'Süleyman Seba', 'Ziya Songülen', 'Lütfi Kırdar', 'gs'],
-        ['gs', 'Galatasaray hangi eğitim kurumunda doğdu?', 'Galatasaray Lisesi', 'Saint Joseph Lisesi', 'Kabataş Erkek Lisesi', 'İstanbul Erkek Lisesi', 'gs'],
+        ['gs', 'Galatasaray hangi okulda kuruldu?', 'Galatasaray Lisesi', 'Saint Joseph Lisesi', 'Kabataş Erkek Lisesi', 'İstanbul Erkek Lisesi', 'gs'],
         ['gs', 'Galatasaray’ın ilk kulüp renkleri hangileriydi?', 'Kırmızı-beyaz', 'Sarı-kırmızı', 'Sarı-lacivert', 'Siyah-beyaz', 'gsYears'],
         ['gs', 'Sarı-kırmızı forma ilk kez hangi yıl giyildi?', '1908', '1905', '1912', '1923', 'gsColors'],
         ['gs', 'Galatasaray 2000 UEFA Kupası finalinde kimi yendi?', 'Arsenal', 'Chelsea', 'Liverpool', 'Barcelona', 'gsEurope'],
@@ -961,7 +961,7 @@ function initUnitedQuiz() {
         ['fb', 'Fenerbahçe’nin kuruluşunda seçilen renkler hangileriydi?', 'Sarı-beyaz', 'Sarı-lacivert', 'Kırmızı-beyaz', 'Siyah-sarı', 'fb'],
         ['fb', 'Fenerbahçe hangi yıl sarı-lacivert renklerine geçti?', '1909', '1903', '1918', '1923', 'fb'],
         ['fb', 'Fenerbahçe’nin kuruluş toplantısı İstanbul’un hangi semtinde yapıldı?', 'Moda', 'Florya', 'Akaretler', 'Kuruçeşme', 'fbEarly'],
-        ['fb', 'General Harington Kupası Fenerbahçe tarihinde hangi yıla aittir?', '1923', '1910', '1938', '1959', 'fbCup'],
+        ['fb', 'Fenerbahçe General Harington Kupası’nı hangi yıl kazandı?', '1923', '1910', '1938', '1959', 'fbCup'],
         ['fb', 'Fenerbahçe’nin 2007-08 Şampiyonlar Ligi çeyrek final rakibi kimdi?', 'Chelsea', 'Arsenal', 'Inter', 'Real Madrid', 'fbEurope'],
         ['fb', 'Fenerbahçe 2007-08 sezonunda çeyrek finale yükselirken hangi İspanyol takımını eledi?', 'Sevilla', 'Barcelona', 'Valencia', 'Atlético Madrid', 'fbEurope'],
         ['fb', 'Fenerbahçe’nin 2007-08 Şampiyonlar Ligi çeyrek finalindeki teknik direktörü kimdi?', 'Zico', 'Fatih Terim', 'Şenol Güneş', 'Mircea Lucescu', 'fbZico'],
@@ -969,7 +969,7 @@ function initUnitedQuiz() {
 
         // BEŞİKTAŞ - 10 soru
         ['bjk', 'Beşiktaş hangi yıl kuruldu?', '1903', '1905', '1907', '1910', 'bjk'],
-        ['bjk', 'Beşiktaş’ın kuruluş ismi hangisidir?', 'Beşiktaş Bereket Jimnastik Kulübü', 'Beşiktaş Futbol Birliği', 'Dolmabahçe Spor Kulübü', 'İstanbul Jimnastik Birliği', 'bjk'],
+        ['bjk', 'Beşiktaş’ın ilk adı neydi?', 'Beşiktaş Bereket Jimnastik Kulübü', 'Beşiktaş Futbol Birliği', 'Dolmabahçe Spor Kulübü', 'İstanbul Jimnastik Birliği', 'bjk'],
         ['bjk', 'Beşiktaş’ın kulüp renkleri hangileridir?', 'Siyah-beyaz', 'Sarı-kırmızı', 'Sarı-lacivert', 'Bordo-mavi', 'bjk'],
         ['bjk', 'Kara Kartallar lakabının doğuşu kulüp tarihçesinde hangi yılla ilişkilendirilir?', '1941', '1903', '1923', '1967', 'bjkEagle'],
         ['bjk', 'İnönü Stadyumu’nun ilk futbol karşılaşması hangi yıl oynandı?', '1947', '1923', '1959', '1966', 'bjkOld'],
@@ -1096,7 +1096,7 @@ function initUnitedQuiz() {
         saveScore(selectedClub, score);
         el('quiz-correct').textContent = correct + ' / ' + round.length;
         el('quiz-final-score').textContent = score + ' / ' + round.length * pointsPerAnswer;
-        result.querySelector('h3').textContent = 'Quiz tamamlandı! · ' + clubNames[selectedClub];
+        result.querySelector('h3').textContent = 'Yarışma tamamlandı · ' + clubNames[selectedClub];
         content.hidden = true;
         result.hidden = false;
         el('quiz-restart').focus({ preventScroll: true });
@@ -1139,16 +1139,16 @@ function initUnitedStories() {
     const clubNames = { all: 'Tümü', gs: 'Galatasaray', fb: 'Fenerbahçe', bjk: 'Beşiktaş', united: 'Ortak hafıza' };
     // Fotoğraflar temsilidir; anlatılan tarihsel anı gösterdikleri iddia edilmez.
     const stories = [
-        { club: 'united', year: 'Ortak futbol kültürü', type: 'Proje anlatısı', title: 'Üç efsane, tek şehir', image: 'logos/istanbul-united.webp', alt: 'İstanbul United amblemi', text: 'Beyoğlu, Kadıköy ve Beşiktaş’ta şekillenen üç farklı futbol geleneği, İstanbul’un spor kimliğinin parçalarıdır. İstanbul United projesi, bu kulüplerin tarihlerini, mekânlarını ve taraftar deneyimlerini eşit biçimde bir araya getirir. Bu bağımsız öğrenci projesi, kulüplerin resmî bir birleşmesini temsil etmez.', source: 'https://www.uefa.com/uefaeuropaleague/news/01d7-0e711c3aaef3-62b222190006-1000--football-in-istanbul/', sourceName: 'UEFA · İstanbul futbol tarihi' },
-        { club: 'gs', year: '1905', type: 'Kulüp tarihçesi', title: 'Bir edebiyat dersinde başlayan hikâye', image: 'galatasaray/galatasaray-lisesi.webp', alt: 'Galatasaray Lisesi', text: 'Ali Sami Yen’in kendi anlatımına göre futbol kulübü kurma fikri, Galatasaray Lisesi’nde Mehmet Ata Bey’in dersi sırasında arkadaşlarıyla yaptığı konuşmadan doğdu. Bir okul sınıfındaki fikir, yıllar içinde büyük bir spor kulübüne dönüştü.', source: 'https://www.galatasaray.org/s/galatasaray-nasil-kuruldu/13', sourceName: 'Galatasaray · Kuruluş tarihçesi' },
-        { club: 'fb', year: '1923', type: 'Belgelenmiş olay', title: 'Bir kupanın taşıdığı anlam', image: 'fenerbahce/papazin-cayiri.webp', alt: 'Kadıköy futbol tarihine ait temsili görsel', text: 'Fenerbahçe, 29 Haziran 1923’te General Harington Kupası maçını kazandı. Karşılaşma dönemin gazetelerinde de yer aldı ve kulübün futbol tarihindeki önemli kupa başarılarından biri olarak anılır.', source: 'https://fenerbahcetarihi.org/harington-kupasi/', sourceName: 'Fenerbahçe Tarihi · Gazete arşivi' },
-        { club: 'bjk', year: '1902–1903', type: 'Kulüp tarihçesi', title: 'Futboldan önce bir konak bahçesi', image: 'besiktas/akaretler.webp', alt: 'Beşiktaş semtinden temsili görüntü', text: 'Beşiktaş’ın resmî tarihçesine göre Serencebey’de bir konak bahçesinde toplanan gençler başlangıçta jimnastik, güreş ve halter gibi sporlarla ilgileniyordu. 1903’te kurulan Bereket Jimnastik Kulübü, bugünkü Beşiktaş’ın temellerini oluşturdu.', source: 'https://bjk.com.tr/tr/cms/tarihce/2/73', sourceName: 'Beşiktaş · Kuruluş tarihçesi' },
-        { club: 'gs', year: '1908', type: 'Kulüp tarihçesi', title: 'Sarı kırmızı her zaman var mıydı?', image: 'galatasaray/stadium-01.webp', alt: 'Galatasaray’ın sarı kırmızı tribünleri', text: 'Galatasaray’ın ilk renkleri kırmızı ve beyazdı. Bugünkü sarı kırmızı kimliğine 1908 yılında kavuştu. Kulübün renk tarihçesinde, sarı kırmızı formanın Aralık 1908’de bir İngiliz gemisinin takımı karşısında giyildiği aktarılır.', source: 'https://www.galatasaray.org/haber/kulup-haberleri/100-yildir-sari-kirmiziyiz/736', sourceName: 'Galatasaray · Renklerin tarihi' },
-        { club: 'fb', year: '1951–1953', type: 'Belgelenmiş olay', title: 'Lefter’in Avrupa yolculuğu', image: 'fenerbahce/dereagzi.webp', alt: 'Lefter adını taşıyan Dereağzı tesisleri', text: 'Lefter Küçükandonyadis, 1951–52 sezonunda Fiorentina’da, sonraki sezon Nice’te forma giydi. Ardından Fenerbahçe’ye döndü. Bugün adını taşıyan Dereağzı tesisleri bu futbol mirasını yaşatıyor.', source: 'https://www.uefa.com/news-media/news/01f9-0e7b835d5660-9d22a85461ef-1000--fenerbahce-favourite-lefter-passes-away/', sourceName: 'UEFA · Lefter’in kariyeri' },
-        { club: 'bjk', year: '1941', type: 'Kulüp anlatısı', title: 'Tribünden yükselen Kara Kartal', image: 'besiktas/stadium-01.webp', alt: 'Beşiktaş tribünlerinden temsili fotoğraf', text: 'Beşiktaş’ın resmî tarihçesinde Kara Kartal lakabı, 19 Ocak 1941’de Şeref Stadı’ndaki bir karşılaşmada taraftar Mehmet Galin’in takımı kartala benzeten tezahüratıyla ilişkilendirilir. Bu, kulübün aktardığı köken anlatısıdır.', source: 'https://bjk.com.tr/tr/cms/tarihce/2/75/', sourceName: 'Beşiktaş · Kara Kartal anlatısı' },
-        { club: 'gs', year: '2000', type: 'Belgelenmiş olay', title: 'Avrupa’da aynı yıl iki kupa', image: 'galatasaray/stadium-02.webp', alt: 'RAMS Park tribünlerinden temsili maç atmosferi fotoğrafı', text: 'Galatasaray, 2000 yılında UEFA Kupası’nı kazandı. Aynı yıl UEFA Süper Kupa maçında Real Madrid’i 2-1 mağlup etti. Mário Jardel’in iki golü, kulübün ikinci Avrupa kupasına ulaşmasını sağladı.', source: 'https://www.uefa.com/uefasupercup/news/0250-0c50f17834ea-0281ce4ac370-1000%E2%80%932000-super-cup-jardel-doubles-up-for-galatasaray/', sourceName: 'UEFA · Süper Kupa' },
-        { club: 'fb', year: '1959–1960', type: 'Belgelenmiş olay', title: 'Avrupa sahnesinde ilk adımlar', image: 'fenerbahce/history.webp', alt: 'Fenerbahçe futbol tarihinden temsili görsel', text: 'Fenerbahçe, 1959–60 Avrupa Şampiyon Kulüpler Kupası elemelerinde Macaristan’dan Csepel’i eleyerek UEFA’nın İstanbul futbol tarihçesine göre Avrupa’da bir tur geçen ilk İstanbul takımı oldu.', source: 'https://www.uefa.com/uefaeuropaleague/news/01d7-0e711c3aaef3-62b222190006-1000--football-in-istanbul/', sourceName: 'UEFA · İstanbul futbol tarihi' },
-        { club: 'bjk', year: '1991–1992', type: 'Belgelenmiş olay', title: 'Bir sezon boyunca yenilmeden', image: 'besiktas/inonu.webp', alt: 'Eski İnönü Stadyumu', text: 'Beşiktaş, 1991–92 lig sezonunu 30 maçta 23 galibiyet ve 7 beraberlikle tamamladı. Tek bir yenilgi almadan şampiyon olması, profesyonel lig tarihindeki ilk namağlup şampiyonluk olarak kayıtlara geçti.', source: 'https://www.bjk.com.tr/tr/haber/66498/besiktasimizin_sampiyonluklari.html', sourceName: 'Beşiktaş · Şampiyonluklar' }
+        { club: 'united', year: 'Ortak futbol kültürü', type: 'Proje anlatısı', title: 'İstanbul’un üç kulübü', image: 'logos/istanbul-united.webp', alt: 'İstanbul United amblemi', text: 'Galatasaray Beyoğlu’nda, Fenerbahçe Kadıköy’de, Beşiktaş ise kendi adını taşıyan semtte kuruldu. İstanbul United bu üç kulübün tarihini ve şehirdeki mekânlarını konu alan bağımsız bir öğrenci projesidir.', source: 'https://www.uefa.com/uefaeuropaleague/news/01d7-0e711c3aaef3-62b222190006-1000--football-in-istanbul/', sourceName: 'UEFA · İstanbul futbol tarihi' },
+        { club: 'gs', year: '1905', type: 'Kulüp tarihçesi', title: 'Galatasaray’ın kuruluşu', image: 'galatasaray/galatasaray-lisesi.webp', alt: 'Galatasaray Lisesi', text: 'Ali Sami Yen’in anlatımına göre kulüp kurma fikri, Galatasaray Lisesi’nde Mehmet Ata Bey’in dersi sırasında arkadaşlarıyla yaptığı konuşmada ortaya çıktı.', source: 'https://www.galatasaray.org/s/galatasaray-nasil-kuruldu/13', sourceName: 'Galatasaray · Kuruluş tarihçesi' },
+        { club: 'fb', year: '1923', type: 'Belgelenmiş olay', title: 'General Harington Kupası', image: 'fenerbahce/papazin-cayiri.webp', alt: 'Kadıköy futbol tarihine ait temsili görsel', text: 'Fenerbahçe, 29 Haziran 1923’te General Harington Kupası maçını kazandı. Karşılaşmanın haberleri dönemin gazetelerinde yayımlandı.', source: 'https://fenerbahcetarihi.org/harington-kupasi/', sourceName: 'Fenerbahçe Tarihi · Gazete arşivi' },
+        { club: 'bjk', year: '1902–1903', type: 'Kulüp tarihçesi', title: 'Beşiktaş’ın ilk spor dalları', image: 'besiktas/akaretler.webp', alt: 'Beşiktaş semtinden temsili görüntü', text: 'Beşiktaş’ın resmî tarihçesine göre Serencebey’de bir konak bahçesinde toplanan gençler başlangıçta jimnastik, güreş ve halter gibi sporlarla ilgileniyordu. 1903’te kurulan Bereket Jimnastik Kulübü, bugünkü Beşiktaş’ın temellerini oluşturdu.', source: 'https://bjk.com.tr/tr/cms/tarihce/2/73', sourceName: 'Beşiktaş · Kuruluş tarihçesi' },
+        { club: 'gs', year: '1908', type: 'Kulüp tarihçesi', title: 'Galatasaray’ın renkleri', image: 'galatasaray/stadium-01.webp', alt: 'Galatasaray’ın sarı kırmızı tribünleri', text: 'Galatasaray’ın ilk renkleri kırmızı ve beyazdı. Kulüp 1908’de sarı ve kırmızı renkleri benimsedi. Kulübün renk tarihçesinde, sarı kırmızı formanın Aralık 1908’de bir İngiliz gemisinin takımı karşısında giyildiği aktarılır.', source: 'https://www.galatasaray.org/haber/kulup-haberleri/100-yildir-sari-kirmiziyiz/736', sourceName: 'Galatasaray · Renklerin tarihi' },
+        { club: 'fb', year: '1951–1953', type: 'Belgelenmiş olay', title: 'Lefter’in Fiorentina ve Nice yılları', image: 'fenerbahce/dereagzi.webp', alt: 'Lefter adını taşıyan Dereağzı tesisleri', text: 'Lefter Küçükandonyadis, 1951–52 sezonunda Fiorentina’da, sonraki sezon Nice’te forma giydi. Ardından Fenerbahçe’ye döndü. Dereağzı tesisleri bugün Lefter’in adını taşır.', source: 'https://www.uefa.com/news-media/news/01f9-0e7b835d5660-9d22a85461ef-1000--fenerbahce-favourite-lefter-passes-away/', sourceName: 'UEFA · Lefter’in kariyeri' },
+        { club: 'bjk', year: '1941', type: 'Kulüp anlatısı', title: 'Kara Kartal lakabının kökeni', image: 'besiktas/stadium-01.webp', alt: 'Beşiktaş tribünlerinden temsili fotoğraf', text: 'Beşiktaş’ın resmî tarihçesinde Kara Kartal lakabı, 19 Ocak 1941’de Şeref Stadı’ndaki bir karşılaşmada taraftar Mehmet Galin’in takımı kartala benzeten tezahüratıyla ilişkilendirilir.', source: 'https://bjk.com.tr/tr/cms/tarihce/2/75/', sourceName: 'Beşiktaş · Kara Kartal anlatısı' },
+        { club: 'gs', year: '2000', type: 'Belgelenmiş olay', title: '2000’de kazanılan iki Avrupa kupası', image: 'galatasaray/stadium-02.webp', alt: 'RAMS Park tribünlerinden temsili maç atmosferi fotoğrafı', text: 'Galatasaray, 2000 yılında UEFA Kupası’nı kazandı. Aynı yıl UEFA Süper Kupa maçında Real Madrid’i 2-1 mağlup etti. Mário Jardel’in iki golü, kulübün ikinci Avrupa kupasına ulaşmasını sağladı.', source: 'https://www.uefa.com/uefasupercup/news/0250-0c50f17834ea-0281ce4ac370-1000%E2%80%932000-super-cup-jardel-doubles-up-for-galatasaray/', sourceName: 'UEFA · Süper Kupa' },
+        { club: 'fb', year: '1959–1960', type: 'Belgelenmiş olay', title: 'Fenerbahçe’nin Csepel karşılaşmaları', image: 'fenerbahce/history.webp', alt: 'Fenerbahçe futbol tarihinden temsili görsel', text: 'Fenerbahçe, 1959–60 Avrupa Şampiyon Kulüpler Kupası elemelerinde Macaristan’dan Csepel’i eleyerek UEFA’nın İstanbul futbol tarihçesine göre Avrupa’da bir tur geçen ilk İstanbul takımı oldu.', source: 'https://www.uefa.com/uefaeuropaleague/news/01d7-0e711c3aaef3-62b222190006-1000--football-in-istanbul/', sourceName: 'UEFA · İstanbul futbol tarihi' },
+        { club: 'bjk', year: '1991–1992', type: 'Belgelenmiş olay', title: '1991–92 namağlup şampiyonluğu', image: 'besiktas/inonu.webp', alt: 'Eski İnönü Stadyumu', text: 'Beşiktaş, 1991–92 lig sezonunu 30 maçta 23 galibiyet ve 7 beraberlikle tamamladı. Tek bir yenilgi almadan şampiyon olması, profesyonel lig tarihindeki ilk namağlup şampiyonluk olarak kayıtlara geçti.', source: 'https://www.bjk.com.tr/tr/haber/66498/besiktasimizin_sampiyonluklari.html', sourceName: 'Beşiktaş · Şampiyonluklar' }
     ];
 
     // Filtre butonlarını mevcut HTML iskeletine ekle.

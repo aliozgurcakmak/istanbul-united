@@ -24,7 +24,7 @@ Bu belge UI tasarım ve ekip içi inceleme içindir. Veriler mevcut JavaScript h
 
 ## Kulüp tarihçeleri ve zaman çizelgeleri
 ### Galatasaray
-1905 yılında Ali Sami Yen ve arkadaşları tarafından kurulan Galatasaray, İstanbul’un futbol tarihinde önemli bir yere sahiptir.
+Ali Sami Yen ve arkadaşları 1905’te Galatasaray Lisesi’nde kulübü kurdu. Galatasaray, 2000 yılında UEFA Kupası’nı ve UEFA Süper Kupa’yı kazandı.
 - 1905 — Kulübün kuruluşu
 - 1959 — Millî Lig’in başlaması
 - 2000 — UEFA Kupası zaferi
@@ -32,7 +32,7 @@ Bu belge UI tasarım ve ekip içi inceleme içindir. Veriler mevcut JavaScript h
 - 2011 — Yeni stadyumun açılışı
 
 ### Fenerbahçe
-1907 yılında Kadıköy’de kurulan Fenerbahçe, İstanbul’un spor kültüründe önemli bir yer edinmiştir.
+1907’de Kadıköy’de kurulan Fenerbahçe, 1959’da ilk Millî Lig şampiyonu oldu. 2008’de Şampiyonlar Ligi’nde çeyrek finale yükseldi.
 - 1907 — Kulübün kuruluşu
 - 1923 — General Harington Kupası
 - 1959 — Millî Lig şampiyonluğu
@@ -40,7 +40,7 @@ Bu belge UI tasarım ve ekip içi inceleme içindir. Veriler mevcut JavaScript h
 - 2008 — Şampiyonlar Ligi çeyrek finali
 
 ### Beşiktaş
-1903 yılında temelleri atılan Beşiktaş, köklü spor geleneğiyle İstanbul’un tarihsel kimliğinin bir parçasıdır.
+1903’te kurulan Beşiktaş’ın ilk spor dalları arasında jimnastik, güreş ve halter vardı. Kulüp 1991–92 lig sezonunu yenilgisiz şampiyon tamamladı.
 - 1903 — Kulübün kuruluşu
 - 1941 — Kara Kartal anlatısı
 - 1947 — İnönü Stadyumu’nun açılışı
@@ -68,52 +68,52 @@ Bu belge UI tasarım ve ekip içi inceleme içindir. Veriler mevcut JavaScript h
 Not: Papazın Çayırı ve güncel Fenerbahçe stadyumu aynı tarihsel çevreyle ilişkili; İskele Meydanı heykelinin lisanslı fotoğrafı kullanılmıştır. Köyiçi’ndeki heykelden farklıdır.
 
 ## 10 hikâye
-### İstanbul United — Üç efsane, tek şehir
+### İstanbul United — İstanbul’un üç kulübü
 Ortak futbol kültürü · Proje anlatısı
 
-Beyoğlu, Kadıköy ve Beşiktaş’ta şekillenen üç farklı futbol geleneği, İstanbul’un spor kimliğinin parçalarıdır. İstanbul United projesi, bu kulüplerin tarihlerini, mekânlarını ve taraftar deneyimlerini eşit biçimde bir araya getirir. Bu bağımsız öğrenci projesi, kulüplerin resmî bir birleşmesini temsil etmez.
+Galatasaray Beyoğlu’nda, Fenerbahçe Kadıköy’de, Beşiktaş ise kendi adını taşıyan semtte kuruldu. İstanbul United bu üç kulübün tarihini ve şehirdeki mekânlarını konu alan bağımsız bir öğrenci projesidir.
 
-### Galatasaray — Bir edebiyat dersinde başlayan hikâye
+### Galatasaray — Galatasaray’ın kuruluşu
 1905 · Kulüp tarihçesi
 
-Ali Sami Yen’in kendi anlatımına göre futbol kulübü kurma fikri, Galatasaray Lisesi’nde Mehmet Ata Bey’in dersi sırasında arkadaşlarıyla yaptığı konuşmadan doğdu. Bir okul sınıfındaki fikir, yıllar içinde büyük bir spor kulübüne dönüştü.
+Ali Sami Yen’in anlatımına göre kulüp kurma fikri, Galatasaray Lisesi’nde Mehmet Ata Bey’in dersi sırasında arkadaşlarıyla yaptığı konuşmada ortaya çıktı.
 
-### Fenerbahçe — Bir kupanın taşıdığı anlam
+### Fenerbahçe — General Harington Kupası
 1923 · Belgelenmiş olay
 
-Fenerbahçe, 29 Haziran 1923’te General Harington Kupası maçını kazandı. Karşılaşma dönemin gazetelerinde de yer aldı ve kulübün futbol tarihindeki önemli kupa başarılarından biri olarak anılır.
+Fenerbahçe, 29 Haziran 1923’te General Harington Kupası maçını kazandı. Karşılaşmanın haberleri dönemin gazetelerinde yayımlandı.
 
-### Beşiktaş — Futboldan önce bir konak bahçesi
+### Beşiktaş — Beşiktaş’ın ilk spor dalları
 1902–1903 · Kulüp tarihçesi
 
 Beşiktaş’ın resmî tarihçesine göre Serencebey’de bir konak bahçesinde toplanan gençler başlangıçta jimnastik, güreş ve halter gibi sporlarla ilgileniyordu. 1903’te kurulan Bereket Jimnastik Kulübü, bugünkü Beşiktaş’ın temellerini oluşturdu.
 
-### Galatasaray — Sarı kırmızı her zaman var mıydı?
+### Galatasaray — Galatasaray’ın renkleri
 1908 · Kulüp tarihçesi
 
-Galatasaray’ın ilk renkleri kırmızı ve beyazdı. Bugünkü sarı kırmızı kimliğine 1908 yılında kavuştu. Kulübün renk tarihçesinde, sarı kırmızı formanın Aralık 1908’de bir İngiliz gemisinin takımı karşısında giyildiği aktarılır.
+Galatasaray’ın ilk renkleri kırmızı ve beyazdı. Kulüp 1908’de sarı ve kırmızı renkleri benimsedi. Kulübün renk tarihçesinde, sarı kırmızı formanın Aralık 1908’de bir İngiliz gemisinin takımı karşısında giyildiği aktarılır.
 
-### Fenerbahçe — Lefter’in Avrupa yolculuğu
+### Fenerbahçe — Lefter’in Fiorentina ve Nice yılları
 1951–1953 · Belgelenmiş olay
 
-Lefter Küçükandonyadis, 1951–52 sezonunda Fiorentina’da, sonraki sezon Nice’te forma giydi. Ardından Fenerbahçe’ye döndü. Bugün adını taşıyan Dereağzı tesisleri bu futbol mirasını yaşatıyor.
+Lefter Küçükandonyadis, 1951–52 sezonunda Fiorentina’da, sonraki sezon Nice’te forma giydi. Ardından Fenerbahçe’ye döndü. Dereağzı tesisleri bugün Lefter’in adını taşır.
 
-### Beşiktaş — Tribünden yükselen Kara Kartal
+### Beşiktaş — Kara Kartal lakabının kökeni
 1941 · Kulüp anlatısı
 
-Beşiktaş’ın resmî tarihçesinde Kara Kartal lakabı, 19 Ocak 1941’de Şeref Stadı’ndaki bir karşılaşmada taraftar Mehmet Galin’in takımı kartala benzeten tezahüratıyla ilişkilendirilir. Bu, kulübün aktardığı köken anlatısıdır.
+Beşiktaş’ın resmî tarihçesinde Kara Kartal lakabı, 19 Ocak 1941’de Şeref Stadı’ndaki bir karşılaşmada taraftar Mehmet Galin’in takımı kartala benzeten tezahüratıyla ilişkilendirilir.
 
-### Galatasaray — Avrupa’da aynı yıl iki kupa
+### Galatasaray — 2000’de kazanılan iki Avrupa kupası
 2000 · Belgelenmiş olay
 
 Galatasaray, 2000 yılında UEFA Kupası’nı kazandı. Aynı yıl UEFA Süper Kupa maçında Real Madrid’i 2-1 mağlup etti. Mário Jardel’in iki golü, kulübün ikinci Avrupa kupasına ulaşmasını sağladı.
 
-### Fenerbahçe — Avrupa sahnesinde ilk adımlar
+### Fenerbahçe — Fenerbahçe’nin Csepel karşılaşmaları
 1959–1960 · Belgelenmiş olay
 
 Fenerbahçe, 1959–60 Avrupa Şampiyon Kulüpler Kupası elemelerinde Macaristan’dan Csepel’i eleyerek UEFA’nın İstanbul futbol tarihçesine göre Avrupa’da bir tur geçen ilk İstanbul takımı oldu.
 
-### Beşiktaş — Bir sezon boyunca yenilmeden
+### Beşiktaş — 1991–92 namağlup şampiyonluğu
 1991–1992 · Belgelenmiş olay
 
 Beşiktaş, 1991–92 lig sezonunu 30 maçta 23 galibiyet ve 7 beraberlikle tamamladı. Tek bir yenilgi almadan şampiyon olması, profesyonel lig tarihindeki ilk namağlup şampiyonluk olarak kayıtlara geçti.
@@ -191,7 +191,7 @@ Doğal mevki +10, aynı hat +5, uyumsuz 0; toplam 110. Tamamlanan kadroda her oy
 |---|---|---|---|---|
 | 1 | Galatasaray | Galatasaray hangi yıl kuruldu? | 1905 | 1903 / 1907 / 1911 |
 | 2 | Galatasaray | Galatasaray’ın kurucu başkanı kimdir? | Ali Sami Yen | Süleyman Seba / Ziya Songülen / Lütfi Kırdar |
-| 3 | Galatasaray | Galatasaray hangi eğitim kurumunda doğdu? | Galatasaray Lisesi | Saint Joseph Lisesi / Kabataş Erkek Lisesi / İstanbul Erkek Lisesi |
+| 3 | Galatasaray | Galatasaray hangi okulda kuruldu? | Galatasaray Lisesi | Saint Joseph Lisesi / Kabataş Erkek Lisesi / İstanbul Erkek Lisesi |
 | 4 | Galatasaray | Galatasaray’ın ilk kulüp renkleri hangileriydi? | Kırmızı-beyaz | Sarı-kırmızı / Sarı-lacivert / Siyah-beyaz |
 | 5 | Galatasaray | Sarı-kırmızı forma ilk kez hangi yıl giyildi? | 1908 | 1905 / 1912 / 1923 |
 | 6 | Galatasaray | Galatasaray 2000 UEFA Kupası finalinde kimi yendi? | Arsenal | Chelsea / Liverpool / Barcelona |
@@ -204,13 +204,13 @@ Doğal mevki +10, aynı hat +5, uyumsuz 0; toplam 110. Tamamlanan kadroda her oy
 | 13 | Fenerbahçe | Fenerbahçe’nin kuruluşunda seçilen renkler hangileriydi? | Sarı-beyaz | Sarı-lacivert / Kırmızı-beyaz / Siyah-sarı |
 | 14 | Fenerbahçe | Fenerbahçe hangi yıl sarı-lacivert renklerine geçti? | 1909 | 1903 / 1918 / 1923 |
 | 15 | Fenerbahçe | Fenerbahçe’nin kuruluş toplantısı İstanbul’un hangi semtinde yapıldı? | Moda | Florya / Akaretler / Kuruçeşme |
-| 16 | Fenerbahçe | General Harington Kupası Fenerbahçe tarihinde hangi yıla aittir? | 1923 | 1910 / 1938 / 1959 |
+| 16 | Fenerbahçe | Fenerbahçe General Harington Kupası’nı hangi yıl kazandı? | 1923 | 1910 / 1938 / 1959 |
 | 17 | Fenerbahçe | Fenerbahçe’nin 2007-08 Şampiyonlar Ligi çeyrek final rakibi kimdi? | Chelsea | Arsenal / Inter / Real Madrid |
 | 18 | Fenerbahçe | Fenerbahçe 2007-08 sezonunda çeyrek finale yükselirken hangi İspanyol takımını eledi? | Sevilla | Barcelona / Valencia / Atlético Madrid |
 | 19 | Fenerbahçe | Fenerbahçe’nin 2007-08 Şampiyonlar Ligi çeyrek finalindeki teknik direktörü kimdi? | Zico | Fatih Terim / Şenol Güneş / Mircea Lucescu |
 | 20 | Fenerbahçe | Fenerbahçe’nin ilk rozetini çizen futbolcu kimdir? | Hikmet Topuz | Lefter Küçükandonyadis / Zeki Rıza Sporel / Can Bartu |
 | 21 | Beşiktaş | Beşiktaş hangi yıl kuruldu? | 1903 | 1905 / 1907 / 1910 |
-| 22 | Beşiktaş | Beşiktaş’ın kuruluş ismi hangisidir? | Beşiktaş Bereket Jimnastik Kulübü | Beşiktaş Futbol Birliği / Dolmabahçe Spor Kulübü / İstanbul Jimnastik Birliği |
+| 22 | Beşiktaş | Beşiktaş’ın ilk adı neydi? | Beşiktaş Bereket Jimnastik Kulübü | Beşiktaş Futbol Birliği / Dolmabahçe Spor Kulübü / İstanbul Jimnastik Birliği |
 | 23 | Beşiktaş | Beşiktaş’ın kulüp renkleri hangileridir? | Siyah-beyaz | Sarı-kırmızı / Sarı-lacivert / Bordo-mavi |
 | 24 | Beşiktaş | Kara Kartallar lakabının doğuşu kulüp tarihçesinde hangi yılla ilişkilendirilir? | 1941 | 1903 / 1923 / 1967 |
 | 25 | Beşiktaş | İnönü Stadyumu’nun ilk futbol karşılaşması hangi yıl oynandı? | 1947 | 1923 / 1959 / 1966 |
