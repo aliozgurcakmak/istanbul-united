@@ -4,61 +4,148 @@ function initUnitedMap() {
     const bjkTour = 'https://www.bjk.com.tr/tr/haber/75993/kara-kartalin-izinde-besiktas-semt-turu-24-martta-yeniden-basliyor.html';
 
     const places = [
-        { id: 1, club: 'gs', name: 'Galatasaray Lisesi', district: 'Beyoğlu', x: 50, y: 70,
-          image: 'galatasaray/galatasaray-lisesi.webp',
-          description: 'Ali Sami Yen ve arkadaşları Galatasaray Spor Kulübünü 1905’te bu okulda kurdu.',
+        { id: 1, club: 'gs', name: 'Galatasaray High School', district: 'Beyoğlu', x: 50, y: 70,
+          image: 'galatasaray/photos/high-school-courtyard.webp', more: ['galatasaray/galatasaray-lisesi.webp'],
+          description: 'Ali Sami Yen and his friends founded Galatasaray Sports Club at this school in 1905.',
           source: 'https://www.galatasaray.org/s/galatasaray-nasil-kuruldu/13' },
-        { id: 2, club: 'gs', name: 'Ali Sami Yen Stadyumu (eski konum)', district: 'Mecidiyeköy, Şişli', x: 51, y: 64,
+        { id: 2, club: 'gs', name: 'Ali Sami Yen Stadium (former site)', district: 'Mecidiyeköy, Şişli', x: 51.3, y: 66.7,
           image: 'galatasaray/ali-sami-yen.webp',
-          description: 'Galatasaray’ın Mecidiyeköy’deki eski stadyumu. 2011 yılında son resmî maçına ev sahipliği yaptı.', source: gsHistory },
-        { id: 3, club: 'gs', name: 'Galatasaray Adası', district: 'Kuruçeşme, Beşiktaş', x: 54, y: 62,
+          description: 'Galatasaray’s former stadium in Mecidiyeköy. It hosted its last official match in 2011.', source: gsHistory },
+        { id: 3, club: 'gs', name: 'Galatasaray Island', district: 'Kuruçeşme, Beşiktaş', x: 54.1, y: 66,
           image: 'galatasaray/galatasaray-adasi.webp',
-          description: 'Kuruçeşme açıklarında bulunan ada, Galatasaray’ın sosyal tesislerinden biridir.',
+          description: 'This island off the shore of Kuruçeşme is one of Galatasaray’s social facilities.',
           source: 'https://www.galatasaray.org/sl/galatasarayin-tesisleri/13' },
-        { id: 4, club: 'gs', name: 'Florya Metin Oktay Tesisleri', district: 'Florya, Bakırköy', x: 39, y: 77,
+        { id: 4, club: 'gs', name: 'Florya Metin Oktay Facilities', district: 'Florya, Bakırköy', x: 39, y: 77,
           image: 'galatasaray/florya.webp',
-          description: 'Adını Metin Oktay’dan alan tesisler, Galatasaray futbol takımının uzun yıllar antrenman yaptığı tarihî yerleşkedir.',
+          description: 'Named after Metin Oktay, this is the historic site where the Galatasaray football team trained for many years.',
           source: 'https://www.galatasaray.org/haber/futbol/o-gun-florya-devrimi/38920' },
-        { id: 5, club: 'gs', name: 'RAMS Park', district: 'Seyrantepe, Sarıyer', x: 49.5, y: 58,
-          image: 'galatasaray/stadium.webp',
-          description: '2011 yılında eski Ali Sami Yen Stadının yerini alan, Galatasaray’ın iç saha maçlarına ev sahipliği yapan stadyum.', source: gsHistory },
+        { id: 5, club: 'gs', name: 'RAMS Park', district: 'Seyrantepe, Sarıyer', x: 51.2, y: 59.5,
+          image: 'galatasaray/photos/rams-park-gate.webp', more: ['galatasaray/photos/rams-park-stands-view.webp', 'galatasaray/photos/rams-park-tunnel.webp'],
+          description: 'The stadium that replaced the old Ali Sami Yen Stadium in 2011 and hosts Galatasaray’s home matches.', source: gsHistory },
         { id: 6, club: 'fb', name: 'Papazın Çayırı', district: 'Kadıköy', x: 56, y: 76,
           image: 'fenerbahce/papazin-cayiri.webp',
-          description: 'Kadıköy’ün erken futbol tarihindeki önemli alanlardan biri. Bugünkü stadyum çevresiyle ilişkili olmakla birlikte tam tarihsel konumu tartışmalıdır.',
+          description: 'One of the key grounds in the early football history of Kadıköy. It is linked to the area around today’s stadium, but its exact historical location is debated.',
           source: 'https://fenerbahcetarihi.org/2020/04/02/papazin-cayiri-nerede/' },
-        { id: 7, club: 'fb', name: 'Fenerbahçe Parkı', district: 'Fenerbahçe, Kadıköy', x: 56.8, y: 80,
+        { id: 7, club: 'fb', name: 'Fenerbahçe Park', district: 'Fenerbahçe, Kadıköy', x: 56.8, y: 80,
           image: 'fenerbahce/fenerbahce-parki.webp',
-          description: 'Kadıköy’de, Fenerbahçe semtinin kıyısında yer alan park.',
+          description: 'A park on the shore of the Fenerbahçe neighbourhood in Kadıköy.',
           source: 'https://kadikoy.bel.tr/tr/fotograflarla-kadikoy' },
-        { id: 8, club: 'fb', name: 'Boğa Heykeli', district: 'Altıyol, Kadıköy', x: 55, y: 75,
-          image: 'fenerbahce/boga-heykeli.webp',
-          description: 'Kadıköy’ün simgelerinden biri olan heykel, Fenerbahçe taraftarlarının kutlamalarıyla da özdeşleşmiştir.',
+        { id: 8, club: 'fb', name: 'Bull Statue', district: 'Altıyol, Kadıköy', x: 54.6, y: 76.5,
+          image: 'fenerbahce/boga-heykeli.webp', more: ['fenerbahce/photos/kadikoy-2027.webp'],
+          description: 'One of the symbols of Kadıköy, the statue is also closely associated with the celebrations of Fenerbahçe fans.',
           source: 'https://www.aa.com.tr/tr/turkiye/kadikoydeki-boga-heykeli-tescillendi/1065802' },
-        { id: 9, club: 'fb', name: 'Dereağzı Lefter Küçükandonyadis Tesisleri', district: 'Zühtüpaşa, Kadıköy', x: 56.5, y: 78,
+        { id: 9, club: 'fb', name: 'Dereağzı Lefter Küçükandonyadis Facilities', district: 'Zühtüpaşa, Kadıköy', x: 56.5, y: 78,
           image: 'fenerbahce/dereagzi.webp',
-          description: 'Fenerbahçe’nin spor tesislerinden biri olan Dereağzı, Lefter Küçükandonyadis’in adını taşır.',
+          description: 'Dereağzı, one of Fenerbahçe’s sports facilities, is named after Lefter Küçükandonyadis.',
           source: 'https://fbg.fenerbahcelilerdernegi.org/haberler/dereagzi-lefter-kucukandonyadis-olimpiyat-akademisi-projesinde-ilk-adim-atildi' },
-        { id: 10, club: 'fb', name: 'Chobani Stadyumu', district: 'Kadıköy', x: 56, y: 76,
-          image: 'fenerbahce/stadium.webp',
-          description: 'Fenerbahçe iç saha maçlarını Kadıköy’deki bu stadyumda oynar.',
+        { id: 10, club: 'fb', name: 'Chobani Stadium', district: 'Kadıköy', x: 56, y: 76,
+          image: 'fenerbahce/photos/chobani-stadium-walkers.webp', more: ['fenerbahce/photos/chobani-stadium-side.webp'],
+          description: 'Fenerbahçe play their home matches at this stadium in Kadıköy.',
           source: 'https://kadikoy.org/kultur-mirasi/fenerbahce-stadyumu' },
-        { id: 11, club: 'bjk', name: 'Akaretler Sıraevler', district: 'Beşiktaş', x: 52, y: 68,
-          image: 'besiktas/akaretler.webp',
-          description: 'Akaretler Sıraevler, Beşiktaş’ın düzenlediği tarihî semt rotasında yer alır.', source: bjkTour },
-        { id: 12, club: 'bjk', name: 'İnönü Stadyumu (eski konum)', district: 'Dolmabahçe, Beşiktaş', x: 51.5, y: 69,
+        { id: 11, club: 'bjk', name: 'Akaretler Row Houses', district: 'Beşiktaş', x: 52, y: 68,
+          image: 'besiktas/photos/akaretler-street.webp', more: ['besiktas/photos/akaretler-row-houses.webp'],
+          description: 'The Akaretler Row Houses are part of the historic neighbourhood route organised by Beşiktaş.', source: bjkTour },
+        { id: 12, club: 'bjk', name: 'İnönü Stadium (former site)', district: 'Dolmabahçe, Beşiktaş', x: 51.7, y: 69.25,
           image: 'besiktas/inonu.webp',
-          description: 'İnönü Stadyumu 1947’de açıldı. Bugün aynı alanda Tüpraş Stadyumu bulunur.',
+          description: 'İnönü Stadium opened in 1947. Tüpraş Stadium stands on the same site today.',
           source: 'https://bjk.com.tr/tr/cms/tarihce/2/58/' },
-        { id: 13, club: 'bjk', name: 'Barbaros Hayreddin Paşa Anıtı', district: 'Beşiktaş Meydanı', x: 53, y: 68,
+        { id: 13, club: 'bjk', name: 'Barbaros Hayreddin Pasha Monument', district: 'Beşiktaş Square', x: 53, y: 68,
           image: 'besiktas/barbaros.webp',
-          description: 'Beşiktaş Meydanı’ndaki Barbaros Hayreddin Paşa Anıtı, kulübün semt turundaki duraklardan biridir.', source: bjkTour },
-        { id: 14, club: 'bjk', name: 'Ağaçlı Yol', district: 'Dolmabahçe, Beşiktaş', x: 52, y: 69,
-          image: 'besiktas/agacli-yol.webp',
-          description: 'Beşiktaş taraftarlarının maç günlerinde stadyuma yürürken kullandığı güzergâh.',
+          description: 'The Barbaros Hayreddin Pasha Monument in Beşiktaş Square is one of the stops on the club’s neighbourhood tour.', source: bjkTour },
+        { id: 14, club: 'bjk', name: 'Ağaçlı Yol (Tree-Lined Road)', district: 'Dolmabahçe, Beşiktaş', x: 52, y: 69,
+          image: 'besiktas/photos/agacli-yol-night.webp', more: ['besiktas/agacli-yol.webp', 'besiktas/photos/agacli-yol-1927-ertugrul.webp', 'besiktas/photos/agacli-yol-1929-palace.webp'],
+          description: 'The route Beşiktaş fans take when walking to the stadium on matchdays.',
           source: 'https://nek.istanbul.edu.tr/ekos/TEZ/ET004155.pdf' },
-        { id: 15, club: 'bjk', name: 'Kartal Heykeli (İskele Meydanı)', district: 'İskele Meydanı, Beşiktaş', x: 53.2, y: 68.3,
+        { id: 15, club: 'bjk', name: 'Eagle Statue (İskele Square)', district: 'İskele Square, Beşiktaş', x: 53.2, y: 68.3,
           image: 'https://upload.wikimedia.org/wikipedia/commons/6/6e/Be%C5%9Fikta%C5%9F_Kartal_heykeli_IMG_0633.jpg', photoSource: 'https://commons.wikimedia.org/wiki/File:Be%C5%9Fikta%C5%9F_Kartal_heykeli_IMG_0633.jpg', photographer: 'Ygmr01', photoLicense: 'https://creativecommons.org/licenses/by-sa/4.0/',
-          description: 'Bülent Çınar’ın eseri olan çelik kartal heykeli 2023 yılında kulübün 120. yılı dolayısıyla Beşiktaş İskele Meydanı’na yerleştirildi. Köyiçi’ndeki eski Kartal Heykeli ile aynı eser değildir.', source: 'https://bjk.com.tr/tr/haber/87492/kartal-heykelinin-acilis-toreni-yapildi.html' }
+          description: 'This steel eagle by Bülent Çınar was installed in Beşiktaş İskele Square in 2023 to mark the club’s 120th anniversary. It is not the same work as the older Eagle Statue in Köyiçi.', source: 'https://bjk.com.tr/tr/haber/87492/kartal-heykelinin-acilis-toreni-yapildi.html' },
+        { id: 16, club: 'gs', name: 'Taksim Square', district: 'Beyoğlu', x: 50.75, y: 69.6,
+          image: 'galatasaray/photos/nostalgic-tram.webp',
+          description: 'The nostalgic tram starts its run down İstiklal Street here, beside the Republic Monument.' },
+        { id: 17, club: 'gs', name: 'İstiklal Street', district: 'Beyoğlu', x: 50.35, y: 69.9,
+          image: 'galatasaray/photos/istiklal-street.webp',
+          description: 'The main street of Beyoğlu. Galatasaray High School, where the club was founded, stands halfway along it.' },
+        { id: 18, club: 'gs', name: 'Galata Tower', district: 'Beyoğlu', x: 50.2, y: 71.3,
+          image: 'galatasaray/photos/galata-tower-street.webp',
+          description: 'The medieval stone tower above the old quarter of Galata, seen from the narrow street below it.' },
+        { id: 19, club: 'gs', name: 'Galatasaray University', district: 'Ortaköy, Beşiktaş', x: 53.3, y: 67.5,
+          image: 'galatasaray/photos/galatasaray-university.webp',
+          description: 'The university carries the same name and colours as the school. Its gate is on the Bosphorus road in Ortaköy.' },
+        { id: 20, club: 'gs', name: 'Galatasaray Stadium Museum', district: 'RAMS Park, Seyrantepe', x: 51.1, y: 60,
+          image: 'galatasaray/photos/museum-trophies.webp', more: ['galatasaray/photos/uefa-cup.webp'],
+          description: 'The club shows its trophies here, among them the UEFA Cup won against Arsenal in Copenhagen on 17 May 2000.' },
+        { id: 21, club: 'fb', name: 'Statues of Chobani Stadium', district: 'Kadıköy', x: 56.15, y: 76.3,
+          image: 'fenerbahce/photos/lefter-statue.webp', more: ['fenerbahce/photos/can-bartu-statue.webp', 'fenerbahce/photos/alex-statue.webp', 'fenerbahce/photos/eda-erdem-statue.webp', 'fenerbahce/photos/ataturk-statue.webp'],
+          description: 'Lefter Küçükandonyadis, Can Bartu, Alex de Souza and the volleyball captain Eda Erdem stand here in bronze, together with Atatürk.' },
+        { id: 22, club: 'fb', name: 'Fenerium', district: 'Chobani Stadium, Kadıköy', x: 55.95, y: 76.15,
+          image: 'fenerbahce/photos/fenerium.webp', more: ['fenerbahce/photos/crest.webp'],
+          description: 'The club shop at the stadium. The crest and its stars hang on the wall inside.' },
+        { id: 23, club: 'fb', name: 'Stadium Underpass', district: 'Kadıköy', x: 55.85, y: 75.85,
+          image: 'fenerbahce/photos/stadium-underpass.webp',
+          description: 'A short underpass beside the stadium with painted walls and yellow and navy columns.' },
+        { id: 24, club: 'fb', name: '“Only Fenerbahçe” Building', district: 'Kadıköy', x: 56.3, y: 75.9,
+          image: 'fenerbahce/photos/only-fenerbahce.webp',
+          description: 'The banner on this building near the stadium reads “Sadece Fenerbahçe”.' },
+        { id: 25, club: 'fb', name: 'Lighthouse Garden', district: 'Kadıköy', x: 55.7, y: 76.4,
+          image: 'fenerbahce/photos/lighthouse.webp', more: ['fenerbahce/photos/lighthouse-garden.webp'],
+          description: '“Fener” means lighthouse. This one stands in a garden near the stadium and carries the sign of the 100th year of the Republic.' },
+        { id: 26, club: 'fb', name: 'Painted Walls of Kadıköy', district: 'Kadıköy', x: 55.45, y: 76.0,
+          image: 'fenerbahce/photos/legends-mural.webp', more: ['fenerbahce/photos/alemde-fener.webp'],
+          description: 'Murals in club colours. The largest shows three portraits and the line “Those who create the legend are immortal”.' },
+        { id: 27, club: 'fb', name: 'The Boot Telephone', district: 'Kadıköy', x: 55.3, y: 76.0,
+          image: 'fenerbahce/photos/boot-phone-box.webp',
+          description: 'A street telephone hood in the shape of a blue and yellow football boot.' },
+        { id: 28, club: 'fb', name: 'Fenerliler Köftecisi', district: 'Kadıköy', x: 56.4, y: 76.5,
+          image: 'fenerbahce/photos/fenerliler-kofte.webp',
+          description: 'A meatball shop with a sign in the colours of Fenerbahçe.' },
+        { id: 29, club: 'fb', name: 'Yoğurtçu Park', district: 'Kadıköy', x: 55.2, y: 76.6,
+          image: 'fenerbahce/photos/yogurtcu-park.webp', more: ['fenerbahce/photos/yogurtcu-bench.webp', 'fenerbahce/photos/yogurtcu-bike-path.webp'],
+          description: 'The park between the centre of Kadıköy and the stadium. The statue of Alex stood here from 2012 to 2024.' },
+        { id: 30, club: 'fb', name: 'Kurbağalıdere Moorings', district: 'Kadıköy', x: 55.4, y: 77.0,
+          image: 'fenerbahce/photos/yogurtcu-marina.webp',
+          description: 'Small boats on the creek that runs past the park and the stadium.' },
+        { id: 31, club: 'fb', name: 'Kadıköy Square', district: 'Kadıköy', x: 53.9, y: 76.6,
+          image: 'fenerbahce/photos/kadikoy-square.webp',
+          description: 'Ferries, buses and the metro meet here. For many fans the walk to the stadium starts at this square.' },
+        { id: 32, club: 'fb', name: 'Atatürk Monument, Kadıköy Shore', district: 'Kadıköy', x: 53.6, y: 76.3,
+          image: 'fenerbahce/photos/kadikoy-ataturk-monument.webp',
+          description: 'The monument on the shore, beside the ferry piers.' },
+        { id: 33, club: 'fb', name: 'Kadıköy Shore', district: 'Kadıköy', x: 53.4, y: 75.9,
+          image: 'fenerbahce/photos/kadikoy-shore.webp',
+          description: 'The view across the bay to Haydarpaşa station.' },
+        { id: 34, club: 'bjk', name: 'Tüpraş Stadium', district: 'Dolmabahçe, Beşiktaş', x: 51.65, y: 69.2,
+          image: 'besiktas/photos/tupras-stadium-come-to-besiktas.webp', more: ['besiktas/photos/tupras-stadium-road.webp', 'besiktas/photos/tupras-stadium-clock-tower.webp', 'besiktas/photos/come-to-fc27.webp', 'besiktas/photos/the-worlds-game.webp'],
+          description: 'The home of Beşiktaş since 11 April 2016, when they beat Bursaspor 3–2 in the first match.' },
+        { id: 35, club: 'bjk', name: 'Stadium Eagle Statue', district: 'Tüpraş Stadium, Dolmabahçe', x: 51.75, y: 69.35,
+          image: 'besiktas/photos/eagle-statue-stadium.webp', more: ['besiktas/photos/eagle-wings.webp'],
+          description: 'The eagle stands on a football. Its plaque reads “In memory of the third star” and is dated 3 June 2017.' },
+        { id: 36, club: 'bjk', name: 'Beşiktaş JK Museum', district: 'Tüpraş Stadium, Dolmabahçe', x: 51.62, y: 69.45,
+          image: 'besiktas/photos/museum-sign.webp', more: ['besiktas/photos/museum-ataturk-bust.webp', 'besiktas/photos/museum-republic-100.webp'],
+          description: 'The museum fills 1,650 square metres on two floors of the stadium: shirts, medals, trophies and film.' },
+        { id: 37, club: 'bjk', name: '1903 Coffee Co.', district: 'Tüpraş Stadium, Dolmabahçe', x: 51.8, y: 69.15,
+          image: 'besiktas/photos/cafe-1903.webp', more: ['besiktas/photos/cafe-reflection.webp', 'besiktas/photos/cafe-terrace.webp', 'besiktas/photos/club-van.webp'],
+          description: 'The café at the stadium takes its name from the founding year of the club.' },
+        { id: 38, club: 'bjk', name: 'Eagle Statue (Köyiçi)', district: 'Beşiktaş market', x: 52.75, y: 68.0,
+          image: 'besiktas/photos/eagle-square.webp',
+          description: 'The older eagle, in the middle of the market streets. Fans meet here before a match.' },
+        { id: 39, club: 'bjk', name: 'Şair Nedim Street', district: 'Beşiktaş', x: 52.3, y: 67.7,
+          image: 'besiktas/photos/sair-nedim-street-sign.webp',
+          description: 'One of the two sloping streets of the Akaretler row houses.' },
+        { id: 40, club: 'bjk', name: 'Dolmabahçe Mosque', district: 'Beşiktaş', x: 51.5, y: 69.75,
+          image: 'besiktas/photos/dolmabahce-mosque.webp',
+          description: 'The mosque on the shore, just below the stadium.' },
+        { id: 41, club: 'bjk', name: 'Dolmabahçe Palace', district: 'Beşiktaş', x: 52.2, y: 69.3,
+          image: 'besiktas/photos/dolmabahce-palace.webp',
+          description: 'The palace on the Bosphorus. Its long garden wall follows the road that fans take to the stadium.' },
+        { id: 42, club: 'bjk', name: 'Kabataş Fountain', district: 'Kabataş, Beyoğlu', x: 51.3, y: 69.95,
+          image: 'besiktas/photos/kabatas-fountain.webp',
+          description: 'A carved marble fountain on the walk from Kabataş to the stadium.' },
+        { id: 43, club: 'bjk', name: 'Kabataş Kiosk', district: 'Kabataş, Beyoğlu', x: 51.3, y: 69.9,
+          image: 'besiktas/photos/kabatas-kiosk.webp',
+          description: 'A round historic stone building that has café tables around it today.' },
+        { id: 44, club: 'bjk', name: 'Kabataş Shore', district: 'Kabataş, Beyoğlu', x: 51.15, y: 70.2,
+          image: 'besiktas/photos/kabatas-shore.webp',
+          description: 'The park beside the ferry piers. Many fans arrive here by tram, funicular or ferry.' }
     ];
 
     const map = document.getElementById('istanbul-map');
@@ -85,21 +172,24 @@ function initUnitedMap() {
         const centerX = previous === 1 ? 0.52 : (viewport.scrollLeft + viewport.clientWidth / 2) / oldWidth;
         const centerY = previous === 1 ? 0.70 : (viewport.scrollTop + viewport.clientHeight / 2) / oldHeight;
 
-        zoom = Math.max(1, Math.min(4, nextZoom));
+        zoom = Math.max(1, Math.min(10, nextZoom));
         map.style.width = zoom * 100 + '%';
+        // which district names fit depends on the size of the map
+        map.classList.toggle('near', map.clientWidth > 1600);
+        map.classList.toggle('close', map.clientWidth > 3400);
         viewport.classList.toggle('zoomed', zoom > 1);
         viewport.scrollLeft = zoom === 1 ? 0 : centerX * map.clientWidth - viewport.clientWidth / 2;
         viewport.scrollTop = zoom === 1 ? 0 : centerY * map.clientHeight - viewport.clientHeight / 2;
         if (zoomValue) zoomValue.textContent = zoom * 100 + '%';
-        if (zoomIn) zoomIn.disabled = zoom >= 4;
+        if (zoomIn) zoomIn.disabled = zoom >= 10;
         if (zoomOut) zoomOut.disabled = zoom <= 1;
         if (zoomReset) zoomReset.disabled = zoom === 1;
         displayMarkers();
     }
 
     if (viewport && zoomIn && zoomOut && zoomReset) {
-        zoomIn.addEventListener('click', () => setMapZoom(zoom + 0.5));
-        zoomOut.addEventListener('click', () => setMapZoom(zoom - 0.5));
+        zoomIn.addEventListener('click', () => setMapZoom(zoom < 4 ? zoom + 1 : zoom + 2));
+        zoomOut.addEventListener('click', () => setMapZoom(zoom > 4 ? zoom - 2 : zoom - 1));
         zoomReset.addEventListener('click', () => setMapZoom(1));
         let drag = null;
         viewport.addEventListener('pointerdown', event => {
@@ -126,15 +216,30 @@ function initUnitedMap() {
         return places.filter(place => activeFilter === 'all' || place.club === activeFilter);
     }
 
-    function photo(place) {
-        if (!place.image) return '<p>Fotoğraf henüz eklenmedi.</p>';
-        const url = place.image.startsWith('https://') ? place.image : 'images/' + place.image;
-        const credit = place.photoSource ? `<p class="place-photo-credit"><a href="${place.photoSource}" target="_blank" rel="noopener noreferrer">${place.photographer} · Wikimedia Commons</a> · <a href="${place.photoLicense}" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · Ekrana göre kırpılmıştır.</p>` : '';
+    function photo(place, small) {
+        if (!place.image) return '<p>No photo added yet.</p>';
+        const url = place.image.startsWith('https://') ? place.image : 'images/' + (small ? place.image.replace('/photos/', '/thumbs/') : place.image);
+        const credit = place.photoSource ? `<p class="place-photo-credit"><a href="${place.photoSource}" target="_blank" rel="noopener noreferrer">${place.photographer} · Wikimedia Commons</a> · <a href="${place.photoLicense}" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · Cropped to fit the screen.</p>` : '';
         return `<img src="${url}" alt="${place.name}" loading="lazy" referrerpolicy="no-referrer">${credit}`;
     }
 
+    // Small photos under the large one; selecting one swaps the large photo
+    function morePhotos(place) {
+        const row = document.createElement('div');
+        row.className = 'place-photos';
+        [place.image, ...place.more].forEach((image, index) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.setAttribute('aria-label', 'Photo ' + (index + 1) + ' of ' + (place.more.length + 1));
+            button.innerHTML = `<img src="images/${image.replace('/photos/', '/thumbs/')}" alt="">`;
+            button.addEventListener('click', () => { details.querySelector('img').src = 'images/' + image; });
+            row.appendChild(button);
+        });
+        return row;
+    }
+
     function resetDetails() {
-        details.innerHTML = '<h3>Mekân bilgisi</h3><p>Bir işaretçi veya aşağıdaki mekân kartlarından birini seç.</p><p>Harita şematiktir. Yakın mekânlar tek işaretçide gruplanabilir.</p>';
+        details.innerHTML = '<h3>Place details</h3><p>Select a marker or one of the place cards below.</p><p>The map is schematic. Nearby places may be grouped under one marker.</p>';
     }
 
     function showPlaceDetails(place, scroll) {
@@ -144,8 +249,9 @@ function initUnitedMap() {
             <p class="eyebrow">${clubs[place.club]} · ${place.district}</p>
             <h3>${place.name}</h3>
             <p>${place.description}</p>
-            <a class="text-link" href="${place.source}" target="_blank" rel="noopener noreferrer">İçerik kaynağı ↗</a>
+            <p>${place.source ? `<a class="text-link" href="${place.source}" target="_blank" rel="noopener noreferrer">Content source ↗</a>` : `<a class="text-link" href="gallery.html?club=${place.club}">More in the gallery</a>`}</p>
         `;
+        if (place.more) details.querySelector('img').after(morePhotos(place));
         updateSelection();
         if (scroll) details.scrollIntoView({ block: 'nearest' });
     }
@@ -157,7 +263,6 @@ function initUnitedMap() {
         markers.querySelectorAll('button').forEach(button => {
             const selected = button.dataset.ids.split(',').map(Number).includes(selectedId);
             button.setAttribute('aria-pressed', selected);
-            button.style.outline = selected ? '3px solid #e1bd79' : '';
         });
     }
 
@@ -181,7 +286,7 @@ function initUnitedMap() {
             return;
         }
         selectedId = null;
-        details.innerHTML = `<h3>Bu bölgede ${group.items.length} mekân var</h3><p>Listeden bir mekân seç.</p>`;
+        details.innerHTML = `<h3>${group.items.length} places in this area</h3><p>Select a place from the list, or zoom in to separate the markers.</p>`;
         group.items.forEach(place => {
             const row = document.createElement('p');
             const button = document.createElement('button');
@@ -221,11 +326,11 @@ function initUnitedMap() {
             const card = document.createElement('article');
             card.className = 'place-card ' + place.club;
             card.innerHTML = `
-                ${photo(place)}
+                ${photo(place, true)}
                 <p class="eyebrow">${clubs[place.club]}</p>
                 <h3>${place.name}</h3>
                 <p>${place.district}</p>
-                <button type="button" class="btn secondary-btn" data-id="${place.id}" aria-pressed="false">Mekân bilgisi</button>
+                <button type="button" class="btn secondary-btn" data-id="${place.id}" aria-pressed="false">Place details</button>
             `;
             card.querySelector('button').addEventListener('click', () => showPlaceDetails(place, true));
             list.appendChild(card);
@@ -250,66 +355,18 @@ function initUnitedMap() {
     window.addEventListener('resize', displayMarkers);
     resetDetails();
     displayPlaces();
-    if (viewport) setMapZoom(1);
+    if (viewport) {
+        setMapZoom(1);
+        // Start close to the Bosphorus, where most of the places are
+        window.addEventListener('load', () => setMapZoom(viewport.clientWidth < 600 ? 6 : 3));
+    }
 }
 
 initUnitedMap();
-const requestedMapClub = new URLSearchParams(location.search).get('kulup');
+const requestedMapClub = new URLSearchParams(location.search).get('club');
 if (['gs', 'fb', 'bjk'].includes(requestedMapClub)) {
     document.querySelector('#map .filter-btn[data-filter="' + requestedMapClub + '"]')?.click();
 }
-
-const scoreStorageKey = 'istanbulUnitedScores';
-let unitedScores = { gs: 0, fb: 0, bjk: 0 };
-try {
-    const saved = JSON.parse(localStorage.getItem(scoreStorageKey));
-    if (saved) {
-        for (const club of Object.keys(unitedScores)) {
-            if (Number.isFinite(saved[club]) && saved[club] >= 0) {
-                unitedScores[club] = saved[club];
-            }
-        }
-    }
-} catch (error) {
-}
-
-function updateLeaderboard() {
-    const max = Math.max(100, ...Object.values(unitedScores));
-    for (const club of Object.keys(unitedScores)) {
-        const total = document.getElementById(club + '-total-score');
-        const bar = document.getElementById(club + '-bar');
-        if (total) total.textContent = unitedScores[club];
-        if (bar) {
-            bar.max = max;
-            bar.value = unitedScores[club];
-        }
-    }
-}
-
-function saveScore(club, points) {
-    if (!Object.hasOwn(unitedScores, club) || !Number.isFinite(points) || points < 0) return;
-    unitedScores[club] += points;
-    storeScores();
-}
-
-function storeScores() {
-    try {
-        localStorage.setItem(scoreStorageKey, JSON.stringify(unitedScores));
-    } catch (error) {
-    }
-    updateLeaderboard();
-}
-
-const resetScoresButton = document.getElementById('reset-scores');
-if (resetScoresButton) {
-    resetScoresButton.addEventListener('click', () => {
-        if (confirm('Tüm kulüp puanları sıfırlansın mı?')) {
-            unitedScores = { gs: 0, fb: 0, bjk: 0 };
-            storeScores();
-        }
-    });
-}
-updateLeaderboard();
 
 function evaluateWordleGuess(guess, answer) {
     const result = Array(5).fill('absent');
@@ -336,30 +393,27 @@ function initUnitedWordle() {
     if (!section) return;
 
     const words = {
-        bjk: ['siyah', 'beyaz', 'çarşı', 'pençe', 'kanat', 'şahin', 'doğan', 'boğaz', 'vapur', 'gurur'],
-        fb: ['fener', 'bahçe', 'deniz', 'güneş', 'limon', 'lamba', 'safir', 'kafes', 'liman', 'dalga'],
-        gs: ['aslan', 'saray', 'kızıl', 'altın', 'yakut', 'kiraz', 'hakan', 'şanlı', 'cesur', 'zafer']
+        bjk: ['siyah', 'beyaz', 'kanat', 'pençe', 'çarşı', 'inönü', 'şeref', 'hakkı', 'metin', 'forma', 'takım', 'vapur', 'saray', 'deniz', 'sahil', 'derbi', 'gurur', 'sevda', 'tutku', 'zafer', 'kadro', 'cesur', 'yokuş', 'yürek', 'coşku'],
+        fb: ['fener', 'bahçe', 'bartu', 'kürek', 'çubuk', 'cadde', 'sahil', 'vapur', 'liman', 'köprü', 'çayır', 'deniz', 'forma', 'takım', 'derbi', 'zafer', 'kadro', 'rakip', 'coşku', 'gurur', 'martı', 'sevda', 'yürek', 'lider', 'golcü'],
+        gs: ['aslan', 'metin', 'oktay', 'terim', 'fatih', 'zafer', 'altın', 'boğaz', 'tünel', 'süper', 'şişli', 'forma', 'takım', 'derbi', 'kadro', 'rakip', 'coşku', 'golcü', 'lider', 'cesur', 'gurur', 'sevda', 'tutku', 'arena']
     };
     const titles = { gs: 'GS Wordle', fb: 'FB Wordle', bjk: 'BJK Wordle' };
-    const statusLabels = { correct: 'doğru konum', present: 'yanlış konum', absent: 'kelimede yok' };
+    const statusLabels = { correct: 'doğru yerde', present: 'yanlış yerde', absent: 'kelimede yok' };
     const priority = { absent: 1, present: 2, correct: 3 };
 
     const board = document.getElementById('wordle-board');
     const keyboard = document.getElementById('wordle-keyboard');
-    const form = document.getElementById('wordle-form');
-    const input = document.getElementById('wordle-input');
     const message = document.getElementById('wordle-message');
     const title = document.getElementById('wordle-title');
     const attempts = document.getElementById('wordle-attempts');
     const score = document.getElementById('wordle-score');
     const reset = document.getElementById('wordle-reset');
     const tabs = section.querySelectorAll('button.wordle-tab');
-    if (!board || !keyboard || !form || !input || !message || !title || !attempts || !score || !reset) return;
-    const submit = form.querySelector('button[type="submit"]');
+    if (!board || !keyboard || !message || !title || !attempts || !score || !reset) return;
 
     let activeClub = 'gs';
     const games = {};
-    const wordleSessionKey = 'istanbulUnitedWordleSession';
+    const wordleSessionKey = 'istanbulUnitedWordleTurkish';
     try {
         const stored = JSON.parse(sessionStorage.getItem(wordleSessionKey) || '{}');
         for (const club of Object.keys(words)) {
@@ -387,7 +441,7 @@ function initUnitedWordle() {
     window.addEventListener('pagehide', saveWordleSession);
 
     function normalize(text) {
-        return text.normalize('NFC').toLocaleUpperCase('tr-TR');
+        return text.normalize('NFC').toLocaleUpperCase('tr');
     }
 
     function startWordle(club) {
@@ -395,7 +449,7 @@ function initUnitedWordle() {
         const pool = words[club].map(normalize).filter(word => word !== previous);
         const answer = pool[Math.floor(Math.random() * pool.length)];
         games[club] = { answer, guesses: [], draft: '', finished: false, points: 0,
-            message: 'Beş harfli bir kelime gir.' };
+            message: 'Beş harfli bir kelime yaz.' };
     }
 
     const cells = [];
@@ -415,21 +469,24 @@ function initUnitedWordle() {
         }
     }
 
-    function updateWordleCell(row, col, animate = false) {
+    function updateWordleCell(row, col) {
         const game = games[activeClub];
         const cell = cells[row][col];
         const entry = game.guesses[row];
         const letter = entry ? entry.word[col] : (!game.finished && row === game.guesses.length ? game.draft[col] || '' : '');
         const status = entry ? entry.result[col] : '';
         cell.textContent = letter;
-        cell.className = 'wordle-cell' + (status ? ' ' + status : '') + (animate ? ' reveal' : '');
-        cell.setAttribute('aria-label', row + 1 + '. tahmin, ' + (entry ? letter + ': ' + statusLabels[status] : col + 1 + '. harf: ' + (letter || 'boş')));
+        const active = !entry && !game.finished && row === game.guesses.length;
+        cell.className = 'wordle-cell' + (status ? ' ' + status : '')
+            + (active && letter ? ' typed' : '') + (active && col === game.draft.length ? ' cursor' : '');
+        cell.setAttribute('aria-label', (row + 1) + '. tahmin, ' + (entry ? letter + ': ' + statusLabels[status] : (col + 1) + '. harf: ' + (letter || 'boş')));
     }
 
-    function updateWordleBoard(animate = false) {
+    function updateWordleBoard() {
         for (let row = 0; row < 6; row++) {
             for (let col = 0; col < 5; col++) {
-                updateWordleCell(row, col, animate && row === games[activeClub].guesses.length - 1);
+                cells[row][col].style.animationDelay = '';
+                updateWordleCell(row, col);
             }
         }
     }
@@ -441,7 +498,7 @@ function initUnitedWordle() {
         for (let col = 0; col < 5; col++) updateWordleCell(row, col);
     }
 
-    const keyRows = ['Q W E R T Y U I O P Ğ Ü', 'A S D F G H J K L Ş İ', 'Z X C V B N M Ö Ç'];
+    const keyRows = ['E R T Y U I O P Ğ Ü', 'A S D F G H J K L Ş İ', 'Z C V B N M Ö Ç'];
     function createKeyboard() {
         keyboard.innerHTML = '';
         keyRows.forEach((row, index) => {
@@ -458,7 +515,7 @@ function initUnitedWordle() {
                 button.textContent = letter;
                 if (letter === '↵' || letter === '⌫') {
                     button.classList.add('wide');
-                    button.setAttribute('aria-label', letter === '↵' ? 'Tahmin et' : 'Son harfi sil');
+                    button.setAttribute('aria-label', letter === '↵' ? 'Tahmini gönder' : 'Son harfi sil');
                 }
                 button.addEventListener('click', () => useKey(letter));
                 line.appendChild(button);
@@ -489,17 +546,35 @@ function initUnitedWordle() {
         });
     }
 
+    let revealTimers = [];
+    function flipLastRow() {
+        const row = games[activeClub].guesses.length - 1;
+        message.textContent = '';
+        cells[row].forEach((cell, col) => {
+            const finalClass = cell.className;
+            cell.className = 'wordle-cell';
+            cell.style.animationDelay = col * 260 + 'ms';
+            cell.classList.add('flip');
+            revealTimers.push(setTimeout(() => { cell.className = finalClass + ' flip'; }, col * 260 + 250));
+        });
+        revealTimers.push(setTimeout(() => {
+            cells[row].forEach(cell => { cell.classList.remove('flip'); cell.style.animationDelay = ''; });
+            message.textContent = games[activeClub].message;
+            updateKeyboard();
+        }, 4 * 260 + 540));
+    }
+
     function renderWordle(animate = false) {
         const game = games[activeClub];
         title.textContent = titles[activeClub];
-        input.value = game.draft;
-        input.disabled = game.finished;
-        if (submit) submit.disabled = game.finished;
         attempts.textContent = game.guesses.length;
         score.textContent = game.points;
         message.textContent = game.message;
-        updateWordleBoard(animate);
-        updateKeyboard();
+        revealTimers.forEach(clearTimeout);
+        revealTimers = [];
+        updateWordleBoard();
+        const reveal = animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reveal) flipLastRow(); else updateKeyboard();
         saveWordleSession();
     }
 
@@ -518,9 +593,9 @@ function initUnitedWordle() {
     function checkGuess() {
         const game = games[activeClub];
         if (game.finished) return;
-        const guess = normalize(input.value.trim());
-        if (!/^[A-ZÇĞİÖŞÜ]{5}$/.test(guess)) {
-            game.message = 'Lütfen tam 5 harf gir; rakam veya boşluk kullanma.';
+        const guess = game.draft;
+        if (!/^[ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ]{5}$/.test(guess)) {
+            game.message = 'Kelime 5 harfli olmalı.';
             message.textContent = game.message;
             return;
         }
@@ -536,12 +611,11 @@ function initUnitedWordle() {
             game.finished = true;
             game.points = 110 - game.guesses.length * 10;
             game.message = `Tebrikler! ${game.points} puan kazandın.`;
-            saveScore(activeClub, game.points);
         } else if (game.guesses.length === 6) {
             game.finished = true;
-            game.message = 'Tahmin hakkın bitti. Doğru kelime: ' + game.answer;
+            game.message = 'Tahmin hakkın bitti. Kelime: ' + game.answer;
         } else {
-            game.message = `Kalan tahmin hakkı: ${6 - game.guesses.length}`;
+            game.message = `Kalan tahmin: ${6 - game.guesses.length}`;
         }
         renderWordle(true);
     }
@@ -555,21 +629,25 @@ function initUnitedWordle() {
         }
         if (letter === '⌫') game.draft = game.draft.slice(0, -1);
         else if (game.draft.length < 5) game.draft += letter;
-        input.value = game.draft;
         updateDraftRow();
         scheduleDraftSave();
     }
 
-    input.addEventListener('input', () => {
-        const game = games[activeClub];
-        game.draft = normalize(input.value).slice(0, 5);
-        input.value = game.draft;
-        updateDraftRow();
-        scheduleDraftSave();
-    });
-    form.addEventListener('submit', event => {
-        event.preventDefault();
-        checkGuess();
+    document.addEventListener('keydown', event => {
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        if (event.target.closest('input, select, textarea')) return;
+        if (event.key === 'Enter') {
+            const control = event.target.closest('button, a, summary');
+            if (control && !control.classList.contains('key')) return;
+            event.preventDefault();
+            useKey('↵');
+        } else if (event.key === 'Backspace') {
+            event.preventDefault();
+            useKey('⌫');
+        } else if (event.key.length === 1) {
+            const letter = normalize(event.key);
+            if (/^[ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ]$/.test(letter)) useKey(letter);
+        }
     });
     tabs.forEach(tab => tab.addEventListener('click', () => selectClub(tab.dataset.club)));
     document.querySelectorAll('.game-link[data-club]').forEach(link => {
@@ -603,13 +681,13 @@ function initBlindXI() {
 
     const clubNames = { gs: 'Galatasaray', fb: 'Fenerbahçe', bjk: 'Beşiktaş' };
     const positionNames = {
-        GK: 'Kaleci', LB: 'Sol bek', CB: 'Stoper', RB: 'Sağ bek',
-        CM: 'Merkez orta saha', CDM: 'Defansif orta saha',
-        LW: 'Sol kanat', ST: 'Santrfor', RW: 'Sağ kanat'
+        GK: 'Goalkeeper', LB: 'Left back', CB: 'Centre back', RB: 'Right back',
+        CM: 'Central midfielder', CDM: 'Defensive midfielder',
+        LW: 'Left winger', ST: 'Striker', RW: 'Right winger'
     };
     const lines = {
-        GK: 'kaleci', LB: 'defans', CB: 'defans', RB: 'defans',
-        CM: 'orta saha', CDM: 'orta saha', LW: 'hücum', ST: 'hücum', RW: 'hücum'
+        GK: 'goalkeeper', LB: 'defence', CB: 'defence', RB: 'defence',
+        CM: 'midfield', CDM: 'midfield', LW: 'attack', ST: 'attack', RW: 'attack'
     };
 
     const players = [
@@ -734,11 +812,11 @@ function initBlindXI() {
             byId('player-club').textContent = clubNames[club];
             byId('player-position').textContent = roles.map(role => positionNames[role]).join(' / ');
             image.src = 'images/logos/' + club + '.png';
-            image.alt = clubNames[club] + ' logosu';
+            image.alt = clubNames[club] + ' logo';
             image.hidden = false;
         } else {
             byId('player-name').textContent = '?';
-            byId('player-club').textContent = 'Sıradaki futbolcun kim?';
+            byId('player-club').textContent = 'Who is your next player?';
             byId('player-position').textContent = '';
             image.hidden = true;
             image.removeAttribute('src');
@@ -749,15 +827,13 @@ function initBlindXI() {
         if (rolling || currentPlayer || !remaining.length) return;
         rolling = true;
         updateStats();
-        dice.classList.add('rolling');
-        message.textContent = 'Zar dönüyor…';
+        message.textContent = 'Rolling the dice…';
         timer = setTimeout(() => {
             currentPlayer = remaining.splice(randomIndex(remaining), 1)[0];
             dice.textContent = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'][randomIndex([1,2,3,4,5,6])];
-            dice.classList.remove('rolling');
             rolling = false;
             showPlayer();
-            message.textContent = 'Sahada boş bir mevki seç. Seçimin kilitlenecek.';
+            message.textContent = 'Choose an empty position on the pitch. Your choice will be locked.';
             updateStats();
             slots.find(slot => !slot.disabled)?.focus({ preventScroll: true });
         }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450);
@@ -766,10 +842,7 @@ function initBlindXI() {
     function finishSquad() {
         byId('final-squad-score').textContent = total + ' / 110';
         result.hidden = false;
-        message.textContent = '11 oyuncu tamamlandı. Kadro puanın: ' + total + '/110.';
-        const clubPoints = { gs: 0, fb: 0, bjk: 0 };
-        Object.values(squad).forEach(entry => clubPoints[entry.player[1]] += entry.points);
-        for (const club of Object.keys(clubPoints)) saveScore(club, clubPoints[club]);
+        message.textContent = 'All 11 players placed. Your squad score: ' + total + '/110.';
         resetButton.focus({ preventScroll: true });
     }
 
@@ -793,13 +866,13 @@ function initBlindXI() {
         roleTag.className = 'position-label';
         roleTag.textContent = label + ' · +' + points;
         slot.replaceChildren(logo, nameTag, roleTag);
-        slot.setAttribute('aria-label', label + ': ' + name + ', ' + points + ' puan');
+        slot.setAttribute('aria-label', label + ': ' + name + ', ' + points + ' points');
         currentPlayer = null;
         showPlayer();
         updateStats();
         if (Object.keys(squad).length === 11) finishSquad();
         else {
-            message.textContent = name + ' yerleştirildi. +' + points + ' puan. Tekrar zar at.';
+            message.textContent = name + ' placed. +' + points + ' points. Roll again.';
             rollButton.focus({ preventScroll: true });
         }
     }
@@ -812,7 +885,6 @@ function initBlindXI() {
         total = 0;
         rolling = false;
         dice.textContent = '⚄';
-        dice.classList.remove('rolling');
         slots.forEach((slot, index) => {
             slot.innerHTML = originalSlots[index];
             slot.setAttribute('aria-label', originalLabels[index]);
@@ -820,18 +892,18 @@ function initBlindXI() {
         });
         result.hidden = true;
         byId('final-squad-score').textContent = '0';
-        message.textContent = 'Başlamak için zar at.';
+        message.textContent = 'Roll the dice to start.';
         showPlayer();
         updateStats();
     }
 
     const note = document.createElement('p');
     note.className = 'leaderboard-note';
-    note.textContent = '2026–27 kadrolarından seçki (Aralık 2026; canlı güncellenmez). Doğal mevki: 10, aynı hat: 5, diğer: 0 puan. Maksimum 110. Zar görseldir; dengeli oyuncu havuzundan rastgele futbolcu açılır.';
+    note.textContent = 'A selection from the 2026–27 squads (December 2026; not updated live). Natural position: 10, same line: 5, other: 0 points. Maximum 110. The dice is only visual; players are drawn at random from a balanced pool.';
     section.querySelector('.section-heading')?.appendChild(note);
     const rosterSources = document.createElement('p');
     rosterSources.className = 'leaderboard-note';
-    rosterSources.innerHTML = 'Kadro kaynakları: <a class="text-link" href="https://www.galatasaray.org/pl/futbol-takim-kadrosu/9" target="_blank" rel="noopener noreferrer">GS</a> · <a class="text-link" href="https://www.sporx.com/fenerbahce-mac-kadrosu" target="_blank" rel="noopener noreferrer">FB</a> · <a class="text-link" href="https://beinsports.com.tr/takim/besiktas/kadro" target="_blank" rel="noopener noreferrer">BJK</a>';
+    rosterSources.innerHTML = 'Squad sources: <a class="text-link" href="https://www.galatasaray.org/pl/futbol-takim-kadrosu/9" target="_blank" rel="noopener noreferrer">GS</a> · <a class="text-link" href="https://www.sporx.com/fenerbahce-mac-kadrosu" target="_blank" rel="noopener noreferrer">FB</a> · <a class="text-link" href="https://beinsports.com.tr/takim/besiktas/kadro" target="_blank" rel="noopener noreferrer">BJK</a>';
     note.after(rosterSources);
     rollButton.addEventListener('click', rollDice);
     resetButton.addEventListener('click', resetSquad);
@@ -848,13 +920,11 @@ function initUnitedQuiz() {
     const start = el('quiz-start');
     const content = el('quiz-content');
     const result = el('quiz-result');
-    const clubSelect = el('quiz-club');
     const optionsBox = el('quiz-options');
     const feedback = el('quiz-feedback');
     const next = el('next-question');
     const progress = el('quiz-progress');
     const title = el('quiz-question');
-    const clubNames = { gs: 'Galatasaray', fb: 'Fenerbahçe', bjk: 'Beşiktaş' };
 
     const sources = {
         gs: 'https://www.galatasaray.org/s/galatasaray-nasil-kuruldu/13',
@@ -880,56 +950,55 @@ function initUnitedQuiz() {
     };
 
     const questions = [
-        ['gs', 'Galatasaray hangi yıl kuruldu?', '1905', '1903', '1907', '1911', 'gs'],
-        ['gs', 'Galatasaray’ın kurucu başkanı kimdir?', 'Ali Sami Yen', 'Süleyman Seba', 'Ziya Songülen', 'Lütfi Kırdar', 'gs'],
-        ['gs', 'Galatasaray hangi okulda kuruldu?', 'Galatasaray Lisesi', 'Saint Joseph Lisesi', 'Kabataş Erkek Lisesi', 'İstanbul Erkek Lisesi', 'gs'],
-        ['gs', 'Galatasaray’ın ilk kulüp renkleri hangileriydi?', 'Kırmızı-beyaz', 'Sarı-kırmızı', 'Sarı-lacivert', 'Siyah-beyaz', 'gsYears'],
-        ['gs', 'Sarı-kırmızı forma ilk kez hangi yıl giyildi?', '1908', '1905', '1912', '1923', 'gsColors'],
-        ['gs', 'Galatasaray 2000 UEFA Kupası finalinde kimi yendi?', 'Arsenal', 'Chelsea', 'Liverpool', 'Barcelona', 'gsEurope'],
-        ['gs', '2000 UEFA Süper Kupa finalinde Galatasaray’ın rakibi kimdi?', 'Real Madrid', 'Bayern Münih', 'Milan', 'Manchester United', 'gsSuper'],
-        ['gs', 'Galatasaray’ın eski Ali Sami Yen Stadı hangi semtteydi?', 'Mecidiyeköy', 'Kadıköy', 'Dolmabahçe', 'Üsküdar', 'gsStadium'],
-        ['gs', 'Eski Ali Sami Yen Stadı son resmî maçına hangi yıl ev sahipliği yaptı?', '2011', '2005', '2008', '2016', 'gsStadium'],
-        ['gs', 'Eski Ali Sami Yen Stadı’nın ardından takım hangi bölgedeki komplekse taşındı?', 'Seyrantepe', 'Kuşdili', 'Akaretler', 'Bostancı', 'gsStadium'],
+        ['gs', 'In which year was Galatasaray founded?', '1905', '1903', '1907', '1911', 'gs'],
+        ['gs', 'Who was the founding president of Galatasaray?', 'Ali Sami Yen', 'Süleyman Seba', 'Ziya Songülen', 'Lütfi Kırdar', 'gs'],
+        ['gs', 'At which school was Galatasaray founded?', 'Galatasaray High School', 'Saint Joseph High School', 'Kabataş Boys’ High School', 'Istanbul Boys’ High School', 'gs'],
+        ['gs', 'What were Galatasaray’s first club colours?', 'Red and white', 'Yellow and red', 'Yellow and navy', 'Black and white', 'gsYears'],
+        ['gs', 'In which year was the yellow and red kit first worn?', '1908', '1905', '1912', '1923', 'gsColors'],
+        ['gs', 'Who did Galatasaray beat in the 2000 UEFA Cup final?', 'Arsenal', 'Chelsea', 'Liverpool', 'Barcelona', 'gsEurope'],
+        ['gs', 'Who were Galatasaray’s opponents in the 2000 UEFA Super Cup?', 'Real Madrid', 'Bayern Munich', 'Milan', 'Manchester United', 'gsSuper'],
+        ['gs', 'In which district was Galatasaray’s old Ali Sami Yen Stadium?', 'Mecidiyeköy', 'Kadıköy', 'Dolmabahçe', 'Üsküdar', 'gsStadium'],
+        ['gs', 'In which year did the old Ali Sami Yen Stadium host its last official match?', '2011', '2005', '2008', '2016', 'gsStadium'],
+        ['gs', 'To which area did the team move after the old Ali Sami Yen Stadium?', 'Seyrantepe', 'Kuşdili', 'Akaretler', 'Bostancı', 'gsStadium'],
 
-        ['fb', 'Fenerbahçe hangi yıl kuruldu?', '1907', '1903', '1905', '1912', 'fb'],
-        ['fb', 'Fenerbahçe’nin ilk başkanı kimdir?', 'Ziya Songülen', 'Ali Sami Yen', 'Hakkı Yeten', 'Faruk Süren', 'fb'],
-        ['fb', 'Fenerbahçe’nin kuruluşunda seçilen renkler hangileriydi?', 'Sarı-beyaz', 'Sarı-lacivert', 'Kırmızı-beyaz', 'Siyah-sarı', 'fb'],
-        ['fb', 'Fenerbahçe hangi yıl sarı-lacivert renklerine geçti?', '1909', '1903', '1918', '1923', 'fb'],
-        ['fb', 'Fenerbahçe’nin kuruluş toplantısı İstanbul’un hangi semtinde yapıldı?', 'Moda', 'Florya', 'Akaretler', 'Kuruçeşme', 'fbEarly'],
-        ['fb', 'Fenerbahçe General Harington Kupası’nı hangi yıl kazandı?', '1923', '1910', '1938', '1959', 'fbCup'],
-        ['fb', 'Fenerbahçe’nin 2007-08 Şampiyonlar Ligi çeyrek final rakibi kimdi?', 'Chelsea', 'Arsenal', 'Inter', 'Real Madrid', 'fbEurope'],
-        ['fb', 'Fenerbahçe 2007-08 sezonunda çeyrek finale yükselirken hangi İspanyol takımını eledi?', 'Sevilla', 'Barcelona', 'Valencia', 'Atlético Madrid', 'fbEurope'],
-        ['fb', 'Fenerbahçe’nin 2007-08 Şampiyonlar Ligi çeyrek finalindeki teknik direktörü kimdi?', 'Zico', 'Fatih Terim', 'Şenol Güneş', 'Mircea Lucescu', 'fbZico'],
-        ['fb', 'Fenerbahçe’nin ilk rozetini çizen futbolcu kimdir?', 'Hikmet Topuz', 'Lefter Küçükandonyadis', 'Zeki Rıza Sporel', 'Can Bartu', 'fb'],
+        ['fb', 'In which year was Fenerbahçe founded?', '1907', '1903', '1905', '1912', 'fb'],
+        ['fb', 'Who was the first president of Fenerbahçe?', 'Ziya Songülen', 'Ali Sami Yen', 'Hakkı Yeten', 'Faruk Süren', 'fb'],
+        ['fb', 'Which colours were chosen when Fenerbahçe was founded?', 'Yellow and white', 'Yellow and navy', 'Red and white', 'Black and yellow', 'fb'],
+        ['fb', 'In which year did Fenerbahçe switch to yellow and navy?', '1909', '1903', '1918', '1923', 'fb'],
+        ['fb', 'In which Istanbul neighbourhood was Fenerbahçe’s founding meeting held?', 'Moda', 'Florya', 'Akaretler', 'Kuruçeşme', 'fbEarly'],
+        ['fb', 'In which year did Fenerbahçe win the General Harington Cup?', '1923', '1910', '1938', '1959', 'fbCup'],
+        ['fb', 'Who were Fenerbahçe’s opponents in the 2007–08 Champions League quarter-finals?', 'Chelsea', 'Arsenal', 'Inter', 'Real Madrid', 'fbEurope'],
+        ['fb', 'Which Spanish team did Fenerbahçe knock out to reach the quarter-finals in 2007–08?', 'Sevilla', 'Barcelona', 'Valencia', 'Atlético Madrid', 'fbEurope'],
+        ['fb', 'Who was Fenerbahçe’s head coach in the 2007–08 Champions League quarter-finals?', 'Zico', 'Fatih Terim', 'Şenol Güneş', 'Mircea Lucescu', 'fbZico'],
+        ['fb', 'Which footballer designed Fenerbahçe’s first badge?', 'Hikmet Topuz', 'Lefter Küçükandonyadis', 'Zeki Rıza Sporel', 'Can Bartu', 'fb'],
 
-        ['bjk', 'Beşiktaş hangi yıl kuruldu?', '1903', '1905', '1907', '1910', 'bjk'],
-        ['bjk', 'Beşiktaş’ın ilk adı neydi?', 'Beşiktaş Bereket Jimnastik Kulübü', 'Beşiktaş Futbol Birliği', 'Dolmabahçe Spor Kulübü', 'İstanbul Jimnastik Birliği', 'bjk'],
-        ['bjk', 'Beşiktaş’ın kulüp renkleri hangileridir?', 'Siyah-beyaz', 'Sarı-kırmızı', 'Sarı-lacivert', 'Bordo-mavi', 'bjk'],
-        ['bjk', 'Kara Kartallar lakabının doğuşu kulüp tarihçesinde hangi yılla ilişkilendirilir?', '1941', '1903', '1923', '1967', 'bjkEagle'],
-        ['bjk', 'İnönü Stadyumu’nun ilk futbol karşılaşması hangi yıl oynandı?', '1947', '1923', '1959', '1966', 'bjkOld'],
-        ['bjk', 'İnönü Stadyumu’ndaki ilk maçta Beşiktaş’ın rakibi kimdi?', 'AIK', 'Arsenal', 'Porto', 'Fenerbahçe', 'bjkOld'],
-        ['bjk', 'İnönü Stadyumu’ndaki ilk golü kim attı?', 'Süleyman Seba', 'Metin Oktay', 'Can Bartu', 'Rıza Çalımbay', 'bjkOld'],
-        ['bjk', 'Beşiktaş’ın yeni stadyumundaki ilk karşılaşması hangi takımla oynandı?', 'Bursaspor', 'Galatasaray', 'Trabzonspor', 'Fenerbahçe', 'bjkNew'],
-        ['bjk', 'Beşiktaş yeni stadyumunda ilk maçını hangi yıl oynadı?', '2016', '2011', '2013', '2019', 'bjkNew'],
-        ['bjk', 'Kulüp tarihçesine göre Beşiktaş ilk spor tesisi ve lokalini hangi semtte kurdu?', 'Akaretler', 'Moda', 'Seyrantepe', 'Florya', 'bjkFirst'],
+        ['bjk', 'In which year was Beşiktaş founded?', '1903', '1905', '1907', '1910', 'bjk'],
+        ['bjk', 'What was the first name of Beşiktaş?', 'Beşiktaş Bereket Gymnastics Club', 'Beşiktaş Football Union', 'Dolmabahçe Sports Club', 'Istanbul Gymnastics Union', 'bjk'],
+        ['bjk', 'What are the club colours of Beşiktaş?', 'Black and white', 'Yellow and red', 'Yellow and navy', 'Claret and blue', 'bjk'],
+        ['bjk', 'With which year does the club’s history link the origin of the Black Eagles nickname?', '1941', '1903', '1923', '1967', 'bjkEagle'],
+        ['bjk', 'In which year was the first football match at İnönü Stadium played?', '1947', '1923', '1959', '1966', 'bjkOld'],
+        ['bjk', 'Who were Beşiktaş’s opponents in the first match at İnönü Stadium?', 'AIK', 'Arsenal', 'Porto', 'Fenerbahçe', 'bjkOld'],
+        ['bjk', 'Who scored the first goal at İnönü Stadium?', 'Süleyman Seba', 'Metin Oktay', 'Can Bartu', 'Rıza Çalımbay', 'bjkOld'],
+        ['bjk', 'Which team did Beşiktaş face in the first match at their new stadium?', 'Bursaspor', 'Galatasaray', 'Trabzonspor', 'Fenerbahçe', 'bjkNew'],
+        ['bjk', 'In which year did Beşiktaş play their first match at their new stadium?', '2016', '2011', '2013', '2019', 'bjkNew'],
+        ['bjk', 'According to the club’s history, in which neighbourhood did Beşiktaş set up its first sports facility and clubhouse?', 'Akaretler', 'Moda', 'Seyrantepe', 'Florya', 'bjkFirst'],
 
-        ['all', 'Üç büyükler arasında kuruluş yılı en eski olan kulüp hangisidir?', 'Beşiktaş', 'Galatasaray', 'Fenerbahçe', 'Üçü aynı yıl kuruldu', 'bjk'],
-        ['all', 'Üç büyüklerden hangisi 2000 yılında UEFA Kupası’nı kazandı?', 'Galatasaray', 'Fenerbahçe', 'Beşiktaş', 'İstanbulspor', 'gsEurope'],
-        ['all', 'İstanbul’un üç büyük futbol kulübü hangileridir?', 'Galatasaray, Fenerbahçe, Beşiktaş', 'Galatasaray, Kasımpaşa, Başakşehir', 'Beşiktaş, Bursaspor, Trabzonspor', 'Fenerbahçe, Göztepe, Altay', 'cityFootball'],
-        ['all', 'Kadıköy’de iç saha maçlarını oynayan üç büyük kulüpten hangisidir?', 'Fenerbahçe', 'Galatasaray', 'Beşiktaş', 'Hiçbiri', 'cityFootball'],
-        ['all', 'Bugünkü Süper Lig’in temelini oluşturan Millî Lig hangi yıl başladı?', '1959', '1923', '1947', '1967', 'league'],
-        ['all', '1959’da düzenlenen ilk Millî Lig’in şampiyonu hangi kulüptü?', 'Fenerbahçe', 'Beşiktaş', 'Galatasaray', 'İstanbulspor', 'league'],
-        ['all', 'Millî Lig’in 1959’daki ilk karşılaşması hangi iki takım arasındaydı?', 'İzmirspor - Beykoz', 'Galatasaray - Fenerbahçe', 'Beşiktaş - Galatasaray', 'Fenerbahçe - Altay', 'tffFirst'],
-        ['all', 'Türkiye Futbol Federasyonu hangi yıl kuruldu?', '1923', '1907', '1938', '1959', 'tff'],
-        ['all', 'Türkiye A Millî Takımı ilk millî maçını hangi ülkeye karşı oynadı?', 'Romanya', 'Almanya', 'İtalya', 'İngiltere', 'tff'],
-        ['all', 'Türkiye A Millî Takımı ilk millî maçını hangi şehirde oynadı?', 'İstanbul', 'Ankara', 'İzmir', 'Bursa', 'tff']
+        ['all', 'Which of the Big Three was founded first?', 'Beşiktaş', 'Galatasaray', 'Fenerbahçe', 'All three in the same year', 'bjk'],
+        ['all', 'Which of the Big Three won the UEFA Cup in 2000?', 'Galatasaray', 'Fenerbahçe', 'Beşiktaş', 'İstanbulspor', 'gsEurope'],
+        ['all', 'Which are the three biggest football clubs in Istanbul?', 'Galatasaray, Fenerbahçe, Beşiktaş', 'Galatasaray, Kasımpaşa, Başakşehir', 'Beşiktaş, Bursaspor, Trabzonspor', 'Fenerbahçe, Göztepe, Altay', 'cityFootball'],
+        ['all', 'Which of the Big Three plays its home matches in Kadıköy?', 'Fenerbahçe', 'Galatasaray', 'Beşiktaş', 'None of them', 'cityFootball'],
+        ['all', 'In which year did the National League, the basis of today’s Süper Lig, begin?', '1959', '1923', '1947', '1967', 'league'],
+        ['all', 'Which club won the first National League in 1959?', 'Fenerbahçe', 'Beşiktaş', 'Galatasaray', 'İstanbulspor', 'league'],
+        ['all', 'Which two teams played the first National League match in 1959?', 'İzmirspor - Beykoz', 'Galatasaray - Fenerbahçe', 'Beşiktaş - Galatasaray', 'Fenerbahçe - Altay', 'tffFirst'],
+        ['all', 'In which year was the Turkish Football Federation founded?', '1923', '1907', '1938', '1959', 'tff'],
+        ['all', 'Against which country did the Turkish national team play its first international match?', 'Romania', 'Germany', 'Italy', 'England', 'tff'],
+        ['all', 'In which city did the Turkish national team play its first international match?', 'Istanbul', 'Ankara', 'İzmir', 'Bursa', 'tff']
     ];
 
     let round = [];
     let index = 0;
     let correct = 0;
     let score = 0;
-    let selectedClub = 'gs';
     let answered = false;
     let finished = false;
     const pointsPerAnswer = 10;
@@ -944,8 +1013,6 @@ function initUnitedQuiz() {
     }
 
     function startQuiz() {
-        selectedClub = clubSelect.value;
-        if (!clubNames[selectedClub]) return;
         round = [];
         ['gs', 'fb', 'bjk', 'all'].forEach(category => {
             const pool = questions.filter(q => q[0] === category);
@@ -973,7 +1040,7 @@ function initUnitedQuiz() {
         progress.value = index;
         feedback.textContent = '';
         next.disabled = true;
-        next.textContent = index === round.length - 1 ? 'Sonucu Gör' : 'Sonraki Soru';
+        next.textContent = index === round.length - 1 ? 'See Result' : 'Next Question';
         optionsBox.replaceChildren();
         const choices = shuffle(question.slice(2, 6));
         choices.forEach((choice, i) => {
@@ -1001,18 +1068,18 @@ function initUnitedQuiz() {
             button.disabled = true;
             if (button.dataset.answer === answer) {
                 button.classList.add('correct');
-                button.textContent += ' ✓ Doğru cevap';
+                button.textContent += ' ✓ Correct answer';
             } else if (button.dataset.answer === choice) {
                 button.classList.add('wrong');
-                button.textContent += ' ✗ Yanlış';
+                button.textContent += ' ✗ Wrong';
             }
         });
-        feedback.textContent = choice === answer ? 'Doğru! +10 puan. ' : 'Yanlış. Doğru cevap: ' + answer + '. ';
+        feedback.textContent = choice === answer ? 'Correct! +10 points. ' : 'Wrong. Correct answer: ' + answer + '. ';
         const source = document.createElement('a');
         source.href = sources[question[6]];
         source.target = '_blank';
         source.rel = 'noopener noreferrer';
-        source.textContent = 'Kaynak ↗';
+        source.textContent = 'Source ↗';
         feedback.appendChild(source);
         el('quiz-score').textContent = score;
         progress.value = index + 1;
@@ -1023,10 +1090,8 @@ function initUnitedQuiz() {
     function finishQuiz() {
         if (finished) return;
         finished = true;
-        saveScore(selectedClub, score);
         el('quiz-correct').textContent = correct + ' / ' + round.length;
         el('quiz-final-score').textContent = score + ' / ' + round.length * pointsPerAnswer;
-        result.querySelector('h3').textContent = 'Yarışma tamamlandı · ' + clubNames[selectedClub];
         content.hidden = true;
         result.hidden = false;
         el('quiz-restart').focus({ preventScroll: true });
@@ -1047,14 +1112,10 @@ function initUnitedQuiz() {
         result.hidden = true;
         content.hidden = true;
         start.hidden = false;
-        clubSelect.focus({ preventScroll: true });
+        el('start-quiz').focus({ preventScroll: true });
     });
 
-    const note = document.createElement('p');
-    note.className = 'leaderboard-note';
-    note.textContent = 'Her turda 15 soru, her doğru cevap 10 puan. Seçtiğin kulüp tamamladığın turun puanını kazanır.';
-    start.insertBefore(note, start.firstChild);
-    progress.setAttribute('aria-label', 'Cevaplanan soru sayısı');
+    progress.setAttribute('aria-label', 'Number of questions answered');
 }
 
 initUnitedQuiz();
@@ -1063,24 +1124,24 @@ function initUnitedStories() {
     const grid = document.getElementById('stories-grid');
     if (!grid) return;
 
-    const clubNames = { all: 'Tümü', gs: 'Galatasaray', fb: 'Fenerbahçe', bjk: 'Beşiktaş', united: 'Ortak hafıza' };
+    const clubNames = { all: 'All', gs: 'Galatasaray', fb: 'Fenerbahçe', bjk: 'Beşiktaş', united: 'Shared memory' };
     const stories = [
-        { club: 'united', year: 'Ortak futbol kültürü', type: 'Proje anlatısı', title: 'İstanbul’un üç kulübü', image: 'logos/istanbul-united.webp', alt: 'İstanbul United amblemi', text: 'Galatasaray Beyoğlu’nda, Fenerbahçe Kadıköy’de, Beşiktaş ise kendi adını taşıyan semtte kuruldu. İstanbul United bu üç kulübün tarihini ve şehirdeki mekânlarını konu alan bağımsız bir öğrenci projesidir.', source: 'https://www.uefa.com/uefaeuropaleague/news/01d7-0e711c3aaef3-62b222190006-1000--football-in-istanbul/', sourceName: 'UEFA · İstanbul futbol tarihi' },
-        { club: 'gs', year: '1905', type: 'Kulüp tarihçesi', title: 'Galatasaray’ın kuruluşu', image: 'galatasaray/galatasaray-lisesi.webp', alt: 'Galatasaray Lisesi', text: 'Ali Sami Yen’in anlatımına göre kulüp kurma fikri, Galatasaray Lisesi’nde Mehmet Ata Bey’in dersi sırasında arkadaşlarıyla yaptığı konuşmada ortaya çıktı.', source: 'https://www.galatasaray.org/s/galatasaray-nasil-kuruldu/13', sourceName: 'Galatasaray · Kuruluş tarihçesi' },
-        { club: 'fb', year: '1923', type: 'Belgelenmiş olay', title: 'General Harington Kupası', image: 'fenerbahce/papazin-cayiri.webp', alt: 'Kadıköy futbol tarihine ait temsili görsel', text: 'Fenerbahçe, 29 Haziran 1923’te General Harington Kupası maçını kazandı. Karşılaşmanın haberleri dönemin gazetelerinde yayımlandı.', source: 'https://fenerbahcetarihi.org/harington-kupasi/', sourceName: 'Fenerbahçe Tarihi · Gazete arşivi' },
-        { club: 'bjk', year: '1902–1903', type: 'Kulüp tarihçesi', title: 'Beşiktaş’ın ilk spor dalları', image: 'besiktas/akaretler.webp', alt: 'Beşiktaş semtinden temsili görüntü', text: 'Beşiktaş’ın resmî tarihçesine göre Serencebey’de bir konak bahçesinde toplanan gençler başlangıçta jimnastik, güreş ve halter gibi sporlarla ilgileniyordu. 1903’te kurulan Bereket Jimnastik Kulübü, bugünkü Beşiktaş’ın temellerini oluşturdu.', source: 'https://bjk.com.tr/tr/cms/tarihce/2/73', sourceName: 'Beşiktaş · Kuruluş tarihçesi' },
-        { club: 'gs', year: '1908', type: 'Kulüp tarihçesi', title: 'Galatasaray’ın renkleri', image: 'galatasaray/stadium-01.webp', alt: 'Galatasaray’ın sarı kırmızı tribünleri', text: 'Galatasaray’ın ilk renkleri kırmızı ve beyazdı. Kulüp 1908’de sarı ve kırmızı renkleri benimsedi. Kulübün renk tarihçesinde, sarı kırmızı formanın Aralık 1908’de bir İngiliz gemisinin takımı karşısında giyildiği aktarılır.', source: 'https://www.galatasaray.org/haber/kulup-haberleri/100-yildir-sari-kirmiziyiz/736', sourceName: 'Galatasaray · Renklerin tarihi' },
-        { club: 'fb', year: '1951–1953', type: 'Belgelenmiş olay', title: 'Lefter’in Fiorentina ve Nice yılları', image: 'fenerbahce/dereagzi.webp', alt: 'Lefter adını taşıyan Dereağzı tesisleri', text: 'Lefter Küçükandonyadis, 1951–52 sezonunda Fiorentina’da, sonraki sezon Nice’te forma giydi. Ardından Fenerbahçe’ye döndü. Dereağzı tesisleri bugün Lefter’in adını taşır.', source: 'https://www.uefa.com/news-media/news/01f9-0e7b835d5660-9d22a85461ef-1000--fenerbahce-favourite-lefter-passes-away/', sourceName: 'UEFA · Lefter’in kariyeri' },
-        { club: 'bjk', year: '1941', type: 'Kulüp anlatısı', title: 'Kara Kartal lakabının kökeni', image: 'besiktas/stadium-01.webp', alt: 'Beşiktaş tribünlerinden temsili fotoğraf', text: 'Beşiktaş’ın resmî tarihçesinde Kara Kartal lakabı, 19 Ocak 1941’de Şeref Stadı’ndaki bir karşılaşmada taraftar Mehmet Galin’in takımı kartala benzeten tezahüratıyla ilişkilendirilir.', source: 'https://bjk.com.tr/tr/cms/tarihce/2/75/', sourceName: 'Beşiktaş · Kara Kartal anlatısı' },
-        { club: 'gs', year: '2000', type: 'Belgelenmiş olay', title: '2000’de kazanılan iki Avrupa kupası', image: 'galatasaray/stadium-02.webp', alt: 'RAMS Park tribünlerinden temsili maç atmosferi fotoğrafı', text: 'Galatasaray, 2000 yılında UEFA Kupası’nı kazandı. Aynı yıl UEFA Süper Kupa maçında Real Madrid’i 2-1 mağlup etti. Mário Jardel’in iki golü, kulübün ikinci Avrupa kupasına ulaşmasını sağladı.', source: 'https://www.uefa.com/uefasupercup/news/0250-0c50f17834ea-0281ce4ac370-1000%E2%80%932000-super-cup-jardel-doubles-up-for-galatasaray/', sourceName: 'UEFA · Süper Kupa' },
-        { club: 'fb', year: '1959–1960', type: 'Belgelenmiş olay', title: 'Fenerbahçe’nin Csepel karşılaşmaları', image: 'fenerbahce/history.webp', alt: 'Fenerbahçe futbol tarihinden temsili görsel', text: 'Fenerbahçe, 1959–60 Avrupa Şampiyon Kulüpler Kupası elemelerinde Macaristan’dan Csepel’i eleyerek UEFA’nın İstanbul futbol tarihçesine göre Avrupa’da bir tur geçen ilk İstanbul takımı oldu.', source: 'https://www.uefa.com/uefaeuropaleague/news/01d7-0e711c3aaef3-62b222190006-1000--football-in-istanbul/', sourceName: 'UEFA · İstanbul futbol tarihi' },
-        { club: 'bjk', year: '1991–1992', type: 'Belgelenmiş olay', title: '1991–92 namağlup şampiyonluğu', image: 'besiktas/inonu.webp', alt: 'Eski İnönü Stadyumu', text: 'Beşiktaş, 1991–92 lig sezonunu 30 maçta 23 galibiyet ve 7 beraberlikle tamamladı. Tek bir yenilgi almadan şampiyon olması, profesyonel lig tarihindeki ilk namağlup şampiyonluk olarak kayıtlara geçti.', source: 'https://www.bjk.com.tr/tr/haber/66498/besiktasimizin_sampiyonluklari.html', sourceName: 'Beşiktaş · Şampiyonluklar' }
+        { club: 'gs', year: '2000', type: 'Documented event', title: 'Two European trophies in 2000', image: 'galatasaray/photos/uefa-cup.webp', alt: 'The UEFA Cup trophy at the Galatasaray museum', text: 'Galatasaray won the UEFA Cup in 2000. The same year they beat Real Madrid 2–1 in the UEFA Super Cup. Two goals from Mário Jardel brought the club its second European trophy.', source: 'https://www.uefa.com/uefasupercup/news/0250-0c50f17834ea-0281ce4ac370-1000%E2%80%932000-super-cup-jardel-doubles-up-for-galatasaray/', sourceName: 'UEFA · Super Cup' },
+        { club: 'gs', year: '1905', type: 'Club history', title: 'The founding of Galatasaray', image: 'galatasaray/photos/high-school-courtyard.webp', alt: 'Courtyard of Galatasaray High School', text: 'According to Ali Sami Yen’s own account, the idea of starting a club came up in a conversation with his friends during Mehmet Ata Bey’s class at Galatasaray High School.', source: 'https://www.galatasaray.org/s/galatasaray-nasil-kuruldu/13', sourceName: 'Galatasaray · Founding history' },
+        { club: 'fb', year: '1923', type: 'Documented event', title: 'General Harington Cup', image: 'fenerbahce/papazin-cayiri.webp', alt: 'Representative image of early football in Kadıköy', text: 'Fenerbahçe won the General Harington Cup match on 29 June 1923. Newspapers of the time reported on the match.', source: 'https://fenerbahcetarihi.org/harington-kupasi/', sourceName: 'Fenerbahçe Tarihi · Newspaper archive' },
+        { club: 'bjk', year: '1902–1903', type: 'Club history', title: 'The first sports of Beşiktaş', image: 'besiktas/photos/akaretler-street.webp', alt: 'Representative view of the Beşiktaş neighbourhood', text: 'According to the official history of Beşiktaş, the young people who met in the garden of a mansion in Serencebey were first interested in sports such as gymnastics, wrestling and weightlifting. The Bereket Gymnastics Club, founded in 1903, laid the foundations of today’s Beşiktaş.', source: 'https://bjk.com.tr/tr/cms/tarihce/2/73', sourceName: 'Beşiktaş · Founding history' },
+        { club: 'gs', year: '1908', type: 'Club history', title: 'The colours of Galatasaray', image: 'galatasaray/stadium-01.webp', alt: 'The yellow and red stands of Galatasaray', text: 'Galatasaray’s first colours were red and white. The club adopted yellow and red in 1908. According to the club’s own history of its colours, the yellow and red kit was worn in December 1908 against the team of a British ship.', source: 'https://www.galatasaray.org/haber/kulup-haberleri/100-yildir-sari-kirmiziyiz/736', sourceName: 'Galatasaray · History of the colours' },
+        { club: 'fb', year: '1951–1953', type: 'Documented event', title: 'Lefter’s years at Fiorentina and Nice', image: 'fenerbahce/photos/lefter-statue.webp', alt: 'Bronze statue of Lefter outside Chobani Stadium', text: 'Lefter Küçükandonyadis played for Fiorentina in the 1951–52 season and for Nice the season after, before returning to Fenerbahçe. The Dereağzı facilities are named after Lefter today.', source: 'https://www.uefa.com/news-media/news/01f9-0e7b835d5660-9d22a85461ef-1000--fenerbahce-favourite-lefter-passes-away/', sourceName: 'UEFA · Lefter’s career' },
+        { club: 'bjk', year: '1941', type: 'Club account', title: 'The origin of the Black Eagle nickname', image: 'besiktas/photos/eagle-statue-stadium.webp', alt: 'Eagle statue outside Tüpraş Stadium', text: 'The official history of Beşiktaş links the Black Eagle nickname to a match at Şeref Stadium on 19 January 1941, when a fan named Mehmet Galin chanted that the team played like eagles.', source: 'https://bjk.com.tr/tr/cms/tarihce/2/75/', sourceName: 'Beşiktaş · The Black Eagle story' },
+        { club: 'fb', year: '1959–1960', type: 'Documented event', title: 'Fenerbahçe’s ties against Csepel', image: 'fenerbahce/history.webp', alt: 'Representative image from Fenerbahçe football history', text: 'Fenerbahçe knocked out Csepel of Hungary in the preliminary round of the 1959–60 European Cup. According to UEFA’s football history of Istanbul, this made them the first Istanbul team to win a European tie.', source: 'https://www.uefa.com/uefaeuropaleague/news/01d7-0e711c3aaef3-62b222190006-1000--football-in-istanbul/', sourceName: 'UEFA · Football history of Istanbul' },
+        { club: 'bjk', year: '1991–1992', type: 'Documented event', title: 'The unbeaten title of 1991–92', image: 'besiktas/inonu.webp', alt: 'The old İnönü Stadium', text: 'Beşiktaş finished the 1991–92 league season with 23 wins and 7 draws in 30 matches. Winning the title without a single defeat went on record as the first unbeaten championship in the history of the professional league.', source: 'https://www.bjk.com.tr/tr/haber/66498/besiktasimizin_sampiyonluklari.html', sourceName: 'Beşiktaş · Championships' },
+        { club: 'united', year: 'Shared football culture', type: 'Project note', title: 'Istanbul’s three clubs', image: 'logos/istanbul-united.webp', alt: 'Istanbul United emblem', text: 'Galatasaray was founded in Beyoğlu, Fenerbahçe in Kadıköy, and Beşiktaş in the neighbourhood that shares its name. Istanbul United is an independent student project about the history of these three clubs and their places in the city.', source: 'https://www.uefa.com/uefaeuropaleague/news/01d7-0e711c3aaef3-62b222190006-1000--football-in-istanbul/', sourceName: 'UEFA · Football history of Istanbul' }
     ];
 
     const filters = document.createElement('div');
     filters.className = 'story-filters';
     filters.setAttribute('role', 'group');
-    filters.setAttribute('aria-label', 'Hikâyeleri kulübe göre filtrele');
+    filters.setAttribute('aria-label', 'Filter stories by club');
     const count = document.createElement('p');
     count.className = 'story-count';
     count.setAttribute('role', 'status');
@@ -1092,14 +1153,11 @@ function initUnitedStories() {
         card.dataset.club = story.club;
         card.innerHTML = `
             <img src="images/${story.image}" alt="${story.alt}" loading="lazy">
-            <p class="story-meta">${clubNames[story.club]} · ${story.year}</p>
+            <div><p class="story-meta">${clubNames[story.club]} · ${story.year}</p>
             <h3>${story.title}</h3>
-            <p class="story-type">${story.type}</p>
-            <details class="story-read"><summary>Hikâyeyi oku</summary>
-                <p>${story.text}</p>
-                <a class="text-link" href="${story.source}" target="_blank" rel="noopener noreferrer">${story.sourceName} ↗</a>
-            </details>
-            <small class="story-photo-note">${story.club === 'united' ? 'Proje amblemi.' : 'İlgili mekân veya temsili görsel.'}</small>`;
+            <p class="story-text">${story.text}</p>
+            <small class="story-photo-note">${story.type}. ${story.club === 'united' ? 'Image: project emblem.' : 'Photo: related place or representative image.'}</small>
+            <a class="text-link" href="${story.source}" target="_blank" rel="noopener noreferrer">${story.sourceName} ↗</a></div>`;
         const image = card.querySelector('img');
         image.addEventListener('error', () => { image.hidden = true; });
         grid.appendChild(card);
@@ -1110,11 +1168,12 @@ function initUnitedStories() {
         grid.querySelectorAll('.story-card').forEach(card => {
             card.hidden = club !== 'all' && card.dataset.club !== club;
             if (!card.hidden) visible++;
+            card.classList.toggle('lead', !card.hidden && visible === 1);
         });
         filters.querySelectorAll('button').forEach(button => {
             button.setAttribute('aria-pressed', String(button.dataset.club === club));
         });
-        count.textContent = visible + ' hikâye gösteriliyor.';
+        count.textContent = 'Showing ' + visible + (visible === 1 ? ' story.' : ' stories.');
     }
 
     Object.keys(clubNames).forEach(club => {
@@ -1126,15 +1185,15 @@ function initUnitedStories() {
         button.addEventListener('click', () => filterStories(club));
         filters.appendChild(button);
     });
-    const requestedClub = new URLSearchParams(location.search).get('kulup');
+    const requestedClub = new URLSearchParams(location.search).get('club');
     filterStories(Object.hasOwn(clubNames, requestedClub) ? requestedClub : 'all');
 
     const intro = document.querySelector('#united-story .story-image');
     if (intro) {
         const image = intro.querySelector('img');
         const caption = intro.querySelector('figcaption');
-        if (image) image.alt = 'İstanbul United amblemi';
-        if (caption) caption.textContent = 'İstanbul United — proje amblemi';
+        if (image) image.alt = 'Istanbul United emblem';
+        if (caption) caption.textContent = 'Istanbul United — project emblem';
     }
 }
 
@@ -1146,7 +1205,7 @@ function initMobileMenu() {
     function setMenu(open) {
         menu.classList.toggle('open', open);
         toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
         toggle.textContent = open ? '×' : '☰';
     }
 
@@ -1180,22 +1239,82 @@ function initMobileMenu() {
     setMenu(false);
 }
 
-function initScrollAnimations() {
-    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('scroll-animated');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.section-heading, .story-layout, .club-detail, .gallery-grid figure, .club-card, .game-card').forEach(element => {
-        observer.observe(element);
-    });
-}
 
 initUnitedStories();
 initMobileMenu();
+
+// Today's date in the line above the masthead
+function initEditionDate() {
+    const line = document.getElementById('edition-date');
+    if (!line) return;
+    const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    line.textContent = 'Istanbul, ' + today;
+}
+
+// Gallery: club filter, black-and-white or colour, and the large photo viewer
+function initGallery() {
+    const gallery = document.getElementById('gallery');
+    const viewer = document.getElementById('lightbox');
+    if (!gallery || !viewer) return;
+
+    const filters = document.querySelectorAll('.gallery-tools .filter-btn');
+    function showClub(club) {
+        gallery.querySelectorAll('.gallery-club').forEach(section => {
+            section.hidden = club !== 'all' && section.dataset.club !== club;
+        });
+        filters.forEach(button => {
+            button.setAttribute('aria-pressed', String(button.dataset.club === club));
+        });
+    }
+    filters.forEach(button => button.addEventListener('click', () => showClub(button.dataset.club)));
+    const requested = new URLSearchParams(location.search).get('club');
+    if (['gs', 'fb', 'bjk'].includes(requested)) showClub(requested);
+
+    const printToggle = document.getElementById('print-toggle');
+    printToggle.addEventListener('click', () => {
+        const blackAndWhite = gallery.classList.toggle('halftone');
+        printToggle.textContent = blackAndWhite ? 'Print in colour' : 'Print in black and white';
+    });
+
+    const image = document.getElementById('lightbox-image');
+    let photos = [];
+    let current = 0;
+
+    function showPhoto(index) {
+        current = (index + photos.length) % photos.length;
+        const button = photos[current];
+        const caption = button.closest('figure').querySelector('figcaption');
+        const section = button.closest('.gallery-club');
+        const title = caption.querySelector('b').textContent;
+        image.src = button.dataset.full;
+        image.alt = button.querySelector('img').alt;
+        document.getElementById('lightbox-title').textContent = title;
+        document.getElementById('lightbox-caption').textContent = caption.textContent.replace(title, '').trim();
+        document.getElementById('lightbox-count').textContent = 'Photo ' + (current + 1) + ' of ' + photos.length;
+        document.getElementById('lightbox-club').textContent = section.querySelector('h2').textContent;
+        viewer.classList.remove('gs', 'fb', 'bjk');
+        viewer.classList.add(section.dataset.club);
+    }
+
+    gallery.addEventListener('click', event => {
+        const button = event.target.closest('.shot-btn');
+        if (!button) return;
+        photos = [...gallery.querySelectorAll('.gallery-club:not([hidden]) .shot-btn')];
+        showPhoto(photos.indexOf(button));
+        viewer.showModal();
+    });
+    document.getElementById('lightbox-prev').addEventListener('click', () => showPhoto(current - 1));
+    document.getElementById('lightbox-next').addEventListener('click', () => showPhoto(current + 1));
+    document.getElementById('lightbox-close').addEventListener('click', () => viewer.close());
+    viewer.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft') showPhoto(current - 1);
+        if (event.key === 'ArrowRight') showPhoto(current + 1);
+    });
+    viewer.addEventListener('close', () => {
+        photos[current].focus();
+        photos[current].scrollIntoView({ block: 'nearest' });
+    });
+}
+
+initEditionDate();
+initGallery();

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Draft four new football teams from the players of Beşiktaş, Galatasaray and Fenerbahçe and simulate a cup with their power ratings.">
+    <meta name="theme-color" content="#e9e8e3">
+    <title>Fantasy draft | Istanbul United</title>
+    <link rel="icon" href="images/logos/istanbul-united.webp" type="image/webp">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <script src="players.js" defer></script>
+    <script src="fantasy.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="masthead">
+        <div class="folio"><span id="edition-date">Istanbul</span><span>No. 7, free of charge</span><span>Page 16</span></div>
+        <div class="nameplate">
+            <div class="ear"><img src="images/logos/istanbul-united.webp" alt="" width="46" height="46">Three clubs, equal space on every page</div>
+            <a class="nameplate-title" href="index.html" aria-label="Istanbul United front page">Istanbul United</a>
+            <div class="ear"><a href="gallery.html">83 photographs</a> of three stadiums and the streets around them</div>
+        </div>
+    </header>
+    <nav class="navbar" aria-label="Main menu">
+        <div class="navbar-inner">
+            <div class="menu-bar"><span>Games</span><button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false">☰</button></div>
+            <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Front page</a></li>
+            <li><a href="clubs.html">Clubs</a></li>
+            <li><a href="derbies.html">Derbies</a></li>
+            <li><a href="trophies.html">Trophies</a></li>
+            <li><a href="leagues.html">Leagues</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="map.html">Map</a></li>
+            <li><a href="stories.html">Stories</a></li>
+            <li><a href="games.html" class="current-group">Games</a></li>
+            <li><a href="columns.html">Columns</a></li>
+            <li><a href="letters.html">Letters</a></li>
+            <li><a href="about.html">About</a></li>
+            </ul>
+        </div>
+    </nav>
+    <main id="main-content" tabindex="-1">
+<div class="section-heading"><h1>The fantasy draft</h1><p>Every footballer of the three clubs goes into one pool. Four new teams pick 11 players each, then play a league and a final decided by their power.</p></div>
+<section id="draft-setup">
+    <h2>Four teams</h2>
+    <p>Choose the names and who picks. Up to four friends can draft on one screen; the computer takes the other teams.</p>
+    <form id="draft-form" class="draft-form">
+        <fieldset><legend>Team 1</legend>
+            <label for="name0">Name</label><input id="name0" name="name0" type="text" maxlength="22" value="Bosphorus XI" required autocomplete="off">
+            <label for="manager0">Manager</label><select id="manager0" name="manager0"><option value="you" selected>You</option><option value="computer">Computer</option></select>
+        </fieldset>
+        <fieldset><legend>Team 2</legend>
+            <label for="name1">Name</label><input id="name1" name="name1" type="text" maxlength="22" value="Golden Horn" required autocomplete="off">
+            <label for="manager1">Manager</label><select id="manager1" name="manager1"><option value="you">You</option><option value="computer" selected>Computer</option></select>
+        </fieldset>
+        <fieldset><legend>Team 3</legend>
+            <label for="name2">Name</label><input id="name2" name="name2" type="text" maxlength="22" value="Marmara City" required autocomplete="off">
+            <label for="manager2">Manager</label><select id="manager2" name="manager2"><option value="you">You</option><option value="computer" selected>Computer</option></select>
+        </fieldset>
+        <fieldset><legend>Team 4</legend>
+            <label for="name3">Name</label><input id="name3" name="name3" type="text" maxlength="22" value="Seven Hills" required autocomplete="off">
+            <label for="manager3">Manager</label><select id="manager3" name="manager3"><option value="you">You</option><option value="computer" selected>Computer</option></select>
+        </fieldset>
+        <button type="submit" class="btn">Start the draft</button>
+    </form>
+</section>
+<section id="draft-room" hidden>
+    <h2 id="draft-status" tabindex="-1" aria-live="polite"></h2>
+    <div class="page-actions draft-actions">
+        <span id="draft-buttons"><button type="button" id="auto-pick" class="btn secondary-btn">Pick for me</button><button type="button" id="auto-draft" class="btn secondary-btn">Finish the draft for me</button></span>
+        <button type="button" id="start-cup" class="btn" hidden>Go to the cup</button>
+        <button type="button" id="new-draft" class="btn secondary-btn">Start over</button>
+    </div>
+    <div id="draft-pool" class="draft-pool">
+        <div>
+            <p id="draft-needs"></p>
+            <div class="story-filters" role="group" aria-label="Filter players by position"><button type="button" class="filter-btn" data-line="all" aria-pressed="true">All</button><button type="button" class="filter-btn" data-line="GK" aria-pressed="false">Goalkeepers</button><button type="button" class="filter-btn" data-line="DEF" aria-pressed="false">Defenders</button><button type="button" class="filter-btn" data-line="MID" aria-pressed="false">Midfielders</button><button type="button" class="filter-btn" data-line="FWD" aria-pressed="false">Forwards</button></div>
+            <div id="pool-list" class="pool-list"></div>
+        </div>
+        <aside><h3>Latest picks</h3><ol id="draft-log" class="draft-log"></ol></aside>
+    </div>
+    <div id="team-sheets" class="team-sheets"></div>
+</section>
+<section id="cup" class="cup" hidden>
+    <div class="strip-head"><h2 id="cup-title"></h2><button type="button" id="next-round" class="btn"></button></div>
+    <div id="live-matches" class="live-matches"></div>
+    <article id="final-report" class="final-report" hidden><h2 id="final-headline"></h2><p id="final-text"></p></article>
+    <div class="cup-tables">
+        <div><h3>League table</h3>
+            <table class="facts cup-table"><thead><tr><th scope="col">Place</th><th scope="col">Team</th><th scope="col">Power</th><th scope="col"><abbr title="Played">P</abbr></th><th scope="col"><abbr title="Won">W</abbr></th><th scope="col"><abbr title="Drawn">D</abbr></th><th scope="col"><abbr title="Lost">L</abbr></th><th scope="col">Goals</th><th scope="col"><abbr title="Points">Pts</abbr></th></tr></thead><tbody id="cup-table"></tbody></table>
+            <p class="leaderboard-note">The first two teams play the final.</p></div>
+        <div><h3>Top scorers</h3><ol id="top-scorers" class="top-scorers"></ol></div>
+    </div>
+</section>
+<section class="how-to">
+    <h2>How the simulation works</h2>
+    <p>Each team has an attack (forwards 60%, midfield 40%) and a defence (defenders 50%, goalkeeper 25%, midfield 25%). The gap between one team’s attack and the other team’s defence sets how many goals it can expect. When the two are level a team expects 1.2 goals, and every point of difference changes that by about 12%. Chance decides the rest, minute by minute, so the stronger team wins more often but not always.</p>
+    <p class="leaderboard-note">Power (60 to 92) is our own rating, made for these games. It is not an official figure. Squads as of December 2026.</p>
+</section>
+    </main>
+    <footer class="footer">
+        <div class="footer-inner">
+            <div><strong>Istanbul United</strong><p>A student newspaper about the football clubs of one city.</p></div>
+            <ul>
+                <li><a href="clubs.html">Clubs</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="games.html">Games</a></li>
+            </ul>
+            <ul>
+                <li><a href="about.html">Team and sources</a></li>
+                <li><a href="about.html#copyright">Copyright and image rights</a></li>
+                <li><a href="about.html#privacy">Privacy</a></li>
+            </ul>
+            <p class="imprint">© 2026 Istanbul United project team. Club crests and third-party images belong to their respective owners. Independent student project for MISY2213, Işık University.</p>
+        </div>
+    </footer>
+    <noscript><p class="noscript-note">JavaScript must be enabled for the map, stories, games and draft.</p></noscript>
+</body>
+</html>

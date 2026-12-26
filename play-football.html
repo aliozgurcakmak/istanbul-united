@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pick players from Beşiktaş, Galatasaray and Fenerbahçe and play football in the browser.">
+    <meta name="theme-color" content="#e9e8e3">
+    <title>Play football | Istanbul United</title>
+    <link rel="icon" href="images/logos/istanbul-united.webp" type="image/webp">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <script src="players.js" defer></script>
+    <script src="play.js" defer></script>
+    <script src="play-football.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="masthead">
+        <div class="folio"><span id="edition-date">Istanbul</span><span>No. 7, free of charge</span><span>Page 13</span></div>
+        <div class="nameplate">
+            <div class="ear"><img src="images/logos/istanbul-united.webp" alt="" width="46" height="46">Three clubs, equal space on every page</div>
+            <a class="nameplate-title" href="index.html" aria-label="Istanbul United front page">Istanbul United</a>
+            <div class="ear"><a href="gallery.html">83 photographs</a> of three stadiums and the streets around them</div>
+        </div>
+    </header>
+    <nav class="navbar" aria-label="Main menu">
+        <div class="navbar-inner">
+            <div class="menu-bar"><span>Games</span><button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false">☰</button></div>
+            <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Front page</a></li>
+            <li><a href="clubs.html">Clubs</a></li>
+            <li><a href="derbies.html">Derbies</a></li>
+            <li><a href="trophies.html">Trophies</a></li>
+            <li><a href="leagues.html">Leagues</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="map.html">Map</a></li>
+            <li><a href="stories.html">Stories</a></li>
+            <li><a href="games.html" class="current-group">Games</a></li>
+            <li><a href="columns.html">Columns</a></li>
+            <li><a href="letters.html">Letters</a></li>
+            <li><a href="about.html">About</a></li>
+            </ul>
+        </div>
+    </nav>
+    <main id="main-content" tabindex="-1">
+<div class="section-heading"><h1>Play football</h1><p>Five-a-side on a <i lang="tr">halı saha</i>, the caged astro pitch of every Istanbul neighbourhood. The ball bounces off the sides.</p></div>
+<section id="team-picker" aria-labelledby="picker-title">
+    <div class="picker-head">
+        <h2 id="picker-title">Pick your side</h2>
+        <p>Team power <strong id="team-power">–</strong><span id="pick-count" role="status"></span></p>
+    </div>
+    <div id="team-slots" class="team-slots" role="group" aria-label="Your side"></div>
+    <div class="picker-bar">
+        <div><label for="opponent">Opponent</label><select id="opponent"><option value="gs">Galatasaray</option><option value="fb">Fenerbahçe</option><option value="bjk">Beşiktaş</option><option value="mixed">The best of the rest</option></select></div>
+        <button type="button" id="pick-random" class="btn secondary-btn">Pick for me</button>
+        <button type="button" id="pick-clear" class="btn secondary-btn">Clear</button>
+        <button type="button" id="start-match" class="btn" disabled>Start the match</button>
+    </div>
+    <h3 id="pick-title"></h3>
+    <div id="pick-lists" class="columns pick-lists"></div>
+</section>
+<section id="match" aria-label="Match" hidden>
+    <div class="scoreboard">
+        <p><b>Your side</b><span id="power-mine"></span></p>
+        <p class="score"><span id="score-mine">0</span>–<span id="score-theirs">0</span><small id="match-clock"></small></p>
+        <p><b id="name-theirs"></b><span id="power-theirs"></span></p>
+    </div>
+    <p id="match-message" class="match-message" role="status"></p>
+    <div id="court" class="court" tabindex="0" role="application" aria-label="Football game. The controls are listed below.">
+        <canvas id="game-canvas"></canvas>
+        <p id="paused-note" class="paused-note" hidden>Paused. Select the court to continue.</p>
+    </div>
+    <div class="touch-controls">
+        <div id="touch-pad" class="touch-pad" aria-hidden="true"><span></span></div>
+        <div class="touch-buttons"><button type="button" id="touch-alt" class="btn secondary-btn" tabindex="-1">Pass</button><button type="button" id="touch-action" class="btn" tabindex="-1">Shoot</button></div>
+    </div>
+    <div id="match-result" class="match-result" hidden>
+        <h2 id="result-headline"></h2>
+        <p id="result-notes"></p>
+        <button type="button" id="play-again" class="btn">Play again</button>
+    </div>
+    <div class="page-actions"><button type="button" id="pause-match" class="btn secondary-btn">Pause</button><button type="button" id="change-team" class="btn secondary-btn">Change the side</button></div>
+</section>
+<section class="how-to">
+    <h2>How to play</h2>
+    <ul><li><b>Move:</b> arrow keys or WASD, or the round pad on a phone. You control the player with the yellow ring.</li><li><b>With the ball:</b> X passes in the direction you are running. Hold Space for a shot and let go; a longer hold is a harder but wilder shot. Hold up or down to aim for a corner.</li><li><b>Without the ball:</b> Space tackles when you are close. X switches to another player.</li><li><b>Time:</b> two halves of one minute each. P pauses the match.</li><li>Power changes a player’s speed, passing, shooting, tackling and, for goalkeepers, saves.</li></ul>
+    <p class="leaderboard-note">Power (60 to 92) is our own rating, made for these games. It is not an official figure. Squads as of December 2026.</p>
+    <p class="page-actions"><a class="text-link" href="games.html">All games</a><a class="text-link" href="fantasy-draft.html">Fantasy draft</a></p>
+</section>
+    </main>
+    <footer class="footer">
+        <div class="footer-inner">
+            <div><strong>Istanbul United</strong><p>A student newspaper about the football clubs of one city.</p></div>
+            <ul>
+                <li><a href="clubs.html">Clubs</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="games.html">Games</a></li>
+            </ul>
+            <ul>
+                <li><a href="about.html">Team and sources</a></li>
+                <li><a href="about.html#copyright">Copyright and image rights</a></li>
+                <li><a href="about.html#privacy">Privacy</a></li>
+            </ul>
+            <p class="imprint">© 2026 Istanbul United project team. Club crests and third-party images belong to their respective owners. Independent student project for MISY2213, Işık University.</p>
+        </div>
+    </footer>
+    <noscript><p class="noscript-note">JavaScript must be enabled for the map, stories, games and draft.</p></noscript>
+</body>
+</html>

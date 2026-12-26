@@ -1,0 +1,20 @@
+Image status — 12 December 2026
+27 source images were provided by the team. 31 files (including derived ones) are in the images/ folder.
+Existing stadium exterior and interior photos were kept. A CC BY-SA 4.0 photo of the İskele Square Eagle Statue was added; it replaces the earlier Köyiçi stop.
+The Istanbul United image is an illustration, not a documentary photo.
+The map is schematic. Papazın Çayırı and the current FB stadium belong to the same historical area.
+Photo ownership, original URLs and permissions have not been verified. Complete the inventory in SOURCES.md before publishing.
+
+The new Istanbul United emblem was provided by the team and added as a 112×112 WebP. The earlier illustration is no longer displayed; the source file is kept. Permission to use the emblem must be confirmed.
+
+V2.0: A separate page for each club and a gallery with 9 photos. The footer includes a copyright and ownership notice.
+
+12 December 2026: The RAMS Park exterior (`images/galatasaray/stadium.webp`) and interior (`images/galatasaray/stadium-01.webp`) photos were replaced with new images from the team and optimised as WebP. Photographer and usage rights await confirmation.
+
+12 December 2026: The RAMS Park matchday photo (`images/galatasaray/stadium-02.webp`) was replaced with a new photo of the stands from the team. WebP, 1200 × 1600 pixels. Photographer and usage rights await confirmation.
+
+12 December 2026: The Bosphorus night view and Galatasaray Island photos were replaced with new images from the team; 1200 × 1600 WebP. Usage rights and photographer details await confirmation.
+
+V3.0, 22 December 2026: The gallery now has 20 places per club, 60 in total: 21 different existing photos and 39 empty slots (photo-08.jpg to photo-20.jpg in each club folder). The history.webp files are copies of place photos and are not counted twice. The Bosphorus photo and the Eagle Statue photo on the map are not part of the 60.
+
+V4.0, 26 December 2026: The empty slots were removed and 72 new photos were added. V5.0: ten photos were removed at the team’s request; 83 are left (Beşiktaş 34, Galatasaray 17, Fenerbahçe 32). The site uses copies of up to 1600 px on the long side; the UHD originals are not in this folder. Not used by the pages any more, kept as source files: history.webp for Galatasaray and Beşiktaş, map.png and united.webp.
