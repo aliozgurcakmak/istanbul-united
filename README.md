@@ -1,4 +1,4 @@
-# Istanbul United — v8.2 · Newspaper edition
+# Istanbul United — v9.0 · Newspaper edition
 
 Istanbul football culture, history and games. Final project for the Işık University MISY2213 Web Design and Programming course.
 
@@ -8,7 +8,7 @@ Only HTML, CSS and vanilla JavaScript are used: no runtime, package, API key or 
 A local HTTP server such as VS Code Live Server can be used to test browser storage; it is not a dependency.
 
 ## The gallery
-83 photos: Beşiktaş 34, Galatasaray 17, Fenerbahçe 32. They print in black and white with a light halftone; the "Print in colour" button switches the page, and a selected photo opens large in colour.
+89 photos: Beşiktaş 34, Galatasaray 23, Fenerbahçe 32. They print in black and white with a light halftone; the "Print in colour" button switches the page, and a selected photo opens large in colour.
 
 To add a photo:
 1. Save a large copy (about 1600 px on the long side) in `images/<club>/photos/` and a small one (720 px wide) in `images/<club>/thumbs/`, with the same name.
@@ -35,6 +35,9 @@ To add a photo:
 - `weather.js`: asks Open-Meteo.com for Beşiktaş, Beyoğlu and Kadıköy when the front page opens. It needs no key and is free for non-commercial use with a link to the source. A forecast is used again for 30 minutes. Without internet the box shows a short note.
 - `letters.js`: letters are kept in localStorage of the visitor's own browser. There is no server, so nobody else can read them.
 - The page numbers at the top of each page are written by hand in the HTML. If a page is added, change the numbers after it and the "Inside today" list in `index.html`.
+
+## A day in Istanbul
+`trip.js` draws the trip on a canvas. The list `DISTRICTS` at the top of the file holds the places: `x` is the position on the street, `photos` are paths inside `images/`, `ride` starts a journey to another part of the city. Journeys and their stops are in `RIDES`. The buses follow the real lines: DT2 from Beşiktaş up to Taksim, DT1 from Taksim down to Beşiktaş. The streets are shortened and the clock is a rough guess.
 
 ## The reader's own copy
 `reader.js` runs on every page and keeps the reader's club, days in a row, pages opened today and stickers in localStorage. The four ideas behind it are explained in `HCI-NOTES.md`.
@@ -77,6 +80,7 @@ Official guide: https://docs.github.com/en/pages/quickstart
 - `columns.html`: Columns by the five members
 - `letters.html`: Letters to the editor and small ads
 - `album.html`: The sticker album
+- `trip.html`: A day in Istanbul, the interactive trip
 - `404.html`: shown by GitHub Pages for unknown addresses; sends old Turkish addresses to the new pages
 - `about.html`: About
 
@@ -109,7 +113,7 @@ This is the planned division of work; the team must confirm actual contributions
 
 ## Checklist before publishing and submitting
 - [ ] Confirm the instructor's rules on AI use; review and understand the AI-assisted code and texts as a team.
-- [x] Gallery filled: 83 photos, no empty slots.
+- [x] Gallery filled: 89 photos, no empty slots.
 - [ ] Confirm that the photos, especially of the stadiums, were taken by the team and that all media and logos may be published; replace or remove them if not.
 - [x] Eagle Statue image added (İskele Square, replacing the earlier Köyiçi stop). Source and licence: SOURCES.md.
 - [ ] Papazın Çayırı and the current FB stadium belong to the same historical area. If five separate physical locations are required, replace one, for example with Moda, the founding neighbourhood, and add a real photo and source.
@@ -134,6 +138,7 @@ AI assistance was used. The site is an independent student project and not the o
 - **v8.0, 27 December 2026**: Front page for the reader's club, days in a row, pages not opened yet, sticker album, extra edition after a win, the story Matchday, a page for old addresses. Corrections: see `TEST.md`.
 - **v8.1, 29 December 2026**: The three Wordle games are in English: page, keyboard and words. The crossword answers are still Turkish.
 - **v8.2, 29 December 2026**: `index.html` opened from inside the zip leads to the published site. Pages ask for `style.css?v=8.2`, so browsers do not mix old and new files.
+- **v9.0, 30 December 2026**: A day in Istanbul, an interactive trip from the campus in Şile to Kadıköy, Beşiktaş and Beyoğlu. Six new Galatasaray photos, a page turner on every page, arrow keys that work everywhere in the games and the gallery.
 
 ## Renamed files
 | Turkish version | English version |

@@ -129,7 +129,13 @@ This file collects the source links used in the site code. Not all links have be
 | `images/besiktas/photos/kabatas-shore.webp` | Kabataş shore | Awaiting confirmation | Awaiting confirmation |
 | `images/galatasaray/photos/rams-park-gate.webp` | The gates of RAMS Park | Awaiting confirmation | Awaiting confirmation |
 | `images/galatasaray/photos/rams-park-stands-view.webp` | From the seats | Awaiting confirmation | Awaiting confirmation |
+| `images/galatasaray/photos/rams-park-dusk.webp` | The sign at dusk | Awaiting confirmation | Awaiting confirmation |
 | `images/galatasaray/photos/rams-park-tunnel.webp` | The tunnel | Awaiting confirmation | Awaiting confirmation |
+| `images/galatasaray/photos/gs-store-street.webp` | The shop at night | Awaiting confirmation | Awaiting confirmation |
+| `images/galatasaray/photos/gs-store-interior.webp` | “Asaletin yeter!” | Awaiting confirmation | Awaiting confirmation |
+| `images/galatasaray/photos/gs-store-scarves.webp` | The scarf wall | Awaiting confirmation | Awaiting confirmation |
+| `images/galatasaray/photos/gs-store-shirts.webp` | Shirts on the rail | Awaiting confirmation | Awaiting confirmation |
+| `images/galatasaray/photos/gs-store-window.webp` | Five stars in the window | Awaiting confirmation | Awaiting confirmation |
 | `images/galatasaray/photos/uefa-cup.webp` | The 1999–2000 UEFA Cup | Awaiting confirmation | Awaiting confirmation |
 | `images/galatasaray/photos/museum-trophies.webp` | Shelf after shelf | Awaiting confirmation | Awaiting confirmation |
 | `images/galatasaray/photos/nostalgic-tram.webp` | The nostalgic tram | Awaiting confirmation | Awaiting confirmation |
@@ -259,3 +265,14 @@ Sources do not agree on every total. For Beşiktaş v Galatasaray the figures of
 
 ## Weather
 - Open-Meteo.com, data under CC BY 4.0: https://open-meteo.com/
+
+## Photos added in v9.0
+`images/galatasaray/photos/gs-store-street.webp`, `gs-store-interior.webp`, `gs-store-scarves.webp`, `gs-store-shirts.webp`, `gs-store-window.webp` and `rams-park-dusk.webp` were supplied by the team. The photographer and the right to publish them still have to be confirmed.
+
+## A day in Istanbul, v9.0
+Checked on 29 December 2026.
+- Işık University shuttle: https://www.isikun.edu.tr/ogrenci/servis-saatleri
+- Kadıköy to Beşiktaş ferry, about 20 minutes: https://www.feribotseferleri.com.tr/rehber/kadikoy-besiktas-vapuru-kac-dakika-2026
+- DT2 stops: https://www.takvim.com.tr/iett-seferleri/dt2-otobus-sefer-saatleri-ve-duraklari-ortakoy-taksim
+- DT1 stops: https://www.haberturk.com/iett-sefer-saatleri/DT1-otobus-kalkis-saatleri-ve-duraklari
+- Club shop on İstiklal Street: https://www.karar.com/galatasaraya-beyoglunda-10-katli-mega-store-48726

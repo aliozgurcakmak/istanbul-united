@@ -18,3 +18,5 @@ V2.0: A separate page for each club and a gallery with 9 photos. The footer incl
 V3.0, 22 December 2026: The gallery now has 20 places per club, 60 in total: 21 different existing photos and 39 empty slots (photo-08.jpg to photo-20.jpg in each club folder). The history.webp files are copies of place photos and are not counted twice. The Bosphorus photo and the Eagle Statue photo on the map are not part of the 60.
 
 V4.0, 26 December 2026: The empty slots were removed and 72 new photos were added. V5.0: ten photos were removed at the team’s request; 83 are left (Beşiktaş 34, Galatasaray 17, Fenerbahçe 32). The site uses copies of up to 1600 px on the long side; the UHD originals are not in this folder. Not used by the pages any more, kept as source files: history.webp for Galatasaray and Beşiktaş, map.png and united.webp.
+
+V9.0, 30 December 2026: Six Galatasaray photos supplied by the team: five of the club shop and RAMS Park at dusk. 89 photos in total (Beşiktaş 34, Galatasaray 23, Fenerbahçe 32).

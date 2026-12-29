@@ -28,7 +28,7 @@ Beşiktaş was founded in 1903, and its first sports included gymnastics, wrestl
 - 2016 — New stadium opened
 
 ## Gallery
-83 photos, no empty slots.
+89 photos, no empty slots.
 
 ### Beşiktaş
 - **The stadium after dark**: Tüpraş Stadium; The road to the ground; Stadium, clock tower, sea; “Come to FC27”; “The World’s Game”
@@ -41,8 +41,9 @@ Beşiktaş was founded in 1903, and its first sports included gymnastics, wrestl
 - **From the archive**: İnönü Stadium; Barbaros Hayreddin Pasha Monument
 
 ### Galatasaray
-- **Matchday at Seyrantepe**: The gates of RAMS Park; From the seats; The tunnel
+- **Matchday at Seyrantepe**: The gates of RAMS Park; From the seats; The sign at dusk; The tunnel
 - **When it is full**: Exterior; Night match; The stands
+- **At the club shop**: The shop at night; “Asaletin yeter!”; The scarf wall; Shirts on the rail; Five stars in the window
 - **The silver cabinet**: The 1999–2000 UEFA Cup; Shelf after shelf
 - **Beyoğlu, where it began**: The nostalgic tram; The school courtyard; İstiklal Street; Galata Tower; The main building
 - **Further along the Bosphorus and beyond**: Galatasaray University; Ali Sami Yen Stadium; Galatasaray Island; Florya

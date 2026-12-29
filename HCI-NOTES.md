@@ -9,6 +9,8 @@ Four ideas from the course and where they are on the site. They are used openly:
 | Gain and "again" | The extra edition after a win, a new sticker, the rematch button after a defeat | A win becomes a newspaper headline at once. After a narrow defeat the text says how close it was and offers the next try. |
 | Narrative | "Matchday", from the front page to the letters page | One day in eight parts. Each part ends with "continued on page …", so the story is also a tour of the site. The last part asks the reader to write the ending. |
 
+"A day in Istanbul" uses three of them again: places you have not seen stay grey (loss aversion), a visited place gets its colour and a tick (gain), and the day has a beginning, a middle and a way home (narrative).
+
 ## How to show it in two minutes
 1. Open the front page and choose a club.
 2. Follow "Breakfast: continued on page 2" for one or two pages.

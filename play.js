@@ -208,10 +208,17 @@ function initPlayPage(game) {
         stage.input.action = false;
         if (running && !paused) game.release(key, stage);
     }
-    court.addEventListener('keydown', event => {
+    // The whole page listens, so a click beside the court does not switch the keys off
+    const directionOf = event => directions[event.key] ? event.key : event.code;
+    document.addEventListener('keydown', event => {
         if (!running || event.ctrlKey || event.metaKey || event.altKey) return;
-        if (directions[event.code]) {
-            held.add(event.code);
+        if (event.target.closest('input, select, textarea') || document.querySelector('dialog[open]')) return;
+        const direction = directionOf(event);
+        if (event.target !== court && !directions[direction] && event.target.closest('button, a')) return;
+        if (directions[direction]) {
+            if (paused) setPaused(false);
+            if (document.activeElement !== court) court.focus({ preventScroll: true });
+            held.add(direction);
             readDirections();
         } else if (event.code === 'Space') {
             if (!event.repeat) press('action');
@@ -224,9 +231,11 @@ function initPlayPage(game) {
         } else return;
         event.preventDefault();
     });
-    court.addEventListener('keyup', event => {
-        if (directions[event.code]) {
-            held.delete(event.code);
+    document.addEventListener('keyup', event => {
+        if (!running) return;
+        const direction = directionOf(event);
+        if (directions[direction]) {
+            held.delete(direction);
             readDirections();
         } else if (event.code === 'Space') release('action');
     });

@@ -1,5 +1,13 @@
 # Test report
 
+## v9.0, 30 December 2026
+Tested in Chromium at 1280, 1000, 768, 390 and 320 pixels wide. All earlier checks were repeated on the 28 pages (27 numbered pages and 404.html), and these were added:
+- A day in Istanbul: every stop reached with the keyboard, every place opened, all journeys there and back, the end of the day, continuing after a reload.
+- Arrow keys: in the three matches after a click beside the court, in the photo viewer, in the crossword before a square is selected, and for turning pages.
+- "Change side" on the front page no longer touches the headline, checked for each club at 14 widths from 320 to 2560 pixels.
+
+Not tested: Safari/iOS and a real phone.
+
 ## v8.2, 29 December 2026
 - `index.html` compared at the published address, in the extracted folder and alone without the other files. Alone it now leads to the published site; without a connection it explains what to do.
 - All earlier checks repeated at 1280, 1000, 768, 390 and 320 pixels wide.

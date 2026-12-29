@@ -379,6 +379,14 @@ function initCrossword() {
         event.preventDefault();
     });
 
+    // Arrow keys also work before a square was selected
+    document.addEventListener('keydown', event => {
+        if (event.target !== document.body && event.target.id !== 'main-content') return;
+        if (document.querySelector('dialog[open]') || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        selectCell(...puzzle.answers[current].cells[position]);
+    });
+
     ['E R T Y U I O P Ğ Ü', 'A S D F G H J K L Ş İ', 'Z X C V B N M Ö Ç ⌫'].forEach(row => {
         const line = document.createElement('div');
         line.className = 'keyboard-row';

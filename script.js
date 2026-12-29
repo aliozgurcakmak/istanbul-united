@@ -1322,7 +1322,8 @@ function initGallery() {
     document.getElementById('lightbox-prev').addEventListener('click', () => showPhoto(current - 1));
     document.getElementById('lightbox-next').addEventListener('click', () => showPhoto(current + 1));
     document.getElementById('lightbox-close').addEventListener('click', () => viewer.close());
-    viewer.addEventListener('keydown', event => {
+    document.addEventListener('keydown', event => {
+        if (!viewer.open) return;
         if (event.key === 'ArrowLeft') showPhoto(current - 1);
         if (event.key === 'ArrowRight') showPhoto(current + 1);
     });

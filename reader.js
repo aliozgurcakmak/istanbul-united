@@ -43,6 +43,7 @@ const stickers = [
     ['basketball', 'Can Bartu', 'fenerbahce/thumbs/can-bartu-statue.webp', 'Win a basketball match.', 'play-basketball.html'],
     ['volleyball', 'Eda Erdem', 'fenerbahce/thumbs/eda-erdem-statue.webp', 'Win a volleyball match.', 'play-volleyball.html'],
     ['cup', 'The UEFA Cup', 'galatasaray/thumbs/uefa-cup.webp', 'Play a fantasy draft cup to the final.', 'fantasy-draft.html'],
+    ['trip', 'The Shop Window', 'galatasaray/thumbs/gs-store-window.webp', 'See Kadıköy, Beşiktaş and Beyoğlu in one day and come home.', 'trip.html'],
     ['letter', 'The Café', 'besiktas/thumbs/cafe-1903.webp', 'Print a letter to the editor.', 'letters.html'],
     ['streak', 'The Shore', 'fenerbahce/thumbs/kadikoy-shore.webp', 'Play on three days in a row.', 'games.html']
 ].map(([id, name, photo, hint, href]) => ({ id, name, photo: 'images/' + photo, hint, href }));
@@ -147,7 +148,7 @@ function showExtra(headline, sticker) {
     const text = make('div');
     const count = stickerCount();
     const missing = stickers.length - count;
-    if (sticker) text.append(make('p', '', `“${sticker.name}” goes into your album. ${missing ? `${count} stickers are in, ${missing} ${missing === 1 ? 'is' : 'are'} still missing.` : 'That was the last one. Your album is full.'}`));
+    if (sticker) text.append(make('p', '', `“${sticker.name}” goes into your album. ${missing ? `${count} ${count === 1 ? 'sticker is' : 'stickers are'} in, ${missing} ${missing === 1 ? 'is' : 'are'} still missing.` : 'That was the last one. Your album is full.'}`));
     if (currentRun()) text.append(make('p', '', currentRun() === 1 ? 'Your run starts today. Play again tomorrow and it becomes two days.' : `You have played on ${days(currentRun())} in a row. Miss tomorrow and the run starts again from nothing.`));
     body.append(text);
     const actions = make('div', 'page-actions');
@@ -223,7 +224,7 @@ function readStory() {
 function showEdition() {
     const edition = editions[reader.club];
     const line = document.getElementById('edition-club');
-    if (edition && line) line.textContent = 'No. 8, ' + edition.name + ' edition';
+    if (edition && line) line.textContent = 'No. 9, ' + edition.name + ' edition';
 }
 
 /* ---- front page ---- */
@@ -343,7 +344,7 @@ function showAlbum() {
     });
     const count = stickerCount();
     const missing = stickers.length - count;
-    document.getElementById('album-status').textContent = missing ? `${count} of ${stickers.length} stickers. ${missing} ${missing === 1 ? 'space is' : 'spaces are'} still empty.` : 'All 16 stickers. There is no empty space left.';
+    document.getElementById('album-status').textContent = missing ? `${count} of ${stickers.length} stickers. ${missing} ${missing === 1 ? 'space is' : 'spaces are'} still empty.` : 'All 17 stickers. There is no empty space left.';
     document.getElementById('album-progress').value = count;
     document.getElementById('album-run').textContent = `Days in a row now: ${currentRun()}. Your best run: ${reader.best}.`;
 }
@@ -374,3 +375,12 @@ showAlbum();
 initAlbumReset();
 readStory();
 window.addEventListener('hashchange', readStory);
+
+// The left and right arrow keys turn the page, except where a game needs them
+document.addEventListener('keydown', event => {
+    const turn = { ArrowLeft: '.turn-back', ArrowRight: '.turn-on' }[event.key];
+    if (!turn || event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    if (event.target !== document.body && event.target.id !== 'main-content') return;
+    if (document.querySelector('dialog[open], #court, #crossword-grid, #trip')) return;
+    document.querySelector(turn)?.click();
+});
