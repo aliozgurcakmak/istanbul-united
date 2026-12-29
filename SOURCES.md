@@ -276,3 +276,6 @@ Checked on 29 December 2026.
 - DT2 stops: https://www.takvim.com.tr/iett-seferleri/dt2-otobus-sefer-saatleri-ve-duraklari-ortakoy-taksim
 - DT1 stops: https://www.haberturk.com/iett-sefer-saatleri/DT1-otobus-kalkis-saatleri-ve-duraklari
 - Club shop on İstiklal Street: https://www.karar.com/galatasaraya-beyoglunda-10-katli-mega-store-48726
+
+## Page-turning sound, v9.1
+`page-turn.mp3` is "bookFlip2" from the RPG Audio pack by Kenney, licence CC0: https://kenney.nl/assets/rpg-audio. The MP3 copy comes from the npm package `game-sound-effects`.

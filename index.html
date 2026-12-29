@@ -13,10 +13,11 @@
             if (location.protocol === 'file:' && navigator.onLine) location.replace('https://aliozgurcakmak.github.io/istanbul-united/');
         }
     </script>
-    <link rel="stylesheet" href="style.css?v=9.0" onerror="openPublishedSite()">
-    <script src="reader.js?v=9.0" defer></script>
-    <script src="script.js?v=9.0" defer></script>
-    <script src="weather.js?v=9.0" defer></script>
+    <link rel="stylesheet" href="style.css?v=9.1" onerror="openPublishedSite()">
+    <script src="reader.js?v=9.1" defer></script>
+    <script src="script.js?v=9.1" defer></script>
+    <script src="page-turn.js?v=9.1" defer></script>
+    <script src="weather.js?v=9.1" defer></script>
 </head>
 <body class="page-home">
     <p class="unzip-note">The other files of the site are missing. Extract the whole zip file first, then open index.html in the extracted folder.</p>
@@ -207,7 +208,7 @@
     </div>
 </section>
     </main>
-    <nav class="page-turn" aria-label="Turn the page"><a class="turn-on" rel="next" href="clubs.html">Page 2, Clubs <span aria-hidden="true">→</span></a></nav>
+    <nav class="page-turn" aria-label="Turn the page"><button type="button" id="page-sound" class="page-sound">Page sound: on</button><a class="turn-on" rel="next" href="clubs.html">Page 2, Clubs <span aria-hidden="true">→</span></a></nav>
     <footer class="footer">
         <div class="footer-inner">
             <div><strong>Istanbul United</strong><p>A student newspaper about the football clubs of one city.</p></div>

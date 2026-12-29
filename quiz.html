@@ -7,9 +7,10 @@
     <meta name="theme-color" content="#e9e8e3">
     <title>Quiz | Istanbul United</title>
     <link rel="icon" href="images/logos/istanbul-united.webp" type="image/webp">
-    <link rel="stylesheet" href="style.css?v=9.0">
-    <script src="reader.js?v=9.0" defer></script>
-    <script src="script.js?v=9.0" defer></script>
+    <link rel="stylesheet" href="style.css?v=9.1">
+    <script src="reader.js?v=9.1" defer></script>
+    <script src="script.js?v=9.1" defer></script>
+    <script src="page-turn.js?v=9.1" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -46,7 +47,7 @@
 <div class="section-heading"><h1>Quiz</h1><p>Test your football history knowledge in 15 questions.</p></div><div class="quiz-container"><div id="quiz-start"><p class="leaderboard-note">15 questions per round, 10 points per correct answer.</p><button id="start-quiz" type="button" class="btn primary-btn">Start the quiz</button></div><div id="quiz-content" hidden><div class="quiz-status"><p>Question <span id="question-number">1</span> / <span id="question-total">15</span></p><p>Score: <span id="quiz-score">0</span></p></div><progress id="quiz-progress" value="0" max="15" aria-label="Quiz progress"></progress><h3 id="quiz-question"></h3><div id="quiz-options" class="quiz-options"></div><p id="quiz-feedback" role="status" aria-live="polite"></p><button id="next-question" type="button" class="btn" disabled>Next Question</button></div><div id="quiz-result" hidden><h3>Quiz complete</h3><p>Correct answers: <span id="quiz-correct">0</span></p><p>Total score: <span id="quiz-final-score">0</span></p><button id="quiz-restart" type="button" class="btn">Play Again</button></div></div>
 <p class="page-actions"><a class="text-link" href="games.html">All games</a><a class="text-link" href="fantasy-draft.html">Fantasy draft</a></p></section>
     </main>
-    <nav class="page-turn" aria-label="Turn the page"><a class="turn-back" rel="prev" href="blind-xi.html"><span aria-hidden="true">←</span> Page 22, Blind XI</a><a class="turn-on" rel="next" href="columns.html">Page 24, Columns <span aria-hidden="true">→</span></a></nav>
+    <nav class="page-turn" aria-label="Turn the page"><a class="turn-back" rel="prev" href="blind-xi.html"><span aria-hidden="true">←</span> Page 22, Blind XI</a><button type="button" id="page-sound" class="page-sound">Page sound: on</button><a class="turn-on" rel="next" href="columns.html">Page 24, Columns <span aria-hidden="true">→</span></a></nav>
     <footer class="footer">
         <div class="footer-inner">
             <div><strong>Istanbul United</strong><p>A student newspaper about the football clubs of one city.</p></div>

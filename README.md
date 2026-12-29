@@ -1,4 +1,4 @@
-# Istanbul United — v9.0 · Newspaper edition
+# Istanbul United — v9.1 · Newspaper edition
 
 Istanbul football culture, history and games. Final project for the Işık University MISY2213 Web Design and Programming course.
 
@@ -86,6 +86,7 @@ Official guide: https://docs.github.com/en/pages/quickstart
 
 ## Other files
 - `style.css`: newspaper layout, colours, photo treatment, pitch, small screens.
+- `page-turn.js`: page-turning sound, movement and arrow keys; the sound is `page-turn.mp3`.
 - `script.js`: map, Wordle, Blind XI, quiz, stories, mobile menu, edition date, gallery filter and photo viewer.
 - `images/`: local images. Only the Eagle Statue photo on the map is loaded from Wikimedia Commons.
 - [SOURCES.md](SOURCES.md): source links and image inventory.
@@ -139,6 +140,7 @@ AI assistance was used. The site is an independent student project and not the o
 - **v8.1, 29 December 2026**: The three Wordle games are in English: page, keyboard and words. The crossword answers are still Turkish.
 - **v8.2, 29 December 2026**: `index.html` opened from inside the zip leads to the published site. Pages ask for `style.css?v=8.2`, so browsers do not mix old and new files.
 - **v9.0, 30 December 2026**: A day in Istanbul, an interactive trip from the campus in Şile to Kadıköy, Beşiktaş and Beyoğlu. Six new Galatasaray photos, a page turner on every page, arrow keys that work everywhere in the games and the gallery.
+- **v9.1, 30 December 2026**: A paper sound and a short movement when a page is turned. The button at the foot of every page switches the sound off.
 
 ## Renamed files
 | Turkish version | English version |

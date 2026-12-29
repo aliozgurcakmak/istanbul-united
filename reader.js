@@ -51,7 +51,7 @@ const stickers = [
 let reader = loadReader();
 
 function emptyReader() {
-    return { club: '', run: 0, best: 0, days: [], readOn: 0, read: [], stickers: {}, places: [], parts: [] };
+    return { club: '', run: 0, best: 0, days: [], readOn: 0, read: [], stickers: {}, places: [], parts: [], quiet: false };
 }
 
 function loadReader() {
@@ -375,12 +375,3 @@ showAlbum();
 initAlbumReset();
 readStory();
 window.addEventListener('hashchange', readStory);
-
-// The left and right arrow keys turn the page, except where a game needs them
-document.addEventListener('keydown', event => {
-    const turn = { ArrowLeft: '.turn-back', ArrowRight: '.turn-on' }[event.key];
-    if (!turn || event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-    if (event.target !== document.body && event.target.id !== 'main-content') return;
-    if (document.querySelector('dialog[open], #court, #crossword-grid, #trip')) return;
-    document.querySelector(turn)?.click();
-});

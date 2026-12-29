@@ -1,5 +1,10 @@
 # Test report
 
+## v9.1, 30 December 2026
+All earlier checks repeated at 1280, 1000, 768, 390 and 320 pixels wide. Added: the sound starts on links and arrow keys, stays silent when switched off and the choice is remembered; the browser's Back button; links in a new tab.
+
+Not tested: Safari/iOS and a real phone.
+
 ## v9.0, 30 December 2026
 Tested in Chromium at 1280, 1000, 768, 390 and 320 pixels wide. All earlier checks were repeated on the 28 pages (27 numbered pages and 404.html), and these were added:
 - A day in Istanbul: every stop reached with the keyboard, every place opened, all journeys there and back, the end of the day, continuing after a reload.

@@ -722,6 +722,12 @@ symbol g { stroke-width: .7; }
 .page-turn a { padding: 12px 0; text-underline-offset: 4px; }
 .page-turn .turn-on { margin-left: auto; text-align: right; }
 .page-turn + .footer { margin-top: 14px; }
+.page-sound { padding: 12px 0; background: none; border: 0; color: var(--grey); font: inherit; font-weight: 500; }
+.page-sound:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.sheet { position: fixed; inset: 0 -60px 0 0; z-index: 40; background: linear-gradient(90deg, #17181a00, #17181a30 60px, #fff 62px, #dcdbd4 110px, var(--paper) 200px); animation: turn-sheet .42s ease-in both; }
+.sheet.back { inset: 0 0 0 -60px; transform-origin: right; animation-name: turn-sheet-back; background: linear-gradient(270deg, #17181a00, #17181a30 60px, #fff 62px, #dcdbd4 110px, var(--paper) 200px); }
+@keyframes turn-sheet { from { transform: translateX(100%); } to { transform: translateX(-60px); } }
+@keyframes turn-sheet-back { from { transform: translateX(-100%); } to { transform: translateX(60px); } }
 
 /* A day in Istanbul */
 .trip-line { display: flex; margin: 0 0 18px; padding: 0; list-style: none; font: 500 1rem/1.2 var(--label); }
