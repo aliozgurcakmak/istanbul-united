@@ -8,13 +8,14 @@
     <title>The trophy exhibition | Istanbul United</title>
     <link rel="icon" href="images/logos/istanbul-united.webp" type="image/webp">
     <link rel="stylesheet" href="style.css">
+    <script src="reader.js" defer></script>
     <script src="script.js" defer></script>
     <script src="trophies.js" defer></script>
 </head>
 <body class="page-trophies">
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="masthead">
-        <div class="folio"><span id="edition-date">Istanbul</span><span>No. 7, free of charge</span><span>Page 7</span></div>
+        <div class="folio"><span id="edition-date">Istanbul</span><span id="edition-club">No. 8, free of charge</span><span>Page 7</span></div>
         <div class="nameplate">
             <div class="ear"><img src="images/logos/istanbul-united.webp" alt="" width="46" height="46">Three clubs, equal space on every page</div>
             <a class="nameplate-title" href="index.html" aria-label="Istanbul United front page">Istanbul United</a>
@@ -36,11 +37,16 @@
             <li><a href="games.html">Games</a></li>
             <li><a href="columns.html">Columns</a></li>
             <li><a href="letters.html">Letters</a></li>
+            <li><a href="album.html">Album</a></li>
             <li><a href="about.html">About</a></li>
             </ul>
         </div>
     </nav>
     <main id="main-content" tabindex="-1">
+<section class="matchday" id="matchday" data-part="4" aria-label="Matchday, part 4 of 8">
+    <p class="matchday-time"><small>Matchday, 4 of 8</small>13:30</p>
+    <div><h2>The shelf</h2><p>Your friend’s repair shop has one shelf for tools and one for small plastic cups. “This one,” your friend says, “I was there.” You count them under your breath. You also count the ones that are missing. You always do.</p><a class="turn" href="map.html#matchday">The ferry: continued on page 10</a></div>
+</section>
 <svg class="trophy-drawings" width="0" height="0" aria-hidden="true"><defs><linearGradient id="gold" x1="0" x2="40" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset=".1" stop-color="#a87a1e"/><stop offset=".38" stop-color="#f6dd8e"/><stop offset=".62" stop-color="#c4922f"/><stop offset=".95" stop-color="#a87a1e"/></linearGradient><linearGradient id="silver" x1="0" x2="40" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset=".1" stop-color="#85898f"/><stop offset=".38" stop-color="#f5f6f7"/><stop offset=".62" stop-color="#a3a7ad"/><stop offset=".95" stop-color="#85898f"/></linearGradient><linearGradient id="bronze" x1="0" x2="40" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset=".1" stop-color="#7d4a26"/><stop offset=".38" stop-color="#dca274"/><stop offset=".62" stop-color="#96603a"/><stop offset=".95" stop-color="#7d4a26"/></linearGradient>
     <symbol id="t-league" viewBox="0 0 40 56"><g class="gold"><path d="M20 0l1.6 3.4 3.7.4-2.8 2.5.8 3.7L20 8.100l-3.300 1.900.8-3.700-2.800-2.500 3.700-.4z"/><path class="line" d="M10 13H4c0 9 3 13 9 14M30 13h6c0 9-3 13-9 14"/><path d="M9 9h22c0 14-3 21-8 24v7l4 6H13l4-6v-7C12 30 9 23 9 9z"/><path class="stone" d="M11 50h18v5H11z"/><path class="stone" d="M14 46h12v4H14z"/></g></symbol>
     <symbol id="t-cup" viewBox="0 0 40 56"><g class="silver"><path class="line" d="M9 20c-7-3-8 9 3 11M31 20c7-3 8 9-3 11"/><path d="M6 16h28c-1 12-6 18-11 20v5l4 5H13l4-5v-5C12 34 7 28 6 16z"/><path class="stone" d="M11 50h18v5H11z"/><path class="stone" d="M14 46h12v4H14z"/></g></symbol>
@@ -689,8 +695,15 @@
             <div><strong>Istanbul United</strong><p>A student newspaper about the football clubs of one city.</p></div>
             <ul>
                 <li><a href="clubs.html">Clubs</a></li>
+                <li><a href="derbies.html">Derby supplement</a></li>
                 <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="map.html">Map</a></li>
+            </ul>
+            <ul>
                 <li><a href="games.html">Games</a></li>
+                <li><a href="columns.html">Columns</a></li>
+                <li><a href="letters.html">Letters</a></li>
+                <li><a href="album.html">Sticker album</a></li>
             </ul>
             <ul>
                 <li><a href="about.html">Team and sources</a></li>

@@ -250,6 +250,7 @@ function initFantasyDraft() {
         el('final-text').textContent = `${winner.name} beat ${loser.name} in the final: ${score}${result.shootout ? ', then ' + Math.max(...result.shootout) + '–' + Math.min(...result.shootout) + ' on penalties' : result.length > 90 ? ' after extra time' : ''}. ${heroes.length ? 'Goals for the winners: ' + heroes.join(', ') + '. ' : ''}Team power: ${average(winner.players).toFixed(1)} against ${average(loser.players).toFixed(1)}.`;
         el('final-report').hidden = false;
         el('final-report').scrollIntoView({ block: 'nearest' });
+        finishGame({ sticker: 'cup', headline: winner.name + ' lift the Draft Cup', won: true, wait: 1200 });
     }
 
     /* ---- buttons ---- */

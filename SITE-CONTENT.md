@@ -254,7 +254,7 @@ Each round has 4 GS, 4 FB, 4 BJK and 3 shared questions; 10 points per correct a
 - Yoğurtçu Park (FB, Kadıköy): The park between the centre of Kadıköy and the stadium. The statue of Alex stood here from 2012 to 2024.
 - Kurbağalıdere Moorings (FB, Kadıköy): Small boats on the creek that runs past the park and the stadium.
 - Kadıköy Square (FB, Kadıköy): Ferries, buses and the metro meet here. For many fans the walk to the stadium starts at this square.
-- Atatürk Monument, Kadıköy Shore (FB, Kadıköy): The monument on the shore, beside the ferry piers.
+- Atatürk Monument (FB, Kadıköy): The monument on the shore, beside the ferry piers.
 - Kadıköy Shore (FB, Kadıköy): The view across the bay to Haydarpaşa station.
 - Tüpraş Stadium (BJK, Dolmabahçe, Beşiktaş): The home of Beşiktaş since 11 April 2016, when they beat Bursaspor 3–2 in the first match.
 - Stadium Eagle Statue (BJK, Tüpraş Stadium, Dolmabahçe): The eagle stands on a football. Its plaque reads “In memory of the third star” and is dated 3 June 2017.
@@ -359,3 +359,13 @@ Beşiktaş 116 wins, 116 draws, Galatasaray 129 wins; goals 474–502
 - Beyza Alıcı, Fenerbahçe: A club with more than one ball
 - İlke Doğu Kaynak, Fenerbahçe: The keeper of old stories
 - Görkem Kılıçarslan, Beşiktaş: Down the tree‑lined road
+
+## Matchday, a story in eight parts
+- 09:00, The morning (`index.html`): You wake before the alarm. Nobody has told the city, but the city knows. The baker has turned the radio up, and scarves in three different colours hang from three balconies. You take yours from the drawer. It still smells of the last match.
+- 10:30, Breakfast (`clubs.html`): At breakfast your grandfather asks the only question he ever asks on a matchday: whose side are you on? He knows the answer. He wants to hear you say it. Then he tells you again how it all began. You let him, because one day you will miss this.
+- 12:00, The argument (`derbies.html`): In the tea garden somebody says a number and somebody else says a bigger one. That seven, that six, that goal in added time. The tea goes cold. Nobody has ever won this argument, and nobody has ever left it early.
+- 13:30, The shelf (`trophies.html`): Your friend’s repair shop has one shelf for tools and one for small plastic cups. “This one,” your friend says, “I was there.” You count them under your breath. You also count the ones that are missing. You always do.
+- 15:00, The ferry (`map.html`): The ferry leaves with the whole deck singing. A gull steals half a simit and gets a louder cheer than any striker this season. On the other shore the lights of the stadium come on, one by one.
+- 17:00, The queue (`stories.html`): In the queue an old supporter tells you about a match from before you were born, minute by minute. Before the last minute the queue moves, and the crowd comes between you. You never hear the score.
+- 19:00, Kick-off (`games.html`): The whistle. From here nobody can tell you the story any more. The ball is at your feet.
+- 22:30, The way home (`letters.html`): Your voice is gone. The last ferry is half asleep and your scarf hangs from one shoulder. How did it end? Only you know. Write it down before you forget how it felt.

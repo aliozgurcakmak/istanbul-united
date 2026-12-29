@@ -8,13 +8,14 @@
     <title>Istanbul United | Three clubs, one city</title>
     <link rel="icon" href="images/logos/istanbul-united.webp" type="image/webp">
     <link rel="stylesheet" href="style.css">
+    <script src="reader.js" defer></script>
     <script src="script.js" defer></script>
     <script src="weather.js" defer></script>
 </head>
 <body class="page-home">
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="masthead">
-        <div class="folio"><span id="edition-date">Istanbul</span><span>No. 7, free of charge</span><span>Page 1</span></div>
+        <div class="folio"><span id="edition-date">Istanbul</span><span id="edition-club">No. 8, free of charge</span><span>Page 1</span></div>
         <div class="nameplate">
             <div class="ear"><img src="images/logos/istanbul-united.webp" alt="" width="46" height="46">Three clubs, equal space on every page</div>
             <a class="nameplate-title" href="index.html" aria-label="Istanbul United front page">Istanbul United</a>
@@ -36,14 +37,25 @@
             <li><a href="games.html">Games</a></li>
             <li><a href="columns.html">Columns</a></li>
             <li><a href="letters.html">Letters</a></li>
+            <li><a href="album.html">Album</a></li>
             <li><a href="about.html">About</a></li>
             </ul>
         </div>
     </nav>
     <main id="main-content" tabindex="-1">
+<section class="side-picker" id="side-picker" aria-labelledby="side-title" hidden>
+    <div><p id="side-title" class="side-title">Which side are you on?</p><p>Your answer changes this front page.</p></div>
+    <div class="sides">
+        <button type="button" class="bjk" data-club="bjk"><img src="images/logos/bjk.png" alt="" width="44" height="44">Beşiktaş</button>
+        <button type="button" class="gs" data-club="gs"><img src="images/logos/gs.png" alt="" width="44" height="44">Galatasaray</button>
+        <button type="button" class="fb" data-club="fb"><img src="images/logos/fb.png" alt="" width="44" height="44">Fenerbahçe</button>
+        <button type="button" data-club="all">I came for the city</button>
+    </div>
+</section>
 <section class="lead-story banner" id="home">
-    <h1>Three clubs, one city</h1>
-    <p class="standfirst">Beşiktaş, Galatasaray and Fenerbahçe were founded within four years of each other. This edition visits all three stadiums and the streets around them.</p>
+    <h1 id="front-headline" tabindex="-1">Three clubs, one city</h1>
+    <p class="change-side" id="change-side" hidden><button type="button">Change side</button></p>
+    <p class="standfirst" id="front-text">Beşiktaş, Galatasaray and Fenerbahçe were founded within four years of each other. This edition visits all three stadiums and the streets around them.</p>
     <div class="columns">
     <article class="bjk">
         <a class="shot" href="besiktas.html" tabindex="-1" aria-hidden="true"><img src="images/besiktas/photos/tupras-stadium-come-to-besiktas.webp" alt="" style="object-position: 50% 55%"></a>
@@ -68,10 +80,35 @@
     </article>
     </div>
 </section>
+<section class="my-copy" aria-label="Your copy">
+    <div class="run">
+        <h2>Your run</h2>
+        <p class="run-now"><strong id="run-count">0</strong> <span id="run-unit">days in a row</span></p>
+        <ol id="run-week" class="run-week" aria-label="The last seven days"></ol>
+        <p id="run-message">Finish one game or puzzle today and your run begins.</p>
+        <p><a class="text-link" href="games.html">Play today’s game, page 12</a></p>
+    </div>
+    <div class="matchday-opener">
+        <h2>Matchday</h2>
+        <p class="serial">A story in eight parts, one page each. Part 1, 09:00</p>
+        <p class="dropcap">You wake before the alarm. Nobody has told the city, but the city knows. The baker has turned the radio up, and scarves in three different colours hang from three balconies. You take yours from the drawer. It still smells of the last match.</p>
+        <a class="turn" href="clubs.html#matchday">Breakfast: continued on page 2</a>
+    </div>
+    <div class="album-box">
+        <h2>Your album</h2>
+        <p class="run-now"><strong id="album-count">0</strong> of 16 stickers</p>
+        <progress id="album-bar" max="16" value="0" aria-label="Stickers collected"></progress>
+        <p id="album-next"></p>
+        <p><a class="text-link" href="album.html">Open the album, page 25</a></p>
+    </div>
+</section>
 <section class="inside">
     <div class="inside-today">
         <h2>Inside today</h2>
+        <p id="unread" class="unread">Ten pages to start with.</p>
         <ul>
+            <li><a href="clubs.html"><span>The three clubs</span><b>2</b></a></li>
+            <li><a href="derbies.html"><span>The derby supplement</span><b>6</b></a></li>
             <li><a href="trophies.html"><span>The trophy exhibition</span><b>7</b></a></li>
             <li><a href="leagues.html"><span>League tables</span><b>8</b></a></li>
             <li><a href="gallery.html"><span>Photo pages</span><b>9</b></a></li>
@@ -90,7 +127,7 @@
     <a class="free-inside" href="derbies.html">
         <small>Free with this edition</small>
         <span class="free-name">The Derby</span>
-        <b>One city, three derbies, 1,133&nbsp;matches</b>
+        <b id="front-derby">One city, three derbies, 1,133&nbsp;matches</b>
         <span class="free-turn">Supplement, page 6</span>
     </a>
 </section>
@@ -166,8 +203,15 @@
             <div><strong>Istanbul United</strong><p>A student newspaper about the football clubs of one city.</p></div>
             <ul>
                 <li><a href="clubs.html">Clubs</a></li>
+                <li><a href="derbies.html">Derby supplement</a></li>
                 <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="map.html">Map</a></li>
+            </ul>
+            <ul>
                 <li><a href="games.html">Games</a></li>
+                <li><a href="columns.html">Columns</a></li>
+                <li><a href="letters.html">Letters</a></li>
+                <li><a href="album.html">Sticker album</a></li>
             </ul>
             <ul>
                 <li><a href="about.html">Team and sources</a></li>

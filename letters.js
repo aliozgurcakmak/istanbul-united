@@ -78,5 +78,7 @@ letterForm.addEventListener('submit', event => {
     countLetters();
     letterStatus.textContent = saved ? 'Your letter is in print.' : 'Your letter is in print, but this browser will not keep it after you close the page.';
     letterList.firstElementChild.scrollIntoView({ block: 'nearest' });
+    const sticker = giveSticker('letter');
+    if (sticker) showNote(sticker);
 });
 showLetters();

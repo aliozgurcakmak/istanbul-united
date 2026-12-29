@@ -8,12 +8,13 @@
     <title>Football map | Istanbul United</title>
     <link rel="icon" href="images/logos/istanbul-united.webp" type="image/webp">
     <link rel="stylesheet" href="style.css">
+    <script src="reader.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="masthead">
-        <div class="folio"><span id="edition-date">Istanbul</span><span>No. 7, free of charge</span><span>Page 10</span></div>
+        <div class="folio"><span id="edition-date">Istanbul</span><span id="edition-club">No. 8, free of charge</span><span>Page 10</span></div>
         <div class="nameplate">
             <div class="ear"><img src="images/logos/istanbul-united.webp" alt="" width="46" height="46">Three clubs, equal space on every page</div>
             <a class="nameplate-title" href="index.html" aria-label="Istanbul United front page">Istanbul United</a>
@@ -35,11 +36,16 @@
             <li><a href="games.html">Games</a></li>
             <li><a href="columns.html">Columns</a></li>
             <li><a href="letters.html">Letters</a></li>
+            <li><a href="album.html">Album</a></li>
             <li><a href="about.html">About</a></li>
             </ul>
         </div>
     </nav>
     <main id="main-content" tabindex="-1">
+<section class="matchday" id="matchday" data-part="5" aria-label="Matchday, part 5 of 8">
+    <p class="matchday-time"><small>Matchday, 5 of 8</small>15:00</p>
+    <div><h2>The ferry</h2><p>The ferry leaves with the whole deck singing. A gull steals half a simit and gets a louder cheer than any striker this season. On the other shore the lights of the stadium come on, one by one.</p><a class="turn" href="stories.html#matchday">The queue: continued on page 11</a></div>
+</section>
 <section id="map" class="section map-section">
 <div class="section-heading"><h1>The football map</h1><p>44 places from our walks: stadiums, statues, squares and shores. The three home districts are shaded in the colours of their clubs.</p></div><div class="map-filters" role="group" aria-label="Filter the map by club"><button type="button" class="filter-btn all active" data-filter="all" aria-pressed="true">All</button><button type="button" class="filter-btn gs" data-filter="gs" aria-pressed="false">Galatasaray</button><button type="button" class="filter-btn fb" data-filter="fb" aria-pressed="false">Fenerbahçe</button><button type="button" class="filter-btn bjk" data-filter="bjk" aria-pressed="false">Beşiktaş</button></div><div class="map-layout"><div class="map-view">
     <div class="map-zoom-controls" role="group" aria-label="Map zoom controls">
@@ -53,7 +59,7 @@
     <svg class="compass" viewBox="0 0 80 96" aria-hidden="true"><text x="40" y="14">N</text><circle cx="40" cy="56" r="26"/><circle cx="40" cy="56" r="22"/><path d="M40 18l6 32 32 6-32 6-6 32-6-32-32-6 32-6z"/><path class="dark" d="M40 18v38l-6-6zM78 56H40l6-6zM40 94V56l6 6zM2 56h38l-6 6z"/></svg></div>
     <p class="map-key"><span class="bjk">Beşiktaş</span><span class="gs">Beyoğlu, home of Galatasaray</span><span class="fb">Kadıköy, home of Fenerbahçe</span></p>
     <p class="leaderboard-note">Redrawn by us from a district map, not to exact scale. Markers show approximate locations.</p>
-</div><aside id="place-details" class="place-details" aria-live="polite"><h3>Place details</h3><p>Select a marker.</p></aside></div><h2>All places</h2><div id="places-list" class="places-grid"></div>
+</div><aside id="place-details" class="place-details" aria-live="polite"><h2 class="small-title">Place details</h2><p>Select a marker.</p></aside></div><h2>All places</h2><div id="places-list" class="places-grid"></div>
 </section>
     </main>
     <footer class="footer">
@@ -61,8 +67,15 @@
             <div><strong>Istanbul United</strong><p>A student newspaper about the football clubs of one city.</p></div>
             <ul>
                 <li><a href="clubs.html">Clubs</a></li>
+                <li><a href="derbies.html">Derby supplement</a></li>
                 <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="map.html">Map</a></li>
+            </ul>
+            <ul>
                 <li><a href="games.html">Games</a></li>
+                <li><a href="columns.html">Columns</a></li>
+                <li><a href="letters.html">Letters</a></li>
+                <li><a href="album.html">Sticker album</a></li>
             </ul>
             <ul>
                 <li><a href="about.html">Team and sources</a></li>

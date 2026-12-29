@@ -107,7 +107,7 @@ function initUnitedMap() {
         { id: 31, club: 'fb', name: 'Kadıköy Square', district: 'Kadıköy', x: 53.9, y: 76.6,
           image: 'fenerbahce/photos/kadikoy-square.webp',
           description: 'Ferries, buses and the metro meet here. For many fans the walk to the stadium starts at this square.' },
-        { id: 32, club: 'fb', name: 'Atatürk Monument, Kadıköy Shore', district: 'Kadıköy', x: 53.6, y: 76.3,
+        { id: 32, club: 'fb', name: 'Atatürk Monument', district: 'Kadıköy', x: 53.6, y: 76.3,
           image: 'fenerbahce/photos/kadikoy-ataturk-monument.webp',
           description: 'The monument on the shore, beside the ferry piers.' },
         { id: 33, club: 'fb', name: 'Kadıköy Shore', district: 'Kadıköy', x: 53.4, y: 75.9,
@@ -239,15 +239,16 @@ function initUnitedMap() {
     }
 
     function resetDetails() {
-        details.innerHTML = '<h3>Place details</h3><p>Select a marker or one of the place cards below.</p><p>The map is schematic. Nearby places may be grouped under one marker.</p>';
+        details.innerHTML = '<h2 class="small-title">Place details</h2><p>Select a marker or one of the place cards below.</p><p>The map is schematic. Nearby places may be grouped under one marker.</p>';
     }
 
     function showPlaceDetails(place, scroll) {
         selectedId = place.id;
+        openPlace(place.id);
         details.innerHTML = `
             ${photo(place)}
             <p class="eyebrow">${clubs[place.club]} · ${place.district}</p>
-            <h3>${place.name}</h3>
+            <h2 class="small-title">${place.name}</h2>
             <p>${place.description}</p>
             <p>${place.source ? `<a class="text-link" href="${place.source}" target="_blank" rel="noopener noreferrer">Content source ↗</a>` : `<a class="text-link" href="gallery.html?club=${place.club}">More in the gallery</a>`}</p>
         `;
@@ -286,7 +287,7 @@ function initUnitedMap() {
             return;
         }
         selectedId = null;
-        details.innerHTML = `<h3>${group.items.length} places in this area</h3><p>Select a place from the list, or zoom in to separate the markers.</p>`;
+        details.innerHTML = `<h2 class="small-title">${group.items.length} places in this area</h2><p>Select a place from the list, or zoom in to separate the markers.</p>`;
         group.items.forEach(place => {
             const row = document.createElement('p');
             const button = document.createElement('button');
@@ -618,6 +619,11 @@ function initUnitedWordle() {
             game.message = `Kalan tahmin: ${6 - game.guesses.length}`;
         }
         renderWordle(true);
+        if (game.finished) {
+            const tries = game.guesses.length;
+            // wait until the letters have turned over
+            finishGame({ sticker: 'wordle', headline: tries === 1 ? 'Reader solves the Wordle with the first guess' : 'Reader solves the Wordle in ' + tries + ' guesses', won: guess === game.answer, wait: 1800 });
+        }
     }
 
     function useKey(letter) {
@@ -844,6 +850,7 @@ function initBlindXI() {
         result.hidden = false;
         message.textContent = 'All 11 players placed. Your squad score: ' + total + '/110.';
         resetButton.focus({ preventScroll: true });
+        finishGame({ sticker: 'blind', headline: 'Reader’s eleven scores ' + total + ' out of 110', won: true, wait: 600 });
     }
 
     function placePlayer(slot) {
@@ -989,7 +996,7 @@ function initUnitedQuiz() {
         ['all', 'Which of the Big Three plays its home matches in Kadıköy?', 'Fenerbahçe', 'Galatasaray', 'Beşiktaş', 'None of them', 'cityFootball'],
         ['all', 'In which year did the National League, the basis of today’s Süper Lig, begin?', '1959', '1923', '1947', '1967', 'league'],
         ['all', 'Which club won the first National League in 1959?', 'Fenerbahçe', 'Beşiktaş', 'Galatasaray', 'İstanbulspor', 'league'],
-        ['all', 'Which two teams played the first National League match in 1959?', 'İzmirspor - Beykoz', 'Galatasaray - Fenerbahçe', 'Beşiktaş - Galatasaray', 'Fenerbahçe - Altay', 'tffFirst'],
+        ['all', 'Which two teams played the first National League match in 1959?', 'İzmirspor and Beykoz', 'Galatasaray and Fenerbahçe', 'Beşiktaş and Galatasaray', 'Fenerbahçe and Altay', 'tffFirst'],
         ['all', 'In which year was the Turkish Football Federation founded?', '1923', '1907', '1938', '1959', 'tff'],
         ['all', 'Against which country did the Turkish national team play its first international match?', 'Romania', 'Germany', 'Italy', 'England', 'tff'],
         ['all', 'In which city did the Turkish national team play its first international match?', 'Istanbul', 'Ankara', 'İzmir', 'Bursa', 'tff']
@@ -1094,7 +1101,16 @@ function initUnitedQuiz() {
         el('quiz-final-score').textContent = score + ' / ' + round.length * pointsPerAnswer;
         content.hidden = true;
         result.hidden = false;
+        const missing = 10 - correct;
+        let note = result.querySelector('.quiz-again');
+        if (!note) {
+            note = document.createElement('p');
+            note.className = 'quiz-again';
+            el('quiz-restart').before(note);
+        }
+        note.textContent = missing > 0 ? `${missing} more right ${missing === 1 ? 'answer' : 'answers'} and the headline was yours. Try again?` : '';
         el('quiz-restart').focus({ preventScroll: true });
+        finishGame({ sticker: 'quiz', headline: 'Reader gives ' + correct + ' right answers out of ' + round.length, won: missing <= 0, wait: 600 });
     }
 
     function nextQuestion() {
@@ -1133,9 +1149,9 @@ function initUnitedStories() {
         { club: 'gs', year: '1908', type: 'Club history', title: 'The colours of Galatasaray', image: 'galatasaray/stadium-01.webp', alt: 'The yellow and red stands of Galatasaray', text: 'Galatasaray’s first colours were red and white. The club adopted yellow and red in 1908. According to the club’s own history of its colours, the yellow and red kit was worn in December 1908 against the team of a British ship.', source: 'https://www.galatasaray.org/haber/kulup-haberleri/100-yildir-sari-kirmiziyiz/736', sourceName: 'Galatasaray · History of the colours' },
         { club: 'fb', year: '1951–1953', type: 'Documented event', title: 'Lefter’s years at Fiorentina and Nice', image: 'fenerbahce/photos/lefter-statue.webp', alt: 'Bronze statue of Lefter outside Chobani Stadium', text: 'Lefter Küçükandonyadis played for Fiorentina in the 1951–52 season and for Nice the season after, before returning to Fenerbahçe. The Dereağzı facilities are named after Lefter today.', source: 'https://www.uefa.com/news-media/news/01f9-0e7b835d5660-9d22a85461ef-1000--fenerbahce-favourite-lefter-passes-away/', sourceName: 'UEFA · Lefter’s career' },
         { club: 'bjk', year: '1941', type: 'Club account', title: 'The origin of the Black Eagle nickname', image: 'besiktas/photos/eagle-statue-stadium.webp', alt: 'Eagle statue outside Tüpraş Stadium', text: 'The official history of Beşiktaş links the Black Eagle nickname to a match at Şeref Stadium on 19 January 1941, when a fan named Mehmet Galin chanted that the team played like eagles.', source: 'https://bjk.com.tr/tr/cms/tarihce/2/75/', sourceName: 'Beşiktaş · The Black Eagle story' },
-        { club: 'fb', year: '1959–1960', type: 'Documented event', title: 'Fenerbahçe’s ties against Csepel', image: 'fenerbahce/history.webp', alt: 'Representative image from Fenerbahçe football history', text: 'Fenerbahçe knocked out Csepel of Hungary in the preliminary round of the 1959–60 European Cup. According to UEFA’s football history of Istanbul, this made them the first Istanbul team to win a European tie.', source: 'https://www.uefa.com/uefaeuropaleague/news/01d7-0e711c3aaef3-62b222190006-1000--football-in-istanbul/', sourceName: 'UEFA · Football history of Istanbul' },
+        { club: 'fb', year: '1959–1960', type: 'Documented event', title: 'Fenerbahçe’s ties against Csepel', image: 'fenerbahce/photos/can-bartu-statue.webp', alt: 'Bronze statue of Can Bartu, a Fenerbahçe player of that time', text: 'Fenerbahçe knocked out Csepel of Hungary in the preliminary round of the 1959–60 European Cup. According to UEFA’s football history of Istanbul, this made them the first Istanbul team to win a European tie.', source: 'https://www.uefa.com/uefaeuropaleague/news/01d7-0e711c3aaef3-62b222190006-1000--football-in-istanbul/', sourceName: 'UEFA · Football history of Istanbul' },
         { club: 'bjk', year: '1991–1992', type: 'Documented event', title: 'The unbeaten title of 1991–92', image: 'besiktas/inonu.webp', alt: 'The old İnönü Stadium', text: 'Beşiktaş finished the 1991–92 league season with 23 wins and 7 draws in 30 matches. Winning the title without a single defeat went on record as the first unbeaten championship in the history of the professional league.', source: 'https://www.bjk.com.tr/tr/haber/66498/besiktasimizin_sampiyonluklari.html', sourceName: 'Beşiktaş · Championships' },
-        { club: 'united', year: 'Shared football culture', type: 'Project note', title: 'Istanbul’s three clubs', image: 'logos/istanbul-united.webp', alt: 'Istanbul United emblem', text: 'Galatasaray was founded in Beyoğlu, Fenerbahçe in Kadıköy, and Beşiktaş in the neighbourhood that shares its name. Istanbul United is an independent student project about the history of these three clubs and their places in the city.', source: 'https://www.uefa.com/uefaeuropaleague/news/01d7-0e711c3aaef3-62b222190006-1000--football-in-istanbul/', sourceName: 'UEFA · Football history of Istanbul' }
+        { club: 'united', year: 'One city', type: 'Project note', title: 'Istanbul’s three clubs', image: 'istanbul/hero.webp', alt: 'The Bosphorus and a lit suspension bridge at night', text: 'Galatasaray was founded in Beyoğlu, Fenerbahçe in Kadıköy, and Beşiktaş in the neighbourhood that shares its name. Istanbul United is an independent student project about the history of these three clubs and their places in the city.', source: 'https://www.uefa.com/uefaeuropaleague/news/01d7-0e711c3aaef3-62b222190006-1000--football-in-istanbul/', sourceName: 'UEFA · Football history of Istanbul' }
     ];
 
     const filters = document.createElement('div');
@@ -1154,9 +1170,9 @@ function initUnitedStories() {
         card.innerHTML = `
             <img src="images/${story.image}" alt="${story.alt}" loading="lazy">
             <div><p class="story-meta">${clubNames[story.club]} · ${story.year}</p>
-            <h3>${story.title}</h3>
+            <h2>${story.title}</h2>
             <p class="story-text">${story.text}</p>
-            <small class="story-photo-note">${story.type}. ${story.club === 'united' ? 'Image: project emblem.' : 'Photo: related place or representative image.'}</small>
+            <small class="story-photo-note">${story.type}. ${story.club === 'united' ? 'Photo: the Bosphorus.' : 'Photo: related place or representative image.'}</small>
             <a class="text-link" href="${story.source}" target="_blank" rel="noopener noreferrer">${story.sourceName} ↗</a></div>`;
         const image = card.querySelector('img');
         image.addEventListener('error', () => { image.hidden = true; });

@@ -167,10 +167,15 @@ function initPlayPage(game) {
         game.draw(stage);
         const headline = mine > theirs ? 'Your side beat ' + opponentName : mine < theirs ? opponentName + ' beat your side' : 'Your side and ' + opponentName + ' draw';
         el('result-headline').textContent = headline + ', ' + Math.max(mine, theirs) + '–' + Math.min(mine, theirs);
-        el('result-notes').textContent = notes;
+        const gap = theirs - mine;
+        const unit = game.sport === 'football' ? 'goal' : 'point';
+        const again = gap <= 0 ? '' : gap === 1 ? ` One ${unit} short. That one will keep you awake tonight.` : ` ${gap} ${unit}s short. They are still singing about it.`;
+        el('result-notes').textContent = notes + again;
+        el('play-again').textContent = gap > 0 ? 'Demand a rematch' : 'Play again';
         el('match-result').hidden = false;
         el('play-again').focus({ preventScroll: true });
         el('match-result').scrollIntoView({ block: 'nearest' });
+        finishGame({ sticker: game.sport, headline: 'Reader’s side beat ' + opponentName + ' ' + mine + '–' + theirs, won: gap < 0, wait: 900 });
     }
 
     el('start-match').addEventListener('click', startMatch);

@@ -1,4 +1,4 @@
-# Istanbul United — v7.0 · Newspaper edition
+# Istanbul United — v8.0 · Newspaper edition
 
 Istanbul football culture, history and games. Final project for the Işık University MISY2213 Web Design and Programming course.
 
@@ -36,6 +36,12 @@ To add a photo:
 - `letters.js`: letters are kept in localStorage of the visitor's own browser. There is no server, so nobody else can read them.
 - The page numbers at the top of each page are written by hand in the HTML. If a page is added, change the numbers after it and the "Inside today" list in `index.html`.
 
+## The reader's own copy
+`reader.js` runs on every page and keeps the reader's club, days in a row, pages opened today and stickers in localStorage. The four ideas behind it are explained in `HCI-NOTES.md`.
+- Front page texts for each club: `editions` at the top of the file. The lines about the derbies repeat numbers from `derbies.html`; change both after a derby.
+- Stickers: the list `stickers`. A game reports its end with `finishGame({ sticker, headline, won })`.
+- The story "Matchday": the parts are in the `<section id="matchday">` of eight pages and appear when a reader follows the link from the part before.
+
 ## GitHub Pages
 1. Confirm image rights, AI usage permission and team contributions (checklist below).
 2. Use a public repository named `istanbul-united` for free GitHub Pages.
@@ -67,6 +73,8 @@ Official guide: https://docs.github.com/en/pages/quickstart
 - `derbies.html`: The Derby, a supplement about the three derbies
 - `columns.html`: Columns by the five members
 - `letters.html`: Letters to the editor and small ads
+- `album.html`: The sticker album
+- `404.html`: shown by GitHub Pages for unknown addresses; sends old Turkish addresses to the new pages
 - `about.html`: About
 
 ## Other files
@@ -120,6 +128,7 @@ AI assistance was used. The site is an independent student project and not the o
 - **v6.1, 26 December 2026**: Trophy exhibition: football, basketball and volleyball, one small figure for every trophy.
 - **v6.2, 26 December 2026**: The crossword page and its clues are in English; the answers are still Turkish.
 - **v7.0, 26 December 2026**: Derby supplement, columns instead of the fans’ supplement, letters to the editor, small ads, page numbers, a weather box for the three districts and a redrawn map with district names. The home district of Galatasaray is now given as Beyoğlu.
+- **v8.0, 27 December 2026**: Front page for the reader's club, days in a row, pages not opened yet, sticker album, extra edition after a win, the story Matchday, a page for old addresses. Corrections: see `TEST.md`.
 
 ## Renamed files
 | Turkish version | English version |

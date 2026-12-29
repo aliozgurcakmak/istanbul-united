@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sixteen stickers to collect by reading the newspaper, walking the map and playing the games.">
+    <meta name="theme-color" content="#e9e8e3">
+    <title>The sticker album | Istanbul United</title>
+    <link rel="icon" href="images/logos/istanbul-united.webp" type="image/webp">
+    <link rel="stylesheet" href="style.css">
+    <script src="reader.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body class="page-album">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="masthead">
+        <div class="folio"><span id="edition-date">Istanbul</span><span id="edition-club">No. 8, free of charge</span><span>Page 25</span></div>
+        <div class="nameplate">
+            <div class="ear"><img src="images/logos/istanbul-united.webp" alt="" width="46" height="46">Three clubs, equal space on every page</div>
+            <a class="nameplate-title" href="index.html" aria-label="Istanbul United front page">Istanbul United</a>
+            <div class="ear"><a href="gallery.html">83 photographs</a> of three stadiums and the streets around them</div>
+        </div>
+    </header>
+    <nav class="navbar" aria-label="Main menu">
+        <div class="navbar-inner">
+            <div class="menu-bar"><span>Album</span><button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false">☰</button></div>
+            <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Front page</a></li>
+            <li><a href="clubs.html">Clubs</a></li>
+            <li><a href="derbies.html">Derbies</a></li>
+            <li><a href="trophies.html">Trophies</a></li>
+            <li><a href="leagues.html">Leagues</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="map.html">Map</a></li>
+            <li><a href="stories.html">Stories</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="columns.html">Columns</a></li>
+            <li><a href="letters.html">Letters</a></li>
+            <li><a href="album.html" aria-current="page">Album</a></li>
+            <li><a href="about.html">About</a></li>
+            </ul>
+        </div>
+    </nav>
+    <main id="main-content" tabindex="-1">
+<div class="section-heading"><h1>The sticker album</h1><p>Sixteen stickers, made from our own photographs. They are not in the shops. You get them by reading, walking and playing.</p></div>
+<section aria-labelledby="album-status">
+    <div class="album-head"><p id="album-status" role="status">0 of 16 stickers.</p><progress id="album-progress" max="16" value="0" aria-label="Stickers collected"></progress><p id="album-run"></p></div>
+    <ol id="album" class="album"></ol>
+    <p class="leaderboard-note">The album is kept only in this browser, on this device. If you clear the browser data, the stickers are gone.</p>
+    <div class="page-actions"><a class="btn" href="games.html">Play for a sticker</a><button type="button" id="album-reset" class="btn secondary-btn">Start a new album</button></div>
+</section>
+    </main>
+    <footer class="footer">
+        <div class="footer-inner">
+            <div><strong>Istanbul United</strong><p>A student newspaper about the football clubs of one city.</p></div>
+            <ul>
+                <li><a href="clubs.html">Clubs</a></li>
+                <li><a href="derbies.html">Derby supplement</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="map.html">Map</a></li>
+            </ul>
+            <ul>
+                <li><a href="games.html">Games</a></li>
+                <li><a href="columns.html">Columns</a></li>
+                <li><a href="letters.html">Letters</a></li>
+                <li><a href="album.html">Sticker album</a></li>
+            </ul>
+            <ul>
+                <li><a href="about.html">Team and sources</a></li>
+                <li><a href="about.html#copyright">Copyright and image rights</a></li>
+                <li><a href="about.html#privacy">Privacy</a></li>
+            </ul>
+            <p class="imprint">© 2026 Istanbul United project team. Club crests and third-party images belong to their respective owners. Independent student project for MISY2213, Işık University.</p>
+        </div>
+    </footer>
+    <noscript><p class="noscript-note">JavaScript must be enabled for the map, stories, games and draft.</p></noscript>
+</body>
+</html>

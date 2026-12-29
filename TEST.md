@@ -1,5 +1,22 @@
 # Test report
 
+## v8.0, 27 December 2026
+Tested in Chromium at 1280, 1000, 768, 390 and 320 pixels wide. All earlier checks were repeated on the 27 pages (26 numbered pages and 404.html), and these were added:
+- Club question: each answer changes the headline and the order of the clubs and is remembered.
+- Days in a row: first day, third day, a day at risk and a lost run.
+- Stickers: reading to the end, five map places, the story, a Wordle, the draft, Blind XI and a run of three days; removing the album.
+- Story: all eight parts by its own links.
+- Damaged saved data does not break the pages.
+
+Corrected in this version:
+- Fenerbahçe changed to yellow and navy in 1909; the club page said 1910 and the quiz 1909.
+- Two stories used the same photo, and one used a small emblem that looked blurred.
+- Old Turkish addresses such as harita.html ended on an empty error page.
+- Headings skipped a level on four pages, some buttons mixed capital letters, "4-3-3" broke over two lines on phones, and a map place appeared twice under almost the same name.
+- The footer listed only three of the main pages.
+
+Not tested: Safari/iOS, a real phone and external links.
+
 ## v7.0, 26 December 2026
 Tested in Chromium at 1280, 1000, 768, 390 and 320 pixels wide. All earlier checks were repeated on the 25 pages, and these were added:
 - Derbies: wins and draws add up to the number of matches in each headline and to the total.

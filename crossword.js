@@ -331,7 +331,12 @@ function initCrossword() {
         });
         const done = puzzle.answers.filter(solved).length;
         el('crossword-progress').textContent = `${done} / ${puzzle.answers.length} words correct`;
-        if (done === puzzle.answers.length) el('crossword-message').textContent = 'Well done, you finished the puzzle!';
+        if (done === puzzle.answers.length) {
+            el('crossword-message').textContent = 'Well done, you finished the puzzle!';
+            // once for each puzzle, and not after the solution was shown
+            if (!puzzle.finished) finishGame({ sticker: 'crossword', headline: 'Reader finishes the whole crossword', won: true, wait: 500 });
+            puzzle.finished = true;
+        }
     }
 
     function clearMarks() {
@@ -407,6 +412,7 @@ function initCrossword() {
     });
     el('crossword-solve').addEventListener('click', () => {
         clearMarks();
+        puzzle.finished = true;
         puzzle.grid.forEach((row, r) => row.forEach((cell, c) => { if (cell?.letter) typed[r][c] = cell.letter; }));
         render();
         el('crossword-message').textContent = 'Here is the solution. Try a new puzzle.';
