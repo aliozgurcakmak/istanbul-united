@@ -7,12 +7,19 @@
     <meta name="theme-color" content="#e9e8e3">
     <title>Istanbul United | Three clubs, one city</title>
     <link rel="icon" href="images/logos/istanbul-united.webp" type="image/webp">
-    <link rel="stylesheet" href="style.css">
-    <script src="reader.js" defer></script>
-    <script src="script.js" defer></script>
-    <script src="weather.js" defer></script>
+    <script>
+        // index.html opened from inside the zip has no style.css next to it: show the published site instead
+        function openPublishedSite() {
+            if (location.protocol === 'file:' && navigator.onLine) location.replace('https://aliozgurcakmak.github.io/istanbul-united/');
+        }
+    </script>
+    <link rel="stylesheet" href="style.css?v=8.2" onerror="openPublishedSite()">
+    <script src="reader.js?v=8.2" defer></script>
+    <script src="script.js?v=8.2" defer></script>
+    <script src="weather.js?v=8.2" defer></script>
 </head>
 <body class="page-home">
+    <p class="unzip-note">The other files of the site are missing. Extract the whole zip file first, then open index.html in the extracted folder.</p>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="masthead">
         <div class="folio"><span id="edition-date">Istanbul</span><span id="edition-club">No. 8, free of charge</span><span>Page 1</span></div>

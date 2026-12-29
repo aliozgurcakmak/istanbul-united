@@ -1,5 +1,9 @@
 # Test report
 
+## v8.2, 29 December 2026
+- `index.html` compared at the published address, in the extracted folder and alone without the other files. Alone it now leads to the published site; without a connection it explains what to do.
+- All earlier checks repeated at 1280, 1000, 768, 390 and 320 pixels wide.
+
 ## v8.1, 29 December 2026
 The checks for v8.0 were repeated at 1280, 1000, 768, 390 and 320 pixels wide after the three Wordle games were changed to English. One game per club was won and one was lost with the keys on the page.
 

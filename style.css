@@ -881,3 +881,6 @@ symbol g { stroke-width: .7; }
     .navbar, .side-picker, .change-side, .sticker-note, .gallery-tools, .trophy-filter, .page-actions, .btn { display: none !important; }
     .spread, .story-card { break-inside: avoid; }
 }
+
+/* only seen when this file is missing */
+.unzip-note { display: none; }

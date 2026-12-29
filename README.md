@@ -1,4 +1,4 @@
-# Istanbul United — v8.1 · Newspaper edition
+# Istanbul United — v8.2 · Newspaper edition
 
 Istanbul football culture, history and games. Final project for the Işık University MISY2213 Web Design and Programming course.
 
@@ -41,6 +41,9 @@ To add a photo:
 - Front page texts for each club: `editions` at the top of the file. The lines about the derbies repeat numbers from `derbies.html`; change both after a derby.
 - Stickers: the list `stickers`. A game reports its end with `finishGame({ sticker, headline, won })`.
 - The story "Matchday": the parts are in the `<section id="matchday">` of eight pages and appear when a reader follows the link from the part before.
+
+## After a change
+When `style.css` or a `.js` file changes, raise the number after `?v=` on all pages. Otherwise returning visitors may see the new page with the old file for some minutes.
 
 ## GitHub Pages
 1. Confirm image rights, AI usage permission and team contributions (checklist below).
@@ -130,6 +133,7 @@ AI assistance was used. The site is an independent student project and not the o
 - **v7.0, 26 December 2026**: Derby supplement, columns instead of the fans’ supplement, letters to the editor, small ads, page numbers, a weather box for the three districts and a redrawn map with district names. The home district of Galatasaray is now given as Beyoğlu.
 - **v8.0, 27 December 2026**: Front page for the reader's club, days in a row, pages not opened yet, sticker album, extra edition after a win, the story Matchday, a page for old addresses. Corrections: see `TEST.md`.
 - **v8.1, 29 December 2026**: The three Wordle games are in English: page, keyboard and words. The crossword answers are still Turkish.
+- **v8.2, 29 December 2026**: `index.html` opened from inside the zip leads to the published site. Pages ask for `style.css?v=8.2`, so browsers do not mix old and new files.
 
 ## Renamed files
 | Turkish version | English version |
