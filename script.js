@@ -394,12 +394,12 @@ function initUnitedWordle() {
     if (!section) return;
 
     const words = {
-        bjk: ['siyah', 'beyaz', 'kanat', 'pençe', 'çarşı', 'inönü', 'şeref', 'hakkı', 'metin', 'forma', 'takım', 'vapur', 'saray', 'deniz', 'sahil', 'derbi', 'gurur', 'sevda', 'tutku', 'zafer', 'kadro', 'cesur', 'yokuş', 'yürek', 'coşku'],
-        fb: ['fener', 'bahçe', 'bartu', 'kürek', 'çubuk', 'cadde', 'sahil', 'vapur', 'liman', 'köprü', 'çayır', 'deniz', 'forma', 'takım', 'derbi', 'zafer', 'kadro', 'rakip', 'coşku', 'gurur', 'martı', 'sevda', 'yürek', 'lider', 'golcü'],
-        gs: ['aslan', 'metin', 'oktay', 'terim', 'fatih', 'zafer', 'altın', 'boğaz', 'tünel', 'süper', 'şişli', 'forma', 'takım', 'derbi', 'kadro', 'rakip', 'coşku', 'golcü', 'lider', 'cesur', 'gurur', 'sevda', 'tutku', 'arena']
+        bjk: ['black', 'white', 'eagle', 'wings', 'talon', 'ferry', 'shore', 'coast', 'march', 'loyal', 'voice', 'title', 'squad', 'match', 'derby', 'pitch', 'glory', 'brave', 'chant', 'crowd', 'shirt', 'scarf', 'proud', 'coach', 'score'],
+        fb: ['light', 'birds', 'ferry', 'shore', 'coast', 'boats', 'sails', 'rower', 'beach', 'goals', 'heart', 'title', 'squad', 'match', 'derby', 'pitch', 'glory', 'brave', 'chant', 'crowd', 'shirt', 'scarf', 'proud', 'coach', 'score'],
+        gs: ['lions', 'tower', 'crown', 'flame', 'stars', 'medal', 'final', 'super', 'metro', 'roars', 'champ', 'title', 'squad', 'match', 'derby', 'pitch', 'glory', 'brave', 'chant', 'crowd', 'shirt', 'scarf', 'proud', 'coach', 'score']
     };
     const titles = { gs: 'GS Wordle', fb: 'FB Wordle', bjk: 'BJK Wordle' };
-    const statusLabels = { correct: 'doğru yerde', present: 'yanlış yerde', absent: 'kelimede yok' };
+    const statusLabels = { correct: 'correct position', present: 'wrong position', absent: 'not in the word' };
     const priority = { absent: 1, present: 2, correct: 3 };
 
     const board = document.getElementById('wordle-board');
@@ -414,7 +414,7 @@ function initUnitedWordle() {
 
     let activeClub = 'gs';
     const games = {};
-    const wordleSessionKey = 'istanbulUnitedWordleTurkish';
+    const wordleSessionKey = 'istanbulUnitedWordleSession';
     try {
         const stored = JSON.parse(sessionStorage.getItem(wordleSessionKey) || '{}');
         for (const club of Object.keys(words)) {
@@ -442,7 +442,7 @@ function initUnitedWordle() {
     window.addEventListener('pagehide', saveWordleSession);
 
     function normalize(text) {
-        return text.normalize('NFC').toLocaleUpperCase('tr');
+        return text.normalize('NFC').toUpperCase().replace('İ', 'I');
     }
 
     function startWordle(club) {
@@ -450,7 +450,7 @@ function initUnitedWordle() {
         const pool = words[club].map(normalize).filter(word => word !== previous);
         const answer = pool[Math.floor(Math.random() * pool.length)];
         games[club] = { answer, guesses: [], draft: '', finished: false, points: 0,
-            message: 'Beş harfli bir kelime yaz.' };
+            message: 'Type a five-letter word.' };
     }
 
     const cells = [];
@@ -480,7 +480,7 @@ function initUnitedWordle() {
         const active = !entry && !game.finished && row === game.guesses.length;
         cell.className = 'wordle-cell' + (status ? ' ' + status : '')
             + (active && letter ? ' typed' : '') + (active && col === game.draft.length ? ' cursor' : '');
-        cell.setAttribute('aria-label', (row + 1) + '. tahmin, ' + (entry ? letter + ': ' + statusLabels[status] : (col + 1) + '. harf: ' + (letter || 'boş')));
+        cell.setAttribute('aria-label', 'Guess ' + (row + 1) + ', ' + (entry ? letter + ': ' + statusLabels[status] : 'letter ' + (col + 1) + ': ' + (letter || 'empty')));
     }
 
     function updateWordleBoard() {
@@ -499,7 +499,7 @@ function initUnitedWordle() {
         for (let col = 0; col < 5; col++) updateWordleCell(row, col);
     }
 
-    const keyRows = ['E R T Y U I O P Ğ Ü', 'A S D F G H J K L Ş İ', 'Z C V B N M Ö Ç'];
+    const keyRows = ['Q W E R T Y U I O P', 'A S D F G H J K L', 'Z X C V B N M'];
     function createKeyboard() {
         keyboard.innerHTML = '';
         keyRows.forEach((row, index) => {
@@ -516,7 +516,7 @@ function initUnitedWordle() {
                 button.textContent = letter;
                 if (letter === '↵' || letter === '⌫') {
                     button.classList.add('wide');
-                    button.setAttribute('aria-label', letter === '↵' ? 'Tahmini gönder' : 'Son harfi sil');
+                    button.setAttribute('aria-label', letter === '↵' ? 'Submit guess' : 'Delete last letter');
                 }
                 button.addEventListener('click', () => useKey(letter));
                 line.appendChild(button);
@@ -595,13 +595,13 @@ function initUnitedWordle() {
         const game = games[activeClub];
         if (game.finished) return;
         const guess = game.draft;
-        if (!/^[ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ]{5}$/.test(guess)) {
-            game.message = 'Kelime 5 harfli olmalı.';
+        if (!/^[A-Z]{5}$/.test(guess)) {
+            game.message = 'The word must have 5 letters.';
             message.textContent = game.message;
             return;
         }
         if (game.guesses.some(entry => entry.word === guess)) {
-            game.message = 'Bu kelimeyi zaten denedin.';
+            game.message = 'You have already tried this word.';
             message.textContent = game.message;
             return;
         }
@@ -611,12 +611,12 @@ function initUnitedWordle() {
         if (guess === game.answer) {
             game.finished = true;
             game.points = 110 - game.guesses.length * 10;
-            game.message = `Tebrikler! ${game.points} puan kazandın.`;
+            game.message = `Congratulations! You won ${game.points} points.`;
         } else if (game.guesses.length === 6) {
             game.finished = true;
-            game.message = 'Tahmin hakkın bitti. Kelime: ' + game.answer;
+            game.message = 'No guesses left. The word was: ' + game.answer;
         } else {
-            game.message = `Kalan tahmin: ${6 - game.guesses.length}`;
+            game.message = `Guesses left: ${6 - game.guesses.length}`;
         }
         renderWordle(true);
         if (game.finished) {
@@ -652,7 +652,7 @@ function initUnitedWordle() {
             useKey('⌫');
         } else if (event.key.length === 1) {
             const letter = normalize(event.key);
-            if (/^[ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ]$/.test(letter)) useKey(letter);
+            if (/^[A-Z]$/.test(letter)) useKey(letter);
         }
     });
     tabs.forEach(tab => tab.addEventListener('click', () => selectClub(tab.dataset.club)));

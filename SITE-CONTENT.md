@@ -269,9 +269,9 @@ Each round has 4 GS, 4 FB, 4 BJK and 3 shared questions; 10 points per correct a
 - Kabataş Shore (BJK, Kabataş, Beyoğlu): The park beside the ferry piers. Many fans arrive here by tram, funicular or ferry.
 
 ## Wordle answers
-- BJK: siyah, beyaz, kanat, pençe, çarşı, inönü, şeref, hakkı, metin, forma, takım, vapur, saray, deniz, sahil, derbi, gurur, sevda, tutku, zafer, kadro, cesur, yokuş, yürek, coşku
-- FB: fener, bahçe, bartu, kürek, çubuk, cadde, sahil, vapur, liman, köprü, çayır, deniz, forma, takım, derbi, zafer, kadro, rakip, coşku, gurur, martı, sevda, yürek, lider, golcü
-- GS: aslan, metin, oktay, terim, fatih, zafer, altın, boğaz, tünel, süper, şişli, forma, takım, derbi, kadro, rakip, coşku, golcü, lider, cesur, gurur, sevda, tutku, arena
+- BJK: black, white, eagle, wings, talon, ferry, shore, coast, march, loyal, voice, title, squad, match, derby, pitch, glory, brave, chant, crowd, shirt, scarf, proud, coach, score
+- FB: light, birds, ferry, shore, coast, boats, sails, rower, beach, goals, heart, title, squad, match, derby, pitch, glory, brave, chant, crowd, shirt, scarf, proud, coach, score
+- GS: lions, tower, crown, flame, stars, medal, final, super, metro, roars, champ, title, squad, match, derby, pitch, glory, brave, chant, crowd, shirt, scarf, proud, coach, score
 
 ## Trophies on show (Beşiktaş, Galatasaray, Fenerbahçe)
 ### Football

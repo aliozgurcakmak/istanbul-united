@@ -1,5 +1,8 @@
 # Test report
 
+## v8.1, 29 December 2026
+The checks for v8.0 were repeated at 1280, 1000, 768, 390 and 320 pixels wide after the three Wordle games were changed to English. One game per club was won and one was lost with the keys on the page.
+
 ## v8.0, 27 December 2026
 Tested in Chromium at 1280, 1000, 768, 390 and 320 pixels wide. All earlier checks were repeated on the 27 pages (26 numbered pages and 404.html), and these were added:
 - Club question: each answer changes the headline and the order of the clubs and is remembered.

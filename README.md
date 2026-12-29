@@ -1,4 +1,4 @@
-# Istanbul United — v8.0 · Newspaper edition
+# Istanbul United — v8.1 · Newspaper edition
 
 Istanbul football culture, history and games. Final project for the Işık University MISY2213 Web Design and Programming course.
 
@@ -88,7 +88,7 @@ Official guide: https://docs.github.com/en/pages/quickstart
 - [IMAGE-NOTES.txt](IMAGE-NOTES.txt): image history.
 
 ## Game rules and technical limits
-- Wordle: 3 clubs, 24 or 25 Turkish words each, Turkish keyboard, 6 tries, 100–50 points. There is no full dictionary; only five-letter input is checked.
+- Wordle: 3 clubs, 25 English words each, English keyboard, 6 tries, 100–50 points. There is no full dictionary; only five-letter input is checked.
 - Crossword: a new puzzle on every visit, 13 rows and 11 columns with a photo clue. The words and clues are our own list. Puzzles are not stored.
 - Blind XI: fixed selection of 57 players, a balanced random deck that fits a 4-3-3, 110 points maximum. The dice is visual. Positions are simplified.
 - Quiz: 15 questions drawn evenly from 40, 10 points per correct answer.
@@ -129,6 +129,7 @@ AI assistance was used. The site is an independent student project and not the o
 - **v6.2, 26 December 2026**: The crossword page and its clues are in English; the answers are still Turkish.
 - **v7.0, 26 December 2026**: Derby supplement, columns instead of the fans’ supplement, letters to the editor, small ads, page numbers, a weather box for the three districts and a redrawn map with district names. The home district of Galatasaray is now given as Beyoğlu.
 - **v8.0, 27 December 2026**: Front page for the reader's club, days in a row, pages not opened yet, sticker album, extra edition after a win, the story Matchday, a page for old addresses. Corrections: see `TEST.md`.
+- **v8.1, 29 December 2026**: The three Wordle games are in English: page, keyboard and words. The crossword answers are still Turkish.
 
 ## Renamed files
 | Turkish version | English version |
